@@ -27,8 +27,12 @@
   .post .head { display: flex; align-items: center; gap: 8px; }
   .pill { font-size: 11px; font-weight: 700; color: var(--navy); background: #ebecf4; border-radius: 999px; padding: 3px 8px; }
   .day { font-size: 12px; font-weight: 500; color: var(--grey); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef5350; margin-left: auto; display: none; }
-  .post.new .dot { display: block; }
+  details.post > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 24px; }
+  details.post > summary::-webkit-details-marker { display: none; }
+  details.post > summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 8px; }
+  .chev { margin-left: auto; width: 18px; height: 18px; flex: none; transition: transform .15s; }
+  details[open] .chev { transform: rotate(180deg); }
+  details.post:not([open]) { padding-top: 14px; padding-bottom: 14px; }
   .post p { font-size: 14px; color: var(--soft); line-height: 1.55; }
   .list { overflow: hidden; }
   .list a { min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 20px; text-decoration: none; color: var(--ink); }
@@ -52,7 +56,7 @@
       </svg>
       인벨
     </a>
-    <a class="home" href="../../">← 인벨 홈으로</a>
+    <a class="home" href="../../">인벨 홈페이지</a>
   </div>
 </header>
 <main>
