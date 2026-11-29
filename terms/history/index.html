@@ -44,23 +44,14 @@
   .list svg { width: 18px; height: 18px; flex: none; }
   .list.one a { min-height: 52px; }
 </style>
+<link rel="stylesheet" href="/assets/topbar.css">
 </head>
 <body>
 <!-- 만든 곳: 인벨 저장소 tools/site/news_build.py(손으로 고치지 말고 다시 만듦) -->
-<header class="top">
-  <div class="inner">
-    <a class="logo" href="../../">
-      <svg viewBox="100 150 824 824" aria-hidden="true">
-        <defs><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1200"><rect x="0" y="0" width="1024" height="1200" fill="#fff"/><polygon points="0,287 1024,1021 1024,1032 0,298" fill="#000"/></mask></defs>
-        <g mask="url(#cut)" fill="#1d1d76"><path d="M352 330 C340 480 306 620 196 742 L828 742 C718 620 684 480 672 330 A172 172 0 0 0 352 330 Z"/><path d="M150 742 H874 a24 24 0 0 1 24 24 v42 a24 24 0 0 1 -24 24 H150 a24 24 0 0 1 -24 -24 v-42 a24 24 0 0 1 24 -24 Z"/><circle cx="512" cy="876" r="88"/></g>
-      </svg>
-      인벨
-    </a>
-    <a class="home" href="../all/">← 약관 목록</a>
-  </div>
-</header>
-<main>
-<h1>지난 약관</h1>
+<script src="/assets/topbar.js" data-page="terms"></script>
+<main class="sp-main">
+<a class="sp-back" href="/terms/all/">← 약관 목록</a>
+  <h1>지난 약관</h1>
 <div class="card list">
 <a href="../v3.html"><span class="t"><b>이용약관 판본 3</b><span>2026년 11월 3일 시행 · 11월 4일 판본 4로 바뀜</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>

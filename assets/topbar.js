@@ -20,16 +20,39 @@
   h += '</nav></div></div>';
   s.insertAdjacentHTML('beforebegin', h);
   // 103-C-6 — PC(1024 이상) 기둥 맞추기: 로고 왼쪽 선 · 「다운로드」 글자 오른쪽 선 = 그 페이지 내용 기둥(l · r = 화면 x) · null = 풀기
-  window.__barCol = function (l, r) {
-    var H = document.documentElement;
-    if (l === null || l === undefined) { H.classList.remove('colset'); return; }
-    H.classList.add('colset'); H.style.setProperty('--col-l', l + 'px'); H.style.setProperty('--col-r', (innerWidth - r) + 'px');
-  };
+  // 11-29 — 기둥이 하나라 페이지마다 로고를 옮기던 장치는 없앰(옛 부르는 곳이 깨지지 않게 빈 함수만 남김)
+  window.__barCol = function () {};
   // 103-C-5 — 위 탭 「다운로드」 빛(45° 사선 · 글자 폭 40% · 1.2초) · 뜬 뒤 1.5초에 한 번, 그 뒤 7초마다 · /get(지금 여기)과 「동작 줄이기」에서는 없음
   var dlt = document.querySelector('#tbar .dl-tab');
   if (dlt && page !== 'get' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     var run = function () { dlt.classList.remove('shine'); void dlt.offsetWidth; dlt.classList.add('shine'); setTimeout(function () { dlt.classList.remove('shine'); }, 1300); };
     setTimeout(function () { run(); setInterval(run, 7000); }, 1500);
+  }
+  // 11-29 — 맨 아래 사이트맵(모든 페이지 같은 한 벌) · 원장님께 · 학부모님께는 2차에서 마지막 장 아래에 붙임
+  if (page !== 'owner' && page !== 'parent') {
+    var SM = [
+      ['소개', null, [['', '원장님께'], ['parent', '학부모님께']]],
+      ['사용하기', null, [['get', '다운로드'], ['help/', '기능 안내']]],
+      ['인벨', null, [['news/', '인벨 소식'], ['mailto:help@inbell.co.kr', '문의하기']]],
+      ['약관', 'terms/all/', [['terms/', '이용약관'], ['privacy.html', '개인정보처리방침'], ['terms/tuition.html', '원비 서비스 이용약관'], ['terms/history/', '지난 약관'], ['delete-account.html', '계정 삭제']]]
+    ];
+    var norm = function (p) { return p.replace(/index\.html$/, '').replace(/\/$/, ''); };
+    var here = norm(location.pathname.slice(base.length - 1));
+    if (here.indexOf('/help') === 0) here = '/help';
+    if (here === '/terms/v3.html') here = '/terms/history';
+    var fh = '<div class="sfoot" role="contentinfo"><div class="sf-in"><div class="sf-grid">';
+    SM.forEach(function (g) {
+      fh += '<div class="sf-g">' + (g[1] ? '<a class="sf-h" href="' + base + g[1] + '">' + g[0] + '</a>' : '<p class="sf-h">' + g[0] + '</p>');
+      g[2].forEach(function (l) {
+        var mail = l[0].indexOf('mailto:') === 0;
+        var on = !mail && norm('/' + l[0]) === here;
+        fh += '<a href="' + (mail ? l[0] : base + l[0]) + '"' + (on ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
+      });
+      fh += '</div>';
+    });
+    fh += '</div><div class="sf-co"><span>인벨</span><span>대표 안진우</span><span>사업자등록번호 628-47-01025</span><a href="mailto:help@inbell.co.kr">help@inbell.co.kr</a></div></div></div>';
+    var putFoot = function () { document.body.insertAdjacentHTML('beforeend', fh); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', putFoot); else putFoot();
   }
   if (page !== 'owner') {
     var bar = document.getElementById('tbar');
