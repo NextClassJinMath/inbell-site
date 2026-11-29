@@ -66,25 +66,14 @@
   footer .sep { margin: 0 8px; opacity: 0.5; }
   footer .mail { margin-top: 6px; }
 </style>
+<link rel="stylesheet" href="/assets/topbar.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="inner">
-    <a class="logo" href="../">
-      <!-- 앱 아이콘(docs/brand/inbell_4_on_white.svg)과 같은 종 모양 -->
-      <svg viewBox="100 150 824 824" aria-hidden="true">
-        <defs><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1200"><rect x="0" y="0" width="1024" height="1200" fill="#fff"/><polygon points="0,287 1024,1021 1024,1032 0,298" fill="#000"/></mask></defs>
-        <g mask="url(#cut)" fill="#1d1d76"><path d="M352 330 C340 480 306 620 196 742 L828 742 C718 620 684 480 672 330 A172 172 0 0 0 352 330 Z"/><path d="M150 742 H874 a24 24 0 0 1 24 24 v42 a24 24 0 0 1 -24 24 H150 a24 24 0 0 1 -24 -24 v-42 a24 24 0 0 1 24 -24 Z"/><circle cx="512" cy="876" r="88"/></g>
-      </svg>
-      인벨
-    </a>
-    <a class="home" href="/terms/all/">← 약관 목록</a>
-  </div>
-</header>
-
-<main>
+<script src="/assets/topbar.js" data-page="terms"></script>
+<main class="sp-main">
   <!-- 세션 91-7 · 105-B 판본 2 · 129 판본 3(제3조의2 요금) · inbell 저장소 docs/site/terms/index.html → inbell.co.kr/terms · 본문 원고 docs/business/약관_이용약관_v3.md -->
+  <a class="sp-back" href="/terms/history/">← 지난 약관</a>
   <h1>인벨 이용약관</h1>
   <p class="meta">판본 3 · 시행일 2026년 11월 3일 · 지난 판본(<a href="./">지금 판본 보기</a>) — 판본 4 시행일(2026년 11월 4일) 전에 가입한 회원에게 2026년 12월 3일까지 적용</p>
 
@@ -200,14 +189,6 @@
     <li>회사: 상호 인벨(대표 안진우) · 사업자등록번호: (사업자등록 뒤 기재) · 주소: (사업자등록 뒤 기재) · 문의: <a href="mailto:help@inbell.co.kr">help@inbell.co.kr</a></li>
   </ol>
 </main>
-
-<footer>
-  <div class="inner">
-    <div class="brand">인벨</div>
-    <div><a href="../privacy.html">개인정보처리방침</a><span class="sep">|</span><a href="../delete-account.html">계정 삭제 요청</a></div>
-    <div class="mail"><a href="mailto:help@inbell.co.kr">help@inbell.co.kr</a></div>
-  </div>
-</footer>
 
 </body>
 </html>
