@@ -73,28 +73,6 @@ main.sp-main h1 { font-size: 30px; font-weight: 900; color: #1A1A2E; letter-spac
 /* 11-29 — 원장님께 · 학부모님께 장면 안 1120 상자도 기둥에 맞춤(1차 · 장면 넘김 페이지는 2차에서 다시 봄) */
 .slide [style*="max-width:1120px"] { max-width: calc(var(--col) + 2 * var(--pad)) !important; padding-left: var(--pad) !important; padding-right: var(--pad) !important; box-sizing: border-box !important; }
 
-/* 11-30 — 로그인 단추: 흰 바탕 · 남색 테두리 · 올리거나 누르면 남색으로 채움(어두운 장면 = 흰 테두리) */
-.tabs a.tb-login { margin-left: 8px; padding: 7px 16px; border-radius: 999px; font-weight: 800; color: #FFFFFF; opacity: 1; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.9); transition: background .15s, color .15s; }
-.tbar:not(.lt) .tabs a.tb-login:hover, .tbar:not(.lt) .tabs a.tb-login:active { background: #FFFFFF; color: #1D1D76; }
-.tbar.lt .tabs a.tb-login { background: #FFFFFF; color: #1D1D76; box-shadow: inset 0 0 0 1.5px #1D1D76; }
-.tbar.lt .tabs a.tb-login:hover, .tbar.lt .tabs a.tb-login:active { background: #1D1D76; color: #FFFFFF; }
-.tabs:has(.tb-login) { margin-right: 0; }
-@media (max-width: 420px) { .tabs a.tb-login { margin-left: 4px; padding: 6px 12px; } }
-@media (max-width: 380px) { .tabs a.tb-login { padding: 6px 10px; } }
-
-/* 11-30 — 휴대폰 「로그인」 = 앱 안내 아래 창 */
-.tb-sheet-ov { position: fixed; inset: 0; z-index: 200; background: rgba(15,15,40,.45); display: flex; align-items: flex-end; font-family: 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', system-ui, sans-serif; }
-.tb-sheet { width: 100%; background: #FFFFFF; border-radius: 22px 22px 0 0; padding: 10px 24px calc(28px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; text-align: left; animation: tbsh .22s ease-out; }
-@keyframes tbsh { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-.tb-grip { align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D5D8E2; }
-.tb-sh-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.tb-sh-h b { font-size: 19px; color: #1A1A2E; }
-.tb-x { border: 0; background: none; font-size: 22px; color: #94A3B8; cursor: pointer; padding: 4px; }
-.tb-sheet p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #475569; }
-.tb-store { margin-top: 6px; height: 50px; border-radius: 12px; background: #1D1D76; color: #FFFFFF; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-.tb-sm { font-size: 13px; color: #64748B; text-align: center; }
-.tb-pc { margin-top: 4px; padding-top: 12px; border-top: 1px solid #E5E8EF; font-size: 13px; color: #64748B; text-align: center; }
-.tb-pc b { color: #1D1D76; }
 
 
 /* 11-30 4회차 — 사이트맵 네 묶음 · 낱말 중간 줄바꿈 없음 */
@@ -115,5 +93,3 @@ main.sp-main h1 { font-size: 30px; font-weight: 900; color: #1A1A2E; letter-spac
 .ch.last .scroll.sf-par > .endwrap { flex: none; width: 100%; box-sizing: border-box; }
 .ch.last .scroll > .sfoot { width: 100%; flex: none; margin-top: auto; }
 @media (min-width: 1024px) { .ch.last .scroll.sf-par > .endwrap { padding-bottom: 28px; } }
-/* 로그인 단추 모서리 = 머리 줄 로고(30px 둥근 네모 · rx 230/1024)와 같은 px */
-.tabs a.tb-login { border-radius: calc(30px * 230 / 1024); }
