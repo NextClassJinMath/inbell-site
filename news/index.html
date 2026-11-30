@@ -32,6 +32,13 @@
   details.post > summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 8px; }
   .chev { margin-left: auto; width: 18px; height: 18px; flex: none; transition: transform .15s; }
   details[open] .chev { transform: rotate(180deg); }
+  .post { scroll-margin-top: 84px; }
+  .post.old { display: none; }
+  main.news-all .post.old { display: block; }
+  .more-wrap { display: flex; justify-content: center; margin-top: 8px; }
+  .more { font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid #D7DBE4; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  .more:hover { border-color: var(--navy); }
+  .more:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
   details.post:not([open]) { padding-top: 14px; padding-bottom: 14px; }
   .post p { font-size: 14px; color: var(--soft); line-height: 1.55; }
   .list { overflow: hidden; }
@@ -51,194 +58,210 @@
 <script src="/assets/topbar.js" data-page="news"></script>
 <main class="sp-main">
 <h1>인벨 소식</h1>
-<details class="card post" open>
+<details class="card post" id="v1-0-95" open>
   <summary><span class="pill">업데이트 1.0.95</span><span class="day">2026년 11월 29일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>개인 설정을 내 계정 · 앱 쓰는 방식 · 인벨 세 묶음으로 정리했어요.<br>로그아웃과 복구 계정은 「계정 관리」에서 찾을 수 있어요.<br>「인벨 소식」에서 업데이트 소식을, 「약관 · 개인정보처리방침」에서 약관을 홈페이지로 바로 볼 수 있어요.</p>
 </details>
-<details class="card post">
+<details class="card post" id="v1-0-94">
   <summary><span class="pill">업데이트 1.0.94</span><span class="day">2026년 11월 25일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>선생님을 휴직이나 퇴사로 바꿀 때 확인 창이 떠요. 자녀가 같은 학원에 다니는 선생님은 휴직할 때도 학부모로 남을 수 있고, 근무중으로 바꾸면 그대로 돌아와요.<br>첫 화면을 아래로 당기면 학원 목록을 다시 불러와요.<br>관리자 권한 설명을 더 알기 쉽게 고쳤어요.</p>
 </details>
-<details class="card post">
+<details class="card post" id="v1-0-93">
   <summary><span class="pill">업데이트 1.0.93</span><span class="day">2026년 11월 25일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>원장님이 선생님에게 관리자 권한을 줄 수 있어요. 선생님 정보와 선생님 등록 화면에서 켜고 끌 수 있어요.<br>휴직 중인 선생님은 퇴사처럼 학원에 들어올 수 없어요. 근무중으로 바꾸면 그대로 돌아와요.</p>
 </details>
-<details class="card post">
+<details class="card post" id="v1-0-92">
   <summary><span class="pill">업데이트 1.0.92</span><span class="day">2026년 11월 25일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>휴직 중인 선생님에게는 신규생 상담 일정과 상담 정보가 보이지 않아요.</p>
 </details>
-<details class="card post">
+<details class="card post" id="v1-0-91">
   <summary><span class="pill">업데이트 1.0.91</span><span class="day">2026년 11월 24일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>상담 목록을 더 간단하게 했어요. 위 거르기는 「내 대화」 「안 읽음」 두 개이고, 각 줄에는 안 읽은 글 수만 보여요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-90">
   <summary><span class="pill">업데이트 1.0.90</span><span class="day">2026년 11월 24일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>상담 목록 위 거르기를 「내 대화」 「안 읽음」 두 개로 줄였어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-89">
   <summary><span class="pill">업데이트 1.0.89</span><span class="day">2026년 11월 24일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>상담 목록이 오른쪽에 보이는 시각 순서대로 정렬돼요. 등원·하원·결석 카드나 예고가 온 대화도 맨 위로 올라와요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-88">
   <summary><span class="pill">업데이트 1.0.88</span><span class="day">2026년 11월 24일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>대화방 말풍선을 길게 누르면 「복사」와 「선택 복사」가 떠요. PC에서는 말풍선을 마우스로 긁거나 오른쪽 단추를 눌러 복사할 수 있어요.<br>휴대폰 자판의 엔터로 줄을 바꿀 수 있어요. 보내기는 오른쪽 단추로 해요. 긴 글은 다섯 줄까지 보이고 그 뒤로는 칸 안에서 밀려요.<br>PC에서는 Enter로 보내고 Shift + Enter로 줄을 바꿔요. 줄을 바꾼 뒤에도 글이 끊기지 않고 이어서 써져요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-87">
   <summary><span class="pill">업데이트 1.0.87</span><span class="day">2026년 11월 20일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>PC와 웹에서 새로 만든 학원의 처음 안내 창이 눌리지 않던 것을 고쳤어요.<br>「인벨 시작하기」 카드의 길 안내를 지금 화면에 맞게 고쳤고, 「위치 보기」가 그 자리를 짚어 드려요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-86">
   <summary><span class="pill">업데이트 1.0.86</span><span class="day">2026년 11월 20일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>PC 창을 화면 절반으로 줄여도 학생 여러 명을 골랐을 때 「바꾸기」 단추가 늘 아래에 보여요.<br>홈 「잊지 말고 챙기세요」 줄로 들어오면 「내 수업」으로 보고 있었어도 모든 수업의 학생을 보여 드려요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-85">
   <summary><span class="pill">업데이트 1.0.85</span><span class="day">2026년 11월 20일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>홈 「잊지 말고 챙기세요」 줄을 누르면 그 학생들만 걸러 보여 드려요. 학생 화면이 저절로 열리지 않아요.<br>선생님 달력에는 신규생 상담이 이름 없이 시간만 보여요.<br>보안을 강화했어요. 다른 기기에서 내 번호로 인증을 여러 번 요청해도 내 휴대폰의 로그인은 막히지 않아요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-84">
   <summary><span class="pill">업데이트 1.0.84</span><span class="day">2026년 11월 20일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>홈 「잊지 말고 챙기세요」에서 지각 예고 · 무단 지각 · 결석 예고 · 조퇴 신청 줄을 누르면 그 학생만 걸러 보여 드려요. 한 명이면 그 학생을 바로 열어요.<br>수업 미배정 학생이 한 명이면 「배정하기」를 누를 때 그 학생의 수업 넣기 창이 바로 열려요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-83">
   <summary><span class="pill">업데이트 1.0.83</span><span class="day">2026년 11월 20일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>PC와 웹에서 처음 안내가 한 단계만 보이고 끝나던 것을 고쳤어요. 이제 왼쪽 메뉴도 함께 짚어 드려요.<br>넓은 화면에서 학생 현황이나 오늘 시간표를 열면 왼쪽 메뉴에 선택 표시 자국이 남던 것을 고쳤어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-82">
   <summary><span class="pill">업데이트 1.0.82</span><span class="day">2026년 11월 20일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학원 홈에 학생 현황을 더했어요. 학교·학년별 인원과 이달 들어오고 나간 학생을 한눈에 볼 수 있어요.<br>수업 인원에 퇴원하거나 학원을 나간 학생이 세어지던 것을 고쳤어요.<br>학부모님께 보내는 앱 설치 안내 문자와 상담 안내 문자를 정중한 말투로 다듬었어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-81">
   <summary><span class="pill">업데이트 1.0.81</span><span class="day">2026년 11월 19일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학생에게 보내는 안내문 양식의 글을 학부모님께 드리는 정중한 말투로 바꿨어요.<br>PC와 웹 넓은 화면의 머리판과 메뉴 경계를 휴대폰과 같게 맞추고, 인벨 홈에서는 학원 메뉴가 나오지 않게 했어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-80">
   <summary><span class="pill">업데이트 1.0.80</span><span class="day">2026년 11월 19일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>수업을 고쳐 저장할 때 화면에 보이지 않던 학생과 선생님이 빠지지 않도록 고쳤어요.<br>PC와 웹 기능 안내의 뒤로 단추를 다른 화면처럼 왼쪽에 두었어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-79">
   <summary><span class="pill">업데이트 1.0.79</span><span class="day">2026년 11월 19일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>출결을 바로잡으면 상담방에 바로잡은 카드가 새로 붙어요.<br>기능 안내 글을 다듬었어요.<br>PC와 웹에서 시간표를 넓은 표로 보고, 기능 안내를 나란히 펼쳐 볼 수 있어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-78">
   <summary><span class="pill">업데이트 1.0.78</span><span class="day">2026년 11월 19일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>PC와 웹에서 설정 · 공지 · 신규생 상담 화면도 넓은 창에 나란히 펼쳐져요.<br>설정에서 수업 · 선생님 · 재원생을 고르면 옆 칸에 바로 열려요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-77">
   <summary><span class="pill">업데이트 1.0.77</span><span class="day">2026년 11월 19일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>아래 탭에서 지금 보고 있는 탭이 더 잘 보이도록 바꿨어요.<br>설정 › 도움말에서 PC로 인벨을 쓰는 방법을 볼 수 있어요.<br>PC와 웹에서는 창을 넓히면 학생 목록과 학생 화면, 상담 목록과 대화방이 나란히 펼쳐져요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-76">
   <summary><span class="pill">업데이트 1.0.76</span><span class="day">2026년 11월 19일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학원 홈 지각 카드에서 출결과 상담을 바로 처리할 수 있어요. 「상담」은 그날 지각 알림이 온 대화방으로 바로 열려요.<br>오늘 시간표를 홈에서 보고, 선생님별·강의실별로 한눈에 볼 수 있어요. 수업마다 요일별 강의실도 정할 수 있어요.<br>학생을 등록하거나 고칠 때 같은 이름의 학생이 있으면 알려 드려요.<br>원장님 화면의 보호자 이름이 학원에 등록한 이름으로 맞춰졌어요.<br>학생 목록이 더 간단해졌어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-75">
   <summary><span class="pill">업데이트 1.0.75</span><span class="day">2026년 11월 17일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>개별 등하원 시간을 학생마다 한 번만 정하면 돼요. 수업이 둘인 날에도 지각 알림은 한 번만 가요.<br>새 대화에서 학생과 보호자를 학년·수업별로 골라 1:1이나 단체 대화를 시작할 수 있어요. 단체 대화방 이름도 바꿀 수 있어요.<br>공지 일정에 떨어진 날짜를 여러 기간으로 넣을 수 있어요.<br>앱을 아직 설치하지 않은 보호자가 있으면 대화방에서 바로 설치 안내를 보낼 수 있어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-74">
   <summary><span class="pill">업데이트 1.0.74</span><span class="day">2026년 11월 17일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>개별 등하원 시간을 학생마다 한 번만 정하면 돼요. 수업이 여러 개여도 한 줄로 보여요.<br>수업이 둘인 날에도 지각 알림은 한 번만 가요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-73">
   <summary><span class="pill">업데이트 1.0.73</span><span class="day">2026년 11월 16일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>원장님·선생님이 「지각 발생」 알림을 누르면 그 학생 대화방의 지각 카드로 바로 가요.<br>수업이 없는 날에 결석·지각·조퇴를 알리려 하면 이유를 바로 알려 드려요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-72">
   <summary><span class="pill">업데이트 1.0.72</span><span class="day">2026년 11월 11일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>선생님이 학부모님 대신 결석·지각·조퇴를 미리 알릴 수 있어요.<br>앱 안 설정에서 「기능 안내」를 볼 수 있어요.<br>공지 쓰기와 학원 만들기가 더 쉬워졌어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-71">
   <summary><span class="pill">업데이트 1.0.71</span><span class="day">2026년 11월 8일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학생 화면이 보기 쉽게 바뀌었어요.<br>수업 시간 입력이 더 편해졌어요.<br>알림 아이콘이 인벨 색으로 보여요(삼성 폰).</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-70">
   <summary><span class="pill">업데이트 1.0.70</span><span class="day">2026년 11월 7일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학원 홈에서 오늘 출결과 지각·결석·조퇴 예고를 한눈에 볼 수 있어요.<br>학생 탭에서 이름 검색과 상태별로 골라 보기가 쉬워졌어요.<br>상담 목록이 최근 대화 순으로 정리되고, 답할 대화를 따로 모아 볼 수 있어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-69">
   <summary><span class="pill">업데이트 1.0.69</span><span class="day">2026년 11월 6일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>대화방에 날짜가 날마다 표시됩니다.<br>결석·지각·조퇴를 알릴 때 덧붙인 말이 선생님께 함께 보입니다.<br>알림이 온 상담방도 목록에서 마지막 글이 보입니다.<br>알리기 창에 수업 이름이 함께 보입니다.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-68">
   <summary><span class="pill">업데이트 1.0.68</span><span class="day">2026년 11월 5일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>원장님이 모든 학생 상담방에 안내와 출결·숙제 요약을 한 번에 보낼 수 있습니다.<br>상담 목록 줄 모양을 정리했습니다.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-67">
   <summary><span class="pill">업데이트 1.0.67</span><span class="day">2026년 11월 5일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>수업이 없는 날인 학생도 학생 탭에 표시됩니다.<br>펼쳐 둔 묶음이 그대로 유지됩니다.<br>알림 아이콘을 인벨 로고로 바꿨습니다.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-66">
   <summary><span class="pill">업데이트 1.0.66</span><span class="day">2026년 11월 5일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학생·상담 목록의 글자가 더 또렷해지고 모양이 가지런해졌어요<br>상담 묶음 이름이 겹칠 때만 선생님 이름을 붙여요<br>앱 설치 안내문에서 시작 날짜를 고를 수 있어요<br>날짜 고르기가 화면 가운데 창으로 통일됐어요</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-65">
   <summary><span class="pill">업데이트 1.0.65</span><span class="day">2026년 11월 4일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학생 명단에서 바로 그 학생 상담만 모아 볼 수 있어요<br>출결 창이 더 간단해졌어요(원장님은 바로 전화·문자)<br>학원을 새로 만들 때 나이 확인과 복구 계정 연결을 한 번 해요</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-64">
   <summary><span class="pill">업데이트 1.0.64</span><span class="day">2026년 11월 4일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>출결을 고치면 보호자에게 바로잡은 내용이 함께 전해져요<br>퇴원 처리 전에 한 번 더 확인해요<br>자잘한 화면 다듬기</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-63">
   <summary><span class="pill">업데이트 1.0.63</span><span class="day">2026년 11월 4일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>상담 목록이 수업별로 묶여 보여요. 여러 상담방을 골라 안내나 출결·숙제 요약을 한 번에 보낼 수 있어요.<br>학생 출결·숙제·안내를 한 창에서 처리하고, 잘못 눌렀으면 바로 되돌릴 수 있어요.<br>학생을 고른 뒤 수업 넣기 · 학생 추가 창이 쉬워졌어요.<br>보호자 관계를 바꾸거나 다시 등원 처리하기가 편해졌어요. PC에서는 엔터로 바로 보내요.<br>앱 설치 안내문에 시작 날짜를 넣을 수 있어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-62">
   <summary><span class="pill">업데이트 1.0.62</span><span class="day">2026년 11월 3일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학생 정보 화면을 한눈에 보기 쉽게 바꿨어요(학교 · 출결번호 · 등록일 · 다닌 기간).<br>학생을 고르면 출결과 숙제를 따로 기록해요. 숙제만 적어도 출결은 그대로예요.<br>이미 등원한 학생을 다시 등원 처리해도 알림이 또 가지 않아요.<br>키오스크 출결 현황에 등원·하원 기록이 하나씩 쌓여요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-61">
   <summary><span class="pill">업데이트 1.0.61</span><span class="day">2026년 11월 3일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학원 로고가 PC·웹에서도 또렷하게 보여요.<br>설정·학원 정보 수정 화면의 로고 칸 테두리 끊김을 고쳤어요.<br>로고를 한 번 받으면 기기에 저장해 두고 다시 받지 않아요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-60">
   <summary><span class="pill">업데이트 1.0.60</span><span class="day">2026년 11월 3일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>상담이 수업마다 담당 선생님과 하는 방으로 바뀌었어요.<br>학생 명단에서 여러 명을 골라 상태와 지각 자동 대응을 한 번에 바꿀 수 있어요.<br>「반」 대신 「수업」으로 부릅니다.<br>대화를 읽으면 알림과 앱 아이콘 숫자가 함께 정리돼요.<br>출결·숙제 요약에 고른 날짜가 그대로 표시돼요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-59">
   <summary><span class="pill">업데이트 1.0.59</span><span class="day">2026년 11월 2일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>새 상담은 대화방을 열면 바로 확인 처리돼요.<br>학원이 부탁한 일을 홈에서 「할 일」로 알려 드려요.<br>홈 화면이 넓은 화면에서도 자연스럽게 보여요.<br>PC에서 누를 수 있는 곳에 마우스를 올리면 바로 알 수 있어요.<br>학생 등록 중 「완료」를 누르면 키보드가 내려가고 등록 단추가 바로 보여요.<br>학생 등록 화면이 더 부드럽게 움직여요.<br>학생 정보 수정에서도 연락처로 보호자 번호를 넣을 수 있어요.<br>PC에서도 학원 로고를 확대해 필요한 부분만 잘라 쓸 수 있어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-58">
   <summary><span class="pill">업데이트 1.0.58</span><span class="day">2026년 11월 1일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>상담 숫자가 사람이 보낸 글만 세도록 바뀌었어요.<br>상담 목록에서 답할 글과 학원 알림이 한눈에 구분돼요.<br>반이 정해지지 않은 학생을 홈에서 바로 알려 드려요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-57">
   <summary><span class="pill">업데이트 1.0.57</span><span class="day">2026년 11월 1일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>홈 화면이 새로워졌어요. 잊지 말고 챙길 일을 한눈에 보고 바로 처리할 수 있어요.<br>학원이 요청하면 보호자 주소를 앱에서 바로 입력할 수 있어요.<br>프로필·학원 로고 사진을 올리기 전에 미리 볼 수 있어요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-56">
   <summary><span class="pill">업데이트 1.0.56</span><span class="day">2026년 10월 31일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>지각 알림을 누르면 우리 아이 대화방으로 바로 열리도록 고쳤어요.<br>한 학원에 다니는 자녀가 둘 이상일 때 홈 화면이 제대로 보이지 않던 문제를 고쳤어요.<br>알림이 열 화면을 찾지 못하면 홈으로 안내해요.</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-55">
   <summary><span class="pill">업데이트 1.0.55</span><span class="day">2026년 10월 30일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>· 학부모 홈 「우리 아이」 · 학생 홈 「내 수업」 카드가 새로워졌어요(요일별 수업 시간 한눈에)<br>· 출발·숙제 알림 시각을 카드에서 바로 정해요<br>· 아이가 알림을 「확인」하면 학부모 홈에 바로 보여요<br>· 학생은 알림 소리를 고를 수 있어요(소리 · 진동만 · 조용히)</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-54">
   <summary><span class="pill">업데이트 1.0.54</span><span class="day">2026년 10월 29일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>· 수업/반 관리가 새로워졌어요(선생님별 보기 · 반·학생 이름 검색 · 반 순서 바꾸기)<br>· 반 카드에 요일별 수업 시간이 한눈에 보여요<br>· 학부모 학생 탭 수업도 같은 카드로 보여요<br>· 화면 제목 가운데 맞춤 · 학원 정보 로고 등 다듬기</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-53">
   <summary><span class="pill">업데이트 1.0.53</span><span class="day">2026년 10월 29일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>· 처음 시작 안내를 새로 만들었어요(할 일 두 가지 · 기능 위치 보기)<br>· 반 만들기 · 학원 정보 저장 뒤 바로 목록으로 돌아가요<br>· 대화방이 생기면 시작 안내가 떠요<br>· 홈 지각 알림 · 안내문 단추 · 화면 제목 등 다듬기</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-52">
   <summary><span class="pill">업데이트 1.0.52</span><span class="day">2026년 10월 28일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>처음 학원을 만들면 다음 할 일이 홈 맨 위에 보여요<br>학생을 등록하면 보호자 설치 상태가 바로 보여요<br>연락처에서 번호를 가져와도 이름은 그대로예요<br>자녀 등록 동의가 한 화면에서 끝나요<br>원장님·선생님이 보호자 이름을 고칠 수 있어요<br>학부모님도 설정에서 학원 정보를 볼 수 있어요<br>화면 제목과 단추 모양을 통일했어요</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-51">
   <summary><span class="pill">업데이트 1.0.51</span><span class="day">2026년 10월 27일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>학원 홈 바로 가기가 더 깔끔해졌어요<br>답 기다리는 상담이 숫자로 보여요<br>공지를 쓸 때 앱 알림 끄기가 더 간단해졌어요<br>학생 목록에서 한 번에 모두 고를 수 있어요<br>원장님·선생님 자녀도 학원 홈에서 바로 챙길 수 있어요<br>알림 아이콘이 인벨 모양으로 바뀌었어요</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-50">
   <summary><span class="pill">업데이트 1.0.50</span><span class="day">2026년 10월 26일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>공지 앱 알림을 끄고 올릴 수 있어요<br>누가 공지를 안 읽었는지 보고, 그분들께만 다시 알릴 수 있어요<br>알림을 누르면 바로 그 화면으로 가요<br>자녀 폰에 인벨이 없으면 학원 홈에서 알려 드려요<br>로그인 화면에 이용약관 안내가 더해졌어요</p>
 </details>
-<details class="card post">
+<details class="card post old" id="v1-0-36">
   <summary><span class="pill">업데이트 1.0.36</span><span class="day">2026년 10월 3일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>인벨 1.0.36 업데이트<br>· 출발 알림·숙제 시작 알림: 학부모가 자녀별로 켜면 학생 폰에 알림이 가요.<br>· 반 수정·닫기: 반 카드를 눌러 이름·시간·담당·학생을 바로 고쳐요. 원장님은 반을 닫을 수 있어요(기록은 남아요).<br>· 학원 탈퇴: 선생님·학부모·학생이 앱에서 바로 탈퇴할 수 있어요.<br>· 보호자 추가·삭제: 학생 정보 수정에서 보호자를 다시 연결할 수 있어요.<br>· 자료 내보내기: 원장님이 학생·출결·숙제·상담 자료를 엑셀로 내보낼 수 있어요.<br>· 보호자 관계에 &#x27;조부모님&#x27;을 그대로 저장해요.<br>· 출결·대화 목록 표시 개선, 태블릿 화면 정리, 그 밖의 오류 수정</p>
 </details>
+<div class="more-wrap"><button type="button" class="more" id="more" data-n="42" aria-expanded="false">지난 소식 42개 더 보기</button></div>
+<script>
+// 11-30 7회차 — 최근 SHOW 개만 · 「지난 소식 N개 더 보기」 ↔ 「접기」 · 주소 #v1-0-94 = 그 소식(접혀 있으면 펼치고 이동 · 앱에서 특정 소식으로 들어오는 길)
+(function () {
+  var b = document.getElementById('more'), m = document.querySelector('main');
+  var set = function (on) { m.classList.toggle('news-all', on); if (b) { b.textContent = on ? '접기' : '지난 소식 ' + b.dataset.n + '개 더 보기'; b.setAttribute('aria-expanded', on ? 'true' : 'false'); } };
+  if (b) b.addEventListener('click', function () { var on = !m.classList.contains('news-all'); set(on); if (!on) b.scrollIntoView({ block: 'center' }); });
+  var go = function () {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var e = document.getElementById(id); if (!e || !e.classList.contains('post')) return;
+    if (e.classList.contains('old')) set(true);
+    e.open = true; e.scrollIntoView({ block: 'start' });
+  };
+  go(); addEventListener('hashchange', go);
+})();
+</script>
 </main>
 </body>
 </html>

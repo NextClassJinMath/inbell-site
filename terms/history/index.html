@@ -32,6 +32,13 @@
   details.post > summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 8px; }
   .chev { margin-left: auto; width: 18px; height: 18px; flex: none; transition: transform .15s; }
   details[open] .chev { transform: rotate(180deg); }
+  .post { scroll-margin-top: 84px; }
+  .post.old { display: none; }
+  main.news-all .post.old { display: block; }
+  .more-wrap { display: flex; justify-content: center; margin-top: 8px; }
+  .more { font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid #D7DBE4; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  .more:hover { border-color: var(--navy); }
+  .more:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
   details.post:not([open]) { padding-top: 14px; padding-bottom: 14px; }
   .post p { font-size: 14px; color: var(--soft); line-height: 1.55; }
   .list { overflow: hidden; }
