@@ -32,6 +32,13 @@
   details.post > summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 8px; }
   .chev { margin-left: auto; width: 18px; height: 18px; flex: none; transition: transform .15s; }
   details[open] .chev { transform: rotate(180deg); }
+  .post { scroll-margin-top: 84px; }
+  .post.old { display: none; }
+  main.news-all .post.old { display: block; }
+  .more-wrap { display: flex; justify-content: center; margin-top: 8px; }
+  .more { font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid #D7DBE4; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  .more:hover { border-color: var(--navy); }
+  .more:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
   details.post:not([open]) { padding-top: 14px; padding-bottom: 14px; }
   .post p { font-size: 14px; color: var(--soft); line-height: 1.55; }
   .list { overflow: hidden; }
@@ -52,9 +59,9 @@
 <main class="sp-main">
 <h1>약관 · 개인정보처리방침</h1>
 <div class="card list">
-<a href="../"><span class="t"><b>이용약관</b><span>2026년 11월 4일부터 적용 중</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a href="../../privacy.html"><span class="t"><b>개인정보처리방침</b><span>2026년 11월 4일부터 적용 중</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="../"><span class="t"><b>서비스 이용약관</b><span>2026년 11월 4일부터 적용 중</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a href="../tuition.html"><span class="t"><b>원비 서비스 이용약관</b><span>2026년 11월 3일부터 적용 중</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="../../privacy.html"><span class="t"><b>개인정보처리방침</b><span>2026년 11월 4일부터 적용 중</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 <div class="card list">
 <a href="../history/"><span class="t"><b>지난 약관 보기</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

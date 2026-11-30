@@ -25,7 +25,8 @@
       ['소개 영상', null, [['', '원장님께'], ['parent', '학부모님께']]],  // 11-30 6회차 — 묶음 제목 「소개」 → 「소개 영상」
       ['사용하기', null, [['help/', '기능 안내'], ['get', '다운로드']]],
       ['인벨', null, [['news/', '인벨 소식'], ['mailto:help@inbell.co.kr', '문의하기']]],
-      ['약관', 'terms/all/', [['terms/', '이용약관'], ['privacy.html', '개인정보처리방침'], ['terms/tuition.html', '원비 서비스 이용약관']]]
+      // 11-30 7회차 — 약관 = 두 줄(개인정보처리방침 · 이용약관 → 약관 목록) · 셋째 값 = 그 줄을 굵게 할 페이지들
+      ['약관', 'terms/all/', [['privacy.html', '개인정보처리방침'], ['terms/all/', '이용약관', ['/terms/all', '/terms', '/terms/tuition.html', '/terms/history', '/terms/v3.html']]]]
     ];
     var norm = function (p) { return p.replace(/index\.html$/, '').replace(/\/$/, ''); };
     var here = norm(location.pathname.slice(base.length - 1));
@@ -35,7 +36,7 @@
       fh += '<div class="sf-g">' + (g[1] ? '<a class="sf-h" href="' + base + g[1] + '">' + g[0] + '</a>' : '<p class="sf-h">' + g[0] + '</p>');
       g[2].forEach(function (l) {
         var ext = /^(mailto:|https:)/.test(l[0]);
-        var on = !ext && norm('/' + l[0]) === here;
+        var on = !ext && (l[2] ? l[2].indexOf(here) >= 0 : norm('/' + l[0]) === here);
         fh += '<a href="' + (ext ? l[0] : base + l[0]) + '"' + (/^https:/.test(l[0]) ? ' target="_blank" rel="noopener"' : '') + (on ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
       });
       fh += '</div>';
