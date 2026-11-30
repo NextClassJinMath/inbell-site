@@ -58,7 +58,7 @@ main.sp-main h1 { font-size: 30px; font-weight: 900; color: #1A1A2E; letter-spac
 
 /* 11-29 — 맨 아래 사이트맵(topbar.js 가 넣음 · 모든 페이지 같은 한 벌) · 지금 페이지 = 남색 굵게 */
 .sfoot { background: #F5F6FA; border-top: 1px solid #E5E8EF; font-family: 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', system-ui, sans-serif; line-height: 1.5; text-align: left; color: #64748B; }
-.sfoot .sf-in { max-width: var(--col); margin: 0 auto; padding: 40px var(--pad) 32px; box-sizing: content-box; }
+.sfoot .sf-in { max-width: var(--col); margin: 0 auto; padding: 28px var(--pad) 22px; box-sizing: content-box; }
 .sfoot .sf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
 .sfoot .sf-g { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .sfoot .sf-h { margin: 0 0 2px; font-size: 13px; font-weight: 800; color: #1A1A2E; text-decoration: none; }
@@ -66,9 +66,9 @@ main.sp-main h1 { font-size: 30px; font-weight: 900; color: #1A1A2E; letter-spac
 .sfoot .sf-g a:not(.sf-h) { font-size: 14px; font-weight: 400; color: #475569; text-decoration: none; }
 .sfoot .sf-g a:not(.sf-h):hover { color: #1D1D76; text-decoration: underline; }
 .sfoot .sf-g a[aria-current="page"] { color: #1D1D76; font-weight: 800; }
-.sfoot .sf-co { margin-top: 32px; padding-top: 18px; border-top: 1px solid #E5E8EF; font-size: 12.5px; color: #94A3B8; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.sfoot .sf-co { margin-top: 22px; padding-top: 14px; border-top: 1px solid #E5E8EF; font-size: 12.5px; color: #94A3B8; display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .sfoot .sf-co a { color: #94A3B8; text-decoration: none; }
-@media (max-width: 760px) { .sfoot .sf-in { padding-top: 32px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); } .sfoot .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; } }
+@media (max-width: 760px) { .sfoot .sf-in { padding-top: 24px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); } .sfoot .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; } }
 
 /* 11-29 — 원장님께 · 학부모님께 장면 안 1120 상자도 기둥에 맞춤(1차 · 장면 넘김 페이지는 2차에서 다시 봄) */
 .slide [style*="max-width:1120px"] { max-width: calc(var(--col) + 2 * var(--pad)) !important; padding-left: var(--pad) !important; padding-right: var(--pad) !important; box-sizing: border-box !important; }
@@ -96,12 +96,24 @@ main.sp-main h1 { font-size: 30px; font-weight: 900; color: #1A1A2E; letter-spac
 .tb-pc { margin-top: 4px; padding-top: 12px; border-top: 1px solid #E5E8EF; font-size: 13px; color: #64748B; text-align: center; }
 .tb-pc b { color: #1D1D76; }
 
-/* 11-30 — 원장님께 · 학부모님께 마지막 장: 「사이트 전체 보기」 · 아래에서 올라오는 사이트맵 */
-.sf-open { border: 0; background: none; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700; color: #64748B; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; }
-.sf-open:hover { color: #1D1D76; }
-.sf-open::after { content: ""; width: 7px; height: 7px; border-left: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg) translate(1px, 1px); }
-.sf-drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; max-height: 86vh; overflow: auto; transform: translateY(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); box-shadow: 0 -12px 40px rgba(26,26,46,.16); border-radius: 20px 20px 0 0; background: #F5F6FA; visibility: hidden; }
-.sf-drawer.on { transform: none; visibility: visible; }
-.sf-drawer .sfoot { border-top: 0; }
-.sf-close { display: flex; justify-content: center; width: 100%; padding: 12px 0 0; border: 0; background: none; cursor: pointer; }
-.sf-close span { width: 44px; height: 5px; border-radius: 3px; background: #CBD0DC; }
+
+/* 11-30 4회차 — 사이트맵 네 묶음 · 낱말 중간 줄바꿈 없음 */
+.sfoot .sf-g a, .sfoot .sf-h { white-space: nowrap; word-break: keep-all; }
+/* 원장님께 마지막 장 — 사이트맵 = 장면 바닥(장면 줄이기 밖 · /get 과 같은 크기 · 화면 가로 끝까지) · PC = 한 화면에 함께(그만큼 장면 아래 자리를 비움) · 휴대폰 · 태블릿 = 마지막 장에서 이어 내리기 */
+.slide.sf-last > .sfoot { flex: none; width: 100%; box-sizing: border-box; }
+@media (min-width: 1024px) {
+  .slide.sf-last > .sfoot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .slide.sf-last .lastwrap { padding-bottom: calc(var(--sfh, 220px) + 28px) !important; }
+}
+@media (max-width: 1023px) {
+  .slide.sf-last { flex-direction: column !important; justify-content: flex-start !important; align-items: stretch !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+  .slide.sf-last > .fit { flex: none; }
+  .slide.sf-last .lastwrap { padding-bottom: 28px !important; min-height: 0 !important; }
+}
+/* 학부모님께 마지막 장 — 스크롤 끝에 사이트맵 · 내용이 짧으면 바닥에 붙음 */
+.ch.last .scroll.sf-par { display: flex; flex-direction: column; }
+.ch.last .scroll.sf-par > .endwrap { flex: none; width: 100%; box-sizing: border-box; }
+.ch.last .scroll > .sfoot { width: 100%; flex: none; margin-top: auto; }
+@media (min-width: 1024px) { .ch.last .scroll.sf-par > .endwrap { padding-bottom: 28px; } }
+/* 로그인 단추 모서리 = 머리 줄 로고(30px 둥근 네모 · rx 230/1024)와 같은 px */
+.tabs a.tb-login { border-radius: calc(30px * 230 / 1024); }

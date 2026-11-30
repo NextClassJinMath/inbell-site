@@ -50,53 +50,62 @@
     var run = function () { dlt.classList.remove('shine'); void dlt.offsetWidth; dlt.classList.add('shine'); setTimeout(function () { dlt.classList.remove('shine'); }, 1300); };
     setTimeout(function () { run(); setInterval(run, 7000); }, 1500);
   }
-  // 11-29 — 맨 아래 사이트맵(모든 페이지 같은 한 벌) · 원장님께 · 학부모님께는 2차에서 마지막 장 아래에 붙임
+  // 11-29 — 맨 아래 사이트맵(모든 페이지 같은 한 벌) · 11-30 4회차 = 네 묶음 · 가장 긴 묶음 3줄(지난 약관 · 계정 삭제는 약관 목록 · 개인정보처리방침에서)
   {
     var SM = [
       ['소개', null, [['', '원장님께'], ['parent', '학부모님께']]],
-      ['사용하기', null, [['get', '다운로드'], ['https://app.inbell.co.kr/', '로그인'], ['help/', '기능 안내']]],
+      ['사용하기', null, [['help/', '기능 안내'], ['get', '다운로드'], ['https://app.inbell.co.kr/', '로그인']]],
       ['인벨', null, [['news/', '인벨 소식'], ['mailto:help@inbell.co.kr', '문의하기']]],
-      ['약관', 'terms/all/', [['terms/', '이용약관'], ['privacy.html', '개인정보처리방침'], ['terms/tuition.html', '원비 서비스 이용약관'], ['terms/history/', '지난 약관'], ['delete-account.html', '계정 삭제']]]
+      ['약관', 'terms/all/', [['terms/', '이용약관'], ['privacy.html', '개인정보처리방침'], ['terms/tuition.html', '원비 서비스 이용약관']]]
     ];
     var norm = function (p) { return p.replace(/index\.html$/, '').replace(/\/$/, ''); };
     var here = norm(location.pathname.slice(base.length - 1));
     if (here.indexOf('/help') === 0) here = '/help';
-    if (here === '/terms/v3.html') here = '/terms/history';
     var fh = '<div class="sfoot" role="contentinfo"><div class="sf-in"><div class="sf-grid">';
     SM.forEach(function (g) {
       fh += '<div class="sf-g">' + (g[1] ? '<a class="sf-h" href="' + base + g[1] + '">' + g[0] + '</a>' : '<p class="sf-h">' + g[0] + '</p>');
       g[2].forEach(function (l) {
-        var mail = /^(mailto:|https:)/.test(l[0]);
-        var on = !mail && norm('/' + l[0]) === here;
-        fh += '<a href="' + (mail ? l[0] : base + l[0]) + '"' + (on ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
+        var ext = /^(mailto:|https:)/.test(l[0]);
+        var on = !ext && norm('/' + l[0]) === here;
+        fh += '<a href="' + (ext ? l[0] : base + l[0]) + '"' + (/^https:/.test(l[0]) ? ' target="_blank" rel="noopener"' : '') + (on ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
       });
       fh += '</div>';
     });
     fh += '</div><div class="sf-co"><span>인벨</span><span>대표 안진우</span><span>사업자등록번호 628-47-01025</span><a href="mailto:help@inbell.co.kr">help@inbell.co.kr</a></div></div></div>';
     var deck = page === 'owner' || page === 'parent';
-    // 11-30 — 원장님께 · 학부모님께(장면 넘김) = 마지막 장 맨 아래 「사이트 전체 보기」 또는 마지막 장에서 한 번 더 내리면 사이트맵이 아래에서 올라옴
+    // 11-30 4회차 — 바닥 고정: 내용이 창보다 짧으면 사이트맵 위 여백을 채워 회색 띠가 창 맨 아래에 붙음(사이트맵 아래 빈칸 0) · 길면 내용 끝 다음
+    var stick = function (f) {
+      var fit = function () {
+        f.style.marginTop = '0px';
+        var gap = window.innerHeight - (f.getBoundingClientRect().bottom + window.scrollY);  // 사이트맵 아래 끝 → 창 맨 아래까지 남는 높이
+        if (gap > 0) f.style.marginTop = gap + 'px';
+      };
+      fit(); addEventListener('resize', fit); addEventListener('load', fit);
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+    };
+    // 11-30 4회차 — 원장님께 · 학부모님께 = 서랍 · 「사이트 전체 보기」 없앰 → 마지막 장 맨 아래에 같은 사이트맵을 깔아 둠
     var putFoot = function () {
-      if (!deck) { document.body.insertAdjacentHTML('beforeend', fh); return; }
-      var dw = document.createElement('div'); dw.className = 'sf-drawer'; dw.setAttribute('aria-hidden', 'true');
-      dw.innerHTML = '<button type="button" class="sf-close" aria-label="사이트맵 닫기"><span></span></button>' + fh;
-      document.body.appendChild(dw);
-      var opn = function (v) { dw.classList.toggle('on', v); dw.setAttribute('aria-hidden', v ? 'false' : 'true'); document.body.classList.toggle('sfon', v); };
-      document.querySelectorAll('.sf-open').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); opn(true); }); });
-      dw.querySelector('.sf-close').addEventListener('click', function () { opn(false); });
-      var ff = document.querySelector('.fixfoot');
-      var onLast = function () { return ff && getComputedStyle(ff).visibility === 'visible' && ff.getBoundingClientRect().height > 0; };
-      window.addEventListener('wheel', function (e) {
-        if (dw.classList.contains('on')) { if (!e.target.closest('.sf-drawer')) { e.stopImmediatePropagation(); e.preventDefault(); if (e.deltaY < -8) opn(false); } return; }
-        if (e.deltaY > 8 && onLast()) { e.stopImmediatePropagation(); e.preventDefault(); opn(true); }
-      }, { capture: true, passive: false });
-      var ty = null;
-      window.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; if (dw.classList.contains('on') && !e.target.closest('.sf-drawer')) e.stopImmediatePropagation(); }, { capture: true, passive: true });
-      window.addEventListener('touchend', function (e) {
-        if (ty === null) return; var dy = ty - e.changedTouches[0].clientY; ty = null;
-        if (dw.classList.contains('on')) { if (!e.target.closest('.sf-drawer')) { e.stopImmediatePropagation(); if (dy < -40) opn(false); } return; }
-        if (dy > 40 && onLast()) { e.stopImmediatePropagation(); opn(true); }
-      }, { capture: true, passive: true });
-      window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dw.classList.contains('on')) { e.stopImmediatePropagation(); opn(false); } }, true);
+      if (!deck) { document.body.insertAdjacentHTML('beforeend', fh); stick(document.body.lastElementChild); return; }
+      document.querySelectorAll('.fixfoot').forEach(function (e) { e.remove(); });
+      var par = document.querySelector('.ch.last .scroll');                   // 학부모님께 = 마지막 장 스크롤 끝
+      if (par) {
+        par.insertAdjacentHTML('beforeend', fh); par.classList.add('sf-par');
+        // PC(1024 이상) = 내용만 줄여 사이트맵과 한 화면에(사이트맵은 줄이지 않음 · 다른 페이지와 같은 크기) · 휴대폰 · 태블릿 = 이어 내리기
+        var ew = par.querySelector('.endwrap'), pf = par.lastElementChild;
+        var zfit = function () { if (!ew) return; ew.style.zoom = 1; if (innerWidth < 1024) return;
+          var z = Math.min(1, (par.clientHeight - pf.offsetHeight) / ew.scrollHeight); ew.style.zoom = z > 0 ? z.toFixed(3) : 1; };
+        zfit(); addEventListener('resize', zfit); if (window.ResizeObserver) new ResizeObserver(zfit).observe(pf);
+        return;
+      }
+      var last = document.querySelector('.slide:last-of-type');               // 원장님께 = 마지막 장 바닥(장면 줄이기 밖 = 다른 페이지와 같은 크기)
+      if (!last) return;
+      last.classList.add('sf-last', 'scroll'); last.insertAdjacentHTML('beforeend', fh);
+      // 휴대폰 · 태블릿 = 마지막 장 안에서 이어 내림 — 내려 둔 상태에서 손가락을 내려도 앞 장으로 넘어가지 않게(맨 위에서만 앞 장)
+      ['pointerup', 'touchend'].forEach(function (t) { last.addEventListener(t, function (e) { if (last.scrollTop > 0 && last.scrollHeight > last.clientHeight + 2) e.stopPropagation(); }); });
+      var f = last.lastElementChild;
+      var sync = function () { document.documentElement.style.setProperty('--sfh', f.offsetHeight + 'px'); };
+      sync(); dispatchEvent(new Event('resize'));
+      if (window.ResizeObserver) new ResizeObserver(function () { var o = getComputedStyle(document.documentElement).getPropertyValue('--sfh'); sync(); if (o.trim() !== f.offsetHeight + 'px') dispatchEvent(new Event('resize')); }).observe(f);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', putFoot); else putFoot();
   }
