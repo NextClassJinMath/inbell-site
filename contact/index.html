@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>문의하기 — 인벨</title>
+<meta name="description" content="인벨 자주 묻는 질문과 문의 남기기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light only; --navy: #1d1d76; --ink: #1a1a2e; --soft: #475569; --grey: #64748b; --faint: #94a3b8; --bg: #f8f9fc; --line: #e8ecf4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  main.sp-main { display: flex; flex-direction: column; gap: 12px; }
+  h1 { color: var(--navy); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .lead { font-size: 15px; color: var(--soft); margin-bottom: 8px; }
+  h2 { font-size: 17px; font-weight: 800; color: var(--ink); margin: 20px 0 2px; }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 2px 12px rgba(26,26,46,0.06); }
+  .faq { overflow: hidden; }
+  .faq details + details { border-top: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px 12px 20px; font-size: 15px; font-weight: 600; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; border-radius: 12px; }
+  .faq .chev { margin-left: auto; width: 18px; height: 18px; flex: none; transition: transform .15s; }
+  .faq details[open] .chev { transform: rotate(180deg); }
+  .faq details { scroll-margin-top: 84px; }
+  .faq .a { padding: 0 20px 18px; font-size: 14.5px; color: var(--soft); line-height: 1.65; }
+  .faq .a a { color: var(--navy); font-weight: 700; }
+  .form { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .form input, .form textarea { font: inherit; font-size: 15px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #D7DBE4; border-radius: 12px; padding: 12px 14px; width: 100%; }
+  .form textarea { min-height: 140px; resize: vertical; }
+  .form input:focus, .form textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(29,29,118,.12); }
+  .form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form .count { align-self: flex-end; font-size: 12px; font-weight: 500; color: var(--faint); }
+  .form button { font: inherit; font-size: 16px; font-weight: 800; color: #fff; background: var(--navy); border: 0; border-radius: 12px; height: 50px; cursor: pointer; }
+  .form button:disabled { opacity: .6; cursor: default; }
+  .form .msg { font-size: 13.5px; color: #B4232C; min-height: 0; }
+  .form .msg:empty { display: none; }
+  .form .note { font-size: 12.5px; color: var(--grey); line-height: 1.6; }
+  .form .note a { color: var(--grey); }
+  .done { padding: 28px 20px; font-size: 16px; font-weight: 700; color: var(--navy); text-align: center; }
+</style>
+<link rel="stylesheet" href="/assets/topbar.css">
+</head>
+<body>
+<!-- 세션 187 홈페이지 8회차 — 문의하기 · 원본 = 인벨 저장소 docs/site/contact/index.html · 보내기 = Edge Function contact_submit(비밀값 없음 · 함수 주소만) -->
+<script src="/assets/topbar.js" data-page="contact"></script>
+<main class="sp-main">
+  <h1>문의하기</h1>
+  <p class="lead">궁금한 것을 먼저 찾아보시고, 없으면 아래에 남겨 주세요.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq">
+    <details id="free"><summary>정말 무료인가요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">출결 알림, 공지, 상담은 무료예요.</p></details>
+    <details id="install"><summary>학부모님이 앱을 설치하지 않으면 어떻게 되나요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">알림은 앱으로 가요. 설치하지 않은 보호자는 앱 안 「앱 설치 현황」에서 확인하고, 안내문을 보내 설치를 도와드릴 수 있어요.</p></details>
+    <details id="notice"><summary>학부모님께는 어떻게 안내하나요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">앱 안에 학부모님 안내문이 준비돼 있어요. 복사해서 카톡이나 문자로 보내기만 하시면 돼요.</p></details>
+    <details id="phone"><summary>선생님 전화번호가 학부모님께 보이나요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">보이지 않아요. 학부모님은 선생님 번호를 몰라도 앱 상담방에서 이야기할 수 있어요.</p></details>
+    <details id="attendance"><summary>학생 출결은 어떻게 기록하나요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">학원에 둔 태블릿에서 학생이 직접 누르거나, 선생님이 앱에서 기록할 수 있어요.</p></details>
+    <details id="pc"><summary>컴퓨터에서도 쓸 수 있나요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">네. Windows PC와 Mac용 인벨 프로그램을 <a href="/get">다운로드 페이지</a>에서 받을 수 있어요.</p></details>
+    <details id="alerts"><summary>알림이 너무 많이 오지 않나요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">알림 받는 시간을 정할 수 있어요. 정한 시간 밖에 온 공지 · 채팅 알림은 받기 시작 시각에 한 번에 알려 드리고, 출결 알림은 언제나 바로 와요.</p></details>
+    <details id="delete"><summary>계정은 어떻게 지우나요?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <p class="a">앱 오른쪽 위 이름을 누르고 「계정 관리」의 「회원 탈퇴」에서 지울 수 있어요. 운영 중인 학원이 있는 원장님은 학원을 먼저 정리해 주셔야 해요. 앱이 없다면 <a href="/delete-account.html">계정 삭제 안내 페이지</a>를 봐 주세요.</p></details>
+  </div>
+
+  <h2>문의 남기기</h2>
+  <div class="card" id="box">
+    <form class="form" id="cf" novalidate>
+      <label>답을 받을 이메일<input type="email" name="email" id="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label>문의 내용<textarea name="body" id="body" maxlength="2000" required></textarea></label>
+      <span class="count" id="count">0 / 2,000</span>
+      <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="msg" id="msg" role="alert"></p>
+      <button type="submit" id="send">보내기</button>
+      <p class="note">보내신 이메일로 답을 드려요. 이메일과 내용은 답을 드리는 데만 써요. · <a href="/privacy.html">개인정보처리방침</a></p>
+    </form>
+  </div>
+</main>
+<script>
+(function () {
+  // 자주 묻는 질문 — 주소 #자리표로 들어오면 그 질문을 펼치고 이동 · 펼칠 때 주소에 자리표(카톡으로 보내기)
+  var go = function () {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var d = document.getElementById(id); if (!d || d.tagName !== 'DETAILS') return;
+    d.open = true; d.scrollIntoView({ block: 'start' });
+  };
+  go(); addEventListener('hashchange', go);
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open && location.hash !== '#' + d.id) history.replaceState(null, '', '#' + d.id); });
+  });
+  // 문의 남기기 — Edge Function contact_submit(로그인 없음 · 비밀값 없음)
+  var URL_ = 'https://klykrwcgtzspwqxzqmvp.supabase.co/functions/v1/contact_submit';
+  var f = document.getElementById('cf'), em = document.getElementById('email'), bd = document.getElementById('body'), hp = document.getElementById('website');
+  var msg = document.getElementById('msg'), btn = document.getElementById('send'), cnt = document.getElementById('count');
+  var len = function (s) { return Array.from(s).length; };
+  bd.addEventListener('input', function () { cnt.textContent = len(bd.value).toLocaleString('ko-KR') + ' / 2,000'; });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); msg.textContent = '';
+    var email = em.value.trim(), body = bd.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = '이메일을 다시 확인해 주세요.'; em.focus(); return; }
+    if (len(body) < 10) { msg.textContent = '문의 내용을 10자 넘게 써 주세요.'; bd.focus(); return; }
+    if (len(body) > 2000) { msg.textContent = '문의 내용은 2,000자까지 쓸 수 있어요.'; bd.focus(); return; }
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, body: body, website: hp.value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.s === 200 && x.j.ok) { document.getElementById('box').innerHTML = '<p class="done" role="status">잘 받았어요. 보내신 이메일로 답을 드릴게요.</p>'; return; }
+        msg.textContent = x.s === 429 ? '방금 보내셨어요. 1분 뒤에 다시 보내 주세요.' : x.j.error === 'email' ? '이메일을 다시 확인해 주세요.' : x.j.error === 'length' ? '문의 내용을 10~2,000자로 써 주세요.' : '보내지 못했어요. 잠시 뒤 다시 보내 주세요.';
+        btn.disabled = false; btn.textContent = '보내기';
+      })
+      .catch(function () { msg.textContent = '보내지 못했어요. 인터넷 연결을 확인하고 다시 보내 주세요.'; btn.disabled = false; btn.textContent = '보내기'; });
+  });
+})();
+</script>
+</body>
+</html>

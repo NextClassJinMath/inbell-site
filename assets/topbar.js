@@ -24,7 +24,7 @@
     var SM = [
       ['소개 영상', null, [['', '원장님께'], ['parent', '학부모님께']]],  // 11-30 6회차 — 묶음 제목 「소개」 → 「소개 영상」
       ['사용하기', null, [['help/', '기능 안내'], ['get', '다운로드']]],
-      ['인벨', null, [['news/', '인벨 소식'], ['mailto:help@inbell.co.kr', '문의하기']]],
+      ['인벨', null, [['news/', '인벨 소식'], ['contact/', '문의하기']]],
       // 11-30 7회차 — 약관 = 두 줄(개인정보처리방침 · 이용약관 → 약관 목록) · 셋째 값 = 그 줄을 굵게 할 페이지들
       ['약관', 'terms/all/', [['privacy.html', '개인정보처리방침'], ['terms/all/', '이용약관', ['/terms/all', '/terms', '/terms/tuition.html', '/terms/history', '/terms/v3.html']]]]
     ];

@@ -23,7 +23,8 @@
 <style>
   /* 103-C — 다크 모드 규칙 없음 · <html data-theme="light"> 로 어느 기기에서나 흰 바탕(원장·학부모 페이지처럼 색 고정) */
   /* 세션 102-M — 흰 바탕 한 장 · 줄 넷 · 지금 기기 줄만 연남색 · 왼쪽 동그라미 그림 하나(같은 남색 선 아이콘 · 사과·윈도우 로고 없음) · 오른쪽 남색 「다운로드」(배지 없음) */
-  html, body { overflow: auto; height: auto; min-height: 100%; }
+  /* 11-30 8회차 — 장면 넘김용 deck.css 의 html·body 고정(height 100% · overflow hidden · overscroll none)을 다른 페이지처럼 보통 문서 스크롤로(옛 overflow:auto 덮어쓰기 = 아래 도구 막대 브라우저에서 맨 아래 사이트맵이 가려짐) */
+  html, body { overflow: visible; height: auto; min-height: 0; overscroll-behavior: auto; }
   body { background: var(--bg); }
   .page { max-width: 640px; margin: 0 auto; padding: calc(84px + env(safe-area-inset-top, 0px)) 20px 64px; display: flex; flex-direction: column; gap: 28px; }
   h1 { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -.8px; }
