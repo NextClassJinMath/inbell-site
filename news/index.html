@@ -40,6 +40,8 @@
   .more:hover { border-color: var(--navy); }
   .more:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
   details.post:not([open]) { padding-top: 14px; padding-bottom: 14px; }
+  .post .ttl { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .post p a { color: var(--navy); font-weight: 700; }
   .post p { font-size: 14px; color: var(--soft); line-height: 1.55; }
   .list { overflow: hidden; }
   .list a { min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 20px; text-decoration: none; color: var(--ink); }
@@ -58,7 +60,11 @@
 <script src="/assets/topbar.js" data-page="news"></script>
 <main class="sp-main">
 <h1>인벨 소식</h1>
-<details class="card post" id="v1-0-95" open>
+<details class="card post" id="n-free-late" open>
+  <summary><span class="pill">인벨 소식</span><span class="day">2026년 11월 30일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <b class="ttl">지각 자동 대응, 지금 시작하시면 계속 무료예요</b><p>2027년 4월 30일까지 인벨에 학원을 만드신 원장님께는, 인벨을 쓰시는 동안 지각 자동 대응을 계속 무료로 드려요. 그 뒤에 시작하시는 학원은 유료로 바뀌고, 값은 정해지면 먼저 알려 드릴게요.<br>출결 알림, 공지, 상담은 지금처럼 무료예요. 앱을 설치하지 않은 보호자께 문자로 보낼 때 드는 통신 비용만 따로예요.<br>다음으로 준비하는 것은 원비예요. 원비 청구부터 결제, 미납 관리까지 인벨에서 할 수 있도록 카드 결제를 연결할 회사와 조건을 협의하고 있어요. 연결되면 인벨을 만든 원장의 학원에서 먼저 써 보고, 이상이 없는 것을 확인한 뒤 이 소식으로 알려 드릴게요.<br>써 보시고 불편한 점은 <a href="/contact/">문의하기</a>로 알려 주세요.</p>
+</details>
+<details class="card post" id="v1-0-95">
   <summary><span class="pill">업데이트 1.0.95</span><span class="day">2026년 11월 29일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>개인 설정을 내 계정 · 앱 쓰는 방식 · 인벨 세 묶음으로 정리했어요.<br>로그아웃과 복구 계정은 「계정 관리」에서 찾을 수 있어요.<br>「인벨 소식」에서 업데이트 소식을, 「약관 · 개인정보처리방침」에서 약관을 홈페이지로 바로 볼 수 있어요.</p>
 </details>
@@ -74,7 +80,7 @@
   <summary><span class="pill">업데이트 1.0.92</span><span class="day">2026년 11월 25일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>휴직 중인 선생님에게는 신규생 상담 일정과 상담 정보가 보이지 않아요.</p>
 </details>
-<details class="card post" id="v1-0-91">
+<details class="card post old" id="v1-0-91">
   <summary><span class="pill">업데이트 1.0.91</span><span class="day">2026년 11월 24일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>상담 목록을 더 간단하게 했어요. 위 거르기는 「내 대화」 「안 읽음」 두 개이고, 각 줄에는 안 읽은 글 수만 보여요.</p>
 </details>
@@ -246,7 +252,7 @@
   <summary><span class="pill">업데이트 1.0.36</span><span class="day">2026년 10월 3일</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p>인벨 1.0.36 업데이트<br>· 출발 알림·숙제 시작 알림: 학부모가 자녀별로 켜면 학생 폰에 알림이 가요.<br>· 반 수정·닫기: 반 카드를 눌러 이름·시간·담당·학생을 바로 고쳐요. 원장님은 반을 닫을 수 있어요(기록은 남아요).<br>· 학원 탈퇴: 선생님·학부모·학생이 앱에서 바로 탈퇴할 수 있어요.<br>· 보호자 추가·삭제: 학생 정보 수정에서 보호자를 다시 연결할 수 있어요.<br>· 자료 내보내기: 원장님이 학생·출결·숙제·상담 자료를 엑셀로 내보낼 수 있어요.<br>· 보호자 관계에 &#x27;조부모님&#x27;을 그대로 저장해요.<br>· 출결·대화 목록 표시 개선, 태블릿 화면 정리, 그 밖의 오류 수정</p>
 </details>
-<div class="more-wrap"><button type="button" class="more" id="more" data-n="42" aria-expanded="false">지난 소식 42개 더 보기</button></div>
+<div class="more-wrap"><button type="button" class="more" id="more" data-n="43" aria-expanded="false">지난 소식 43개 더 보기</button></div>
 <script>
 // 11-30 7회차 — 최근 SHOW 개만 · 「지난 소식 N개 더 보기」 ↔ 「접기」 · 주소 #v1-0-94 = 그 소식(접혀 있으면 펼치고 이동 · 앱에서 특정 소식으로 들어오는 길)
 (function () {
