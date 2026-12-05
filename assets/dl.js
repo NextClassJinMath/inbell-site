@@ -10,11 +10,13 @@
   // 앱 세션 132 — 공개(대장님 11-03): 공개 주소판 두 설치 파일 = 이 저장소 릴리스(서명·공증 Mac · Windows 서명 없음)
   // 앱 세션 137-3 — PC 1.0.9(세로 축소 아이콘) = 릴리스 pc-1.0.9
   // 앱 세션 176 ⑱ — PC 1.0.12(진짜 최대화 · 창 붙이기) = 릴리스 pc-1.0.12
-  var REL = 'https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.12/';
-  var MAC = REL + 'Inbell-1.0.12.dmg';
+  // 앱 세션 197 — 윈도우 · 맥 판을 따로(윈도우 1.0.13 끌어다 놓기 · 맥은 1.0.12 그대로) · 판 번호는 pc/latest.json 의 "win" · "mac" 과 맞춘다
+  var WIN_REL = 'https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.13/';
+  var MAC_REL = 'https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.12/';
+  var MAC = MAC_REL + 'Inbell-1.0.12.dmg';
   var GET = new URL('../get/', (document.currentScript && document.currentScript.src) || location.href).pathname;
   // PC 설치 파일 주소 — 공개 때 이 한 줄만 바꾼다(빈 칸 = /get#pc). 비밀 주소는 이 공개 저장소에 절대 적지 않는다.
-  var PC_SETUP_URL = REL + 'Inbell-Setup.exe';
+  var PC_SETUP_URL = WIN_REL + 'Inbell-Setup.exe';
   var PLAY = 'https://play.google.com/store/apps/details?id=com.jinuri.inbell';
   var APPSTORE = 'https://apps.apple.com/kr/app/id6818784496';
   var ua = navigator.userAgent || '';
