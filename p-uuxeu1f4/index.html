@@ -98,6 +98,39 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
  .drop,.hlab{flex:none}
 }
 
+
+/* 12-08 휴대폰 손질 */
+.ph{border-radius:13% / 6.3%!important}.ph .scr{border-radius:11.5% / 5.5%!important}
+@media(max-width:700px){
+ /* 출결 알리기: 한 화면 */
+ #tell{position:relative!important;min-height:calc(100svh - var(--hdr))!important;height:calc(100svh - var(--hdr))!important;gap:0!important;padding:18px 16px 14px!important;grid-template-rows:auto 1fr auto!important;align-content:stretch!important;align-items:stretch!important}
+ #tell .tp{display:none!important}#tell small{margin-bottom:6px!important;font-size:14px!important}#tell h2{font-size:24px!important}
+ #tell .tst{height:auto!important;min-height:0!important;margin-top:10px!important}
+ #tell .tst .lab2{display:none!important}
+ #tell .ph{left:40%!important;top:46%!important;height:min(90%,520px)!important}
+ #tell .tcard{position:absolute!important;right:12px!important;bottom:78px!important;width:60%!important;margin:0!important;z-index:3!important}
+ #tell .tcard span{display:none!important;font-size:11px!important;margin-bottom:4px!important;text-shadow:0 1px 6px #000!important}
+ #tell .tcard img{border-radius:12px!important}
+ #tell .concl2{font-size:17px!important;margin-top:10px!important}
+ /* 공지: 부엌이 보이게 */
+ #notice .slide img{object-position:24% 70%!important}
+ #notice .nshade{background:linear-gradient(180deg,rgba(4,6,26,.85) 0%,rgba(4,6,26,.25) 32%,rgba(4,6,26,0) 50%)!important}
+ #notice .ncard{width:50%!important;left:auto!important;right:3%;top:44%!important;transform:translate(0,-50%) scale(.92)!important}
+ #notice.night .ncard,#nstage.night .ncard{transform:translate(0,-50%)!important}
+ /* 쉬운 시작: 한 화면에 하나씩 */
+ #easy .row{gap:40px!important;padding:0 10vw!important;scroll-padding:0 10vw!important}
+ #easy .ecol,#easy .ecol:first-child,#easy .ecol.ecp{width:80vw!important;align-items:center;text-align:center;scroll-snap-align:center!important}
+ #easy .ecol.ecp .eph{width:calc(var(--r) * .5);max-width:62vw}
+ /* 유료 기능: 좌우 밀기 */
+ #gift .gcards{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:4px 9% 8px;margin:0 -20px;width:auto}
+ #gift .gcards::-webkit-scrollbar{display:none}
+ #gift .gc{flex:0 0 88%;scroll-snap-align:center;padding:20px 18px!important}
+ #gift .gtop b{font-size:21px!important;white-space:nowrap}#gift .gtop{gap:10px!important}#gift .sig{width:58px!important;height:22px!important}#gift .sig i{width:13px!important;height:13px!important}#gift .wico{transform:scale(.8)}
+ #gift .gl li{font-size:14px!important}#gift .gwh .gtag,#gift .gwh b{white-space:nowrap}#gift .gwh{flex-wrap:wrap;gap:8px!important}#gift .gwh b{font-size:15.5px!important}#gift .gwhen{font-size:14px!important}
+ #gift .gdots{display:flex}
+}
+#gift .gdots{display:none;justify-content:center;gap:8px;padding-top:12px}#gift .gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}#gift .gdots i.on{background:#fff}
+@media(max-width:700px){#gift .gdots{display:flex}}
 /* 소개 2열: 고른 탭이 늘 가운데 */
 #tabs{overflow-x:auto;scrollbar-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(820px,58vw);margin:0!important;height:100%;
  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
@@ -639,6 +672,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
         <em>로그인하기 ›</em>
       </a>
     </div>
+    <div class="gdots" id="gdots"><i class="on"></i><i></i></div>
   </div>
 </section>
 
@@ -727,7 +761,7 @@ g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.cl
 <script>
 /* 마우스로 끌어 좌우 밀기(PC · 좁은 창) — 손가락은 원래대로 */
 (function(){
- document.querySelectorAll('.duo,#easy .row,#free .fgrid').forEach(function(el){
+ document.querySelectorAll('.duo,#easy .row,#free .fgrid,#gift .gcards').forEach(function(el){
   var down=false,sx=0,sl=0,moved=false;
   el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||el.scrollWidth<=el.clientWidth+2)return;down=true;moved=false;sx=e.clientX;sl=el.scrollLeft;el.style.scrollSnapType='none';el.style.cursor='grabbing';e.preventDefault()});
   addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;el.scrollLeft=sl-dx});
@@ -741,5 +775,7 @@ g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.cl
  });
 })();
 </script>
+<script>(function(){var g=document.querySelector('#gift .gcards'),d=[...document.querySelectorAll('#gdots i')];
+g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.clientWidth/2,b=0,bd=1e9;c.forEach(function(e,i){var m=Math.abs(e.offsetLeft+e.offsetWidth/2-x);if(m<bd){bd=m;b=i}});d.forEach(function(e,i){e.classList.toggle('on',i===b)})},{passive:true})})();</script>
 </body>
 </html>
