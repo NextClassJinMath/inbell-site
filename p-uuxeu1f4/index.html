@@ -19,7 +19,7 @@ h1,h2,h3,p,.by{word-break:keep-all}
 html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 :root{--hdr:var(--h2)}
 @media(max-width:900px){:root{--hdr:calc(var(--h1) + var(--h2))}}
-#top,#late,#owner,#tell,#talk,#notice,#tt,#edu,#easy,#gift,#free{scroll-snap-align:start}
+#top,#late,#owner,#tell,:is(#talk,#talk2),#notice,#tt,#edu,#easy,#gift,#free{scroll-snap-align:start}
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}.zoomable,.hero-img{transition:none!important;animation:none!important}}
 .sf{scroll-snap-align:end}
 .sf{background:#03040f;color:rgba(255,255,255,.5);font-size:13px;line-height:1.8;padding:36px 0 44px;border-top:1px solid rgba(255,255,255,.06)}
@@ -160,7 +160,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
       <a href="#top" class="on">소개</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a>
     </nav>
     <div class="side"></div>
-    <div class="btns m"><a href="#">로그인</a><a class="pri" href="download.html">다운로드</a></div>
+    <div class="btns m"><a class="pri" href="download.html">다운로드</a></div>
     <button class="ham" id="ham" aria-label="사이트 메뉴" aria-expanded="false"><span></span></button>
   </div>
   <div class="r2">
@@ -171,7 +171,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
     <nav class="tabs" id="tabs" aria-label="장면">
       <a href="#top" data-s="top">인벨</a>
       <a href="#late" data-s="late">지각 자동 대응</a>
-      <a href="#tell" data-s="tell">출결 알리기</a><a href="#talk" data-s="talk">상담</a>
+      <a href="#tell" data-s="tell">출결 예고</a><a href="#talk" data-s="talk">상담</a>
       <a href="#notice" data-s="notice">공지</a>
       <a href="#tt" data-s="tt">시간표</a>
       <a href="#edu" data-s="edu">교육청 서류</a>
@@ -184,7 +184,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
       <nav class="pop" id="pop">
         <a href="#top" data-s="top">인벨</a>
         <a href="#late" data-s="late">지각 자동 대응</a>
-          <a href="#tell" data-s="tell">출결 알리기</a><a href="#talk" data-s="talk">상담</a>
+          <a href="#tell" data-s="tell">출결 예고</a><a href="#talk" data-s="talk">상담</a>
         <a href="#notice" data-s="notice">공지</a>
         <a href="#tt" data-s="tt">시간표</a>
         <a href="#edu" data-s="edu">교육청 서류</a>
@@ -193,7 +193,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
         <a href="#gift" data-s="gift">유료 기능</a>
       </nav>
     </div>
-    <div class="btns w"><a href="#">로그인</a><a class="pri" href="download.html">다운로드</a></div>
+    <div class="btns w"><a class="pri" href="download.html">다운로드</a></div>
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="사이트 메뉴">
@@ -224,7 +224,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
   <div class="ht">
     <p>학원 행정 앱</p>
     <h1>인벨</h1>
-    <span class="by">학원장이 직접 만들고,<br class="mbr"> 매일 사용하며 업데이트합니다</span>
+    <span class="by">학원장이 직접 만들고,<br class="mbr"> 매일 사용하며 개선합니다</span>
   </div>
 </section>
 
@@ -263,7 +263,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
     </div>
     <div class="cap">
       <small>지각 자동 대응 · 학생과 학부모</small>
-      <h2>학원 갈 시간인데, 아직 집이라면</h2>
+      <h2 class="tt2">지각 자동 대응</h2><p class="sb2">학생이 지각하면, 인벨이 먼저 물어봅니다.</p>
     </div>
     <div class="card" id="card">
       <div class="t"><svg viewBox="0 80 1024 1024" aria-hidden="true"><rect x="0" y="80" width="1024" height="1024" rx="230" fill="#1d1d76"/><g clip-path="url(#bl)"><rect x="0" y="80" width="1024" height="1200" fill="#fff"/></g></svg><span>인벨</span><span>지금</span></div>
@@ -271,7 +271,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
       <p>서이준 학생이 아직 등원하지 않았어요 <span style="white-space:nowrap">(18:00 수업)</span></p>
     </div>
   </div>
-  <p class="concl">인벨이 학생과 학부모에게<br class="mbr"> 먼저 알립니다.</p>
+  <p class="concl">학생과 학부모님께<br class="mbr"> 인벨이 먼저 물어봅니다.</p>
 </section>
 
 <style>
@@ -293,7 +293,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
     <div class="oshade"></div>
     <div class="cap">
       <small>지각 자동 대응 · 원장님</small>
-      <h2>물어보는 일은,<br>이미 끝났습니다</h2>
+      <h2 class="pc-h">물어보는 일은,<br>이미 끝났습니다</h2><h2 class="tt2">원장님은 보기만 하세요</h2><p class="sb2">결과는 인벨이 보고드립니다.</p>
     </div>
     <div class="bub" id="bub"><img src="late_card.png" alt="원장 학원 홈의 지각 자동 대응 칸: 학부모에게 물어봤어요 · 무단 지각 1명 서이준 80분째"></div>
   </div>
@@ -328,8 +328,8 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
     <div class="ph"><div class="scr"><img src="tell_parent.jpg" alt="학부모 앱 「오늘 지각 알리기」 창: 지각 · 결석 · 조퇴 고르기 · 도착 시각 12:10(10분 늦게) · 이유 고르기 · 학원에 알리기"></div></div>
   </div>
   <div class="tcol">
-    <div class="ttx"><small>지각 · 결석 · 조퇴 알리기</small>
-    <h2>결석 연락,<br>이제 전화로 받지 않습니다</h2>
+    <div class="ttx"><small>지각 · 결석 · 조퇴 예고</small>
+    <h2 class="tt2">출결 예고</h2><p class="sb2">결석 연락, 이제 전화로 받지 않습니다.</p>
     <p class="tp">학부모님이 앱에서 지각 · 결석 · 조퇴를 알리면, 출결 현황과 담당 선생님께 바로 전해집니다.</p></div>
     <div class="tcard"><span>원장님 학원 홈 · 출결 현황</span><img src="tell_card.png" alt="출결 현황 카드: 등원 5 · 하원 0 · 결석 1 · 지각 예고 1 · 결석 예고 1 · 조퇴 예고 0"></div>
     <p class="concl2 ttx2">수업 중에 전화를 받지 않아도,<br>누가 왜 빠지는지 압니다.</p>
@@ -337,8 +337,8 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 </section>
 
 <style>
-#talk{height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(16px,3vh,36px) 20px clamp(16px,3vh,32px);display:flex;flex-direction:column}
-#talk>small{flex:none;text-align:center;font-size:17px;font-weight:700;color:#b9c0ff;letter-spacing:.04em}
+:is(#talk,#talk2){height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(16px,3vh,36px) 20px clamp(16px,3vh,32px);display:flex;flex-direction:column}
+:is(#talk,#talk2)>small{flex:none;text-align:center;font-size:17px;font-weight:700;color:#b9c0ff;letter-spacing:.04em}
 .duo{flex:1;min-height:0;width:100%;max-width:1040px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:clamp(12px,2vh,24px)}
 .one{min-height:0;display:flex;flex-direction:column;align-items:center}
 .one .stage{position:relative;flex:1;min-height:0;width:100%;container-type:size}
@@ -394,7 +394,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 .room .in .p{flex:none;width:11cqw;aspect-ratio:1;border-radius:50%;background:#eef0fa;color:#1e1b6e;display:grid;place-items:center;font-size:5cqw}
 .room .in .f{flex:1;border:1px solid #e5e7eb;border-radius:6cqw;padding:2.4cqw 3.6cqw;font-size:4cqw;color:#64748b}
 @media(max-width:700px){
- #talk{padding:12px 0 14px}
+ :is(#talk,#talk2){padding:12px 0 14px}
  .duo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none}
  .duo::-webkit-scrollbar{display:none}
  .duo{padding:0 10%}
@@ -404,9 +404,9 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 }
 </style>
 <section id="talk">
+<div class="lx"><h2 class="tt2">안심 앱 통화</h2><p class="sb2">선생님 번호를 공개하지 않고,<br class="mbr"> 앱으로 학부모님과 통화합니다.</p></div>
   <small>상담</small>
-  <div class="duo">
-    <div class="one">
+  <div class="duo"><div class="one">
       <div class="stage"><span class="glowbg"></span><span class="lab">안심 앱 통화</span>
         <div class="ph"><div class="scr"><img src="talk_call.jpg" alt="인벨 안심 앱 통화 중 화면: 백시원 선생님 · 중2 정규반 · 담임 · 02:52 · 소리 끄기 · 스피커 · 끊기"></div></div>
       </div>
@@ -415,7 +415,12 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
         <p>학부모 · 학생 · 선생님이 서로 전화번호 없이 앱으로 통화합니다.</p>
       </div>
     </div>
-    <div class="one">
+    </div>
+</section>
+<section id="talk2">
+<div class="lx"><h2 class="tt2">학생별 상담 채팅</h2><p class="sb2">상담 대화가 기록으로 남아,<br class="mbr"> 원장님도 놓치지 않습니다.</p></div>
+  <small>상담</small>
+  <div class="duo"><div class="one">
       <div class="stage"><span class="glowbg"></span><span class="lab">채팅 상담</span>
         <div class="ph"><div class="scr"><img src="talk_room.jpg" alt="인벨 상담방: 지각 발생 · 학부모와 선생님 말풍선 · 안심 앱 통화 3분 12초 · 등원 14분 늦음 · 안내문"></div></div>
       </div>
@@ -424,8 +429,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
         <p>상담 대화와 통화 기록이 학생별 상담방에 모이고, 원장님도 함께 봅니다.</p>
       </div>
     </div>
-  </div>
-  <div class="dots" id="dots"><i class="on"></i><i></i></div>
+</div>
 </section>
 
 <style>
@@ -444,7 +448,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
     <div class="nshade"></div>
     <div class="cap">
       <small>공지</small>
-      <h2>꼭 봐야 하는 공지,<br>보셨을까요?</h2>
+      <h2 class="tt2">공지 다시 알림</h2><p class="sb2">안 읽은 분을 확인하고,<br class="mbr"> 그분께만 다시 알립니다.</p>
     </div>
     <div class="ncard"><img src="notice_bub.png" alt="원장 화면 안 읽은 보호자: 12월 시험 대비 보강 일정 안내 · 보호자 25명 가운데 22명 읽음 · 안 읽은 3명 중 2명 골라 다시 알리기"></div>
   </div>
@@ -484,11 +488,12 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 </style>
 <section id="tt">
   <small>시간표</small>
-  <h2>수업을 넣으면,<br class="mbr"> 시간표가 생깁니다</h2>
+  <div class="lx"><h2 class="tt2">시간표</h2><p class="sb2">수업만 넣으면,<br class="mbr"> 시간표는 인벨이 만들어 드립니다.</p></div>
   <div class="mstage"><span class="glowbg"></span><div class="mwrap">
     <div class="mon"><div class="bez"><img src="tt_full.png" alt="PC용 인벨 넓은 창: 왼쪽 학원 홈, 오른쪽 시간표(선생님별 · 화요일 · 학생 이름 보기 켬)"></div></div>
     <div class="ttph"><div class="scr"><img src="tt_phone.jpg" alt="휴대폰 인벨 시간표: 선생님별 · 화요일 · 시간대별 수업 카드"></div></div>
-  </div></div>
+  </div><div class="ttg"><img src="tt_grid.png?v=3" alt="PC용 인벨 시간표: 선생님별 · 강의실별 · 요일 · 선생님 넷의 표 · 시간대마다 수업과 학생 이름"><p class="ttcap">PC용 인벨에서는 한 화면에 크게 봅니다.</p></div></div>
+  <div class="tdots" id="tdots"><i class="on"></i><i></i></div>
   <p class="concl">휴대폰에서도,<br class="mbr"> PC에서도 바로 봅니다.</p>
 </section>
 
@@ -517,7 +522,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 <section id="edu">
   <div class="etxt">
     <small>교육청 서류</small>
-    <h2>점검 서류,<br>누르면 나옵니다</h2>
+    <h2 class="tt2">교육청 서류</h2><p class="sb2">수강생 대장과 출석부를<br class="mbr"> 엑셀로 만들어 드립니다.</p>
     <p>수강생 대장 · 출석부를 엑셀로 만들어 드립니다.</p>
   </div>
   <div class="estage"><span class="glowbg"></span>
@@ -563,13 +568,13 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 @media(max-width:700px){#easy .arw{display:none}}
 </style>
 <section id="easy">
-  <div class="ehd"><div><small>쉬운 시작</small><h2>옮기는 일,<br class="mbr"> 생각보다 금방입니다</h2></div><div class="arw"><button id="eprev" aria-label="이전" disabled>‹</button><button id="enext" aria-label="다음">›</button></div></div>
+  <div class="ehd"><div><small>쉬운 시작</small><h2 class="tt2">쉬운 시작</h2><p class="sb2">학생 등록부터 학부모 안내까지,<br class="mbr"> 인벨이 준비해 두었습니다.</p></div><div class="arw"><button id="eprev" aria-label="이전" disabled>‹</button><button id="enext" aria-label="다음">›</button></div></div>
   <div class="estg"><div class="row">
-    <div class="ecol"><div class="pcw"><img src="easy_bulk.png" alt="PC용 인벨 단체 등록 확인 표: 학생 8명 · 보호자 · 수업 · 등록 가능 · 8명 등록"></div><h3>단체 등록</h3><p>엑셀 한 장으로 학생을 한 번에 등록합니다.</p></div>
-    <div class="ecol ecp"><div class="eph"><div><img src="easy_notice.png" alt="앱 설치 안내문: 학부모께 보낼 카톡·문자 글 미리 보기"></div></div><h3>앱 안내문</h3><p>학부모께 보낼 안내 글과 안내장을 만들어 드립니다.</p></div>
-    <div class="ecol ecp"><div class="eph"><div><img src="easy_onboard.png" alt="학원 홈 인벨 시작하기: 수업 만들기 · 학생 등록 · 학부모님께 앱 설치 안내하기 · 지각 자동 대응 켜기"></div></div><h3>인벨 시작하기</h3><p>무엇부터 할지, 홈에서 차례대로 알려 드립니다.</p></div>
+    <div class="ecol"><div class="pcw"><picture><source media="(max-width:700px)" srcset="easy_bulk_m.png"><img src="easy_bulk.png" alt="PC용 인벨 단체 등록 확인 표: 학생 8명 · 보호자 · 수업 · 등록 가능 · 8명 등록"></picture></div><h3>단체 등록</h3><p>엑셀 한 장으로 학생을 한 번에 등록합니다.</p></div>
+    <div class="ecol epair"><div class="ecol ecp"><div class="eph"><div><img src="easy_notice.png" alt="앱 설치 안내문: 학부모께 보낼 카톡·문자 글 미리 보기"></div></div><h3>앱 안내문</h3><p>학부모께 보낼 안내 글과 안내장을 만들어 드립니다.</p></div>
+    <div class="ecol ecp"><div class="eph"><div><img src="easy_onboard.png" alt="학원 홈 인벨 시작하기: 수업 만들기 · 학생 등록 · 학부모님께 앱 설치 안내하기 · 지각 자동 대응 켜기"></div></div><h3>시작 가이드</h3><p>무엇부터 할지, 홈에서 차례대로 알려 드립니다.</p></div></div>
   </div></div>
-  <div class="edots" id="edots"><i class="on"></i><i></i><i></i></div>
+  <div class="edots" id="edots"><i class="on"></i><i></i></div>
 </section>
 
 <style>
@@ -605,9 +610,9 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 #free .fdots{justify-content:center;gap:8px;padding-top:12px}#free .fdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}#free .fdots i.on{background:#fff}
 </style>
 <section id="free">
-  <div><small>무료 기능</small><h2>학원 운영에 필요한 기능,<br class="mbr"> 대부분 무료입니다</h2>
+  <div><small>무료 기능</small><h2 class="tt2">무료 기능</h2><p class="sb2">학원 운영에 필요한 기능, 대부분 무료입니다.</p>
   <p class="fsub">출결 · 공지 · 상담은 물론, 수업 관리와 서류까지 비용 없이 쓰세요.</p></div>
-  <div class="fgrid"><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>출결</b></div><ul><li><b>등원 · 하원 알림</b><span>학생이 오고 가면 학부모께 바로 알려요</span></li><li><a class="fl" href="help.html#/teacher/attendance-today"><b>학생 출결 관리</b><span>등원 · 하원 · 결석을 한 화면에서 처리해요</span></a></li><li><a class="fl" href="help.html#/owner/kiosk"><b>키오스크</b><span>학생이 학원 태블릿에 번호를 눌러 출결해요</span></a></li><li><a class="fl" href="help.html#/parent/absent-today"><b>지각 · 결석 · 조퇴 알리기</b><span>학생과 학부모가 간편하게 알릴 수 있어요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 2.8v3.4M16 2.8v3.4M7.5 13h9M7.5 16.5h6"/></svg></span><b>공지</b></div><ul><li><a class="fl" href="help.html#/owner/notice-send"><b>공지 보내기</b><span>반 · 학년 · 학생을 골라서 보내요</span></a></li><li><a class="fl" href="help.html#/owner/notice-send"><b>읽음 확인</b><span>안 읽은 분을 보고, 그분께만 다시 알려요</span></a></li><li><a class="fl" href="help.html#/parent/notices-schedule"><b>학원 일정 달력</b><span>시험 · 행사 · 쉬는 날을 한 달력에 모아요</span></a></li><li><b>안내문</b><span>반 · 학년 · 학생별로 준비된 양식으로<br>교재 · 준비물 · 보강 일정을 간편하게 안내해요</span></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><b>상담</b></div><ul><li><a class="fl" href="help.html#/owner/safe-call"><b>안심 앱 통화</b><span>서로 번호를 몰라도 앱으로 통화해요 · 매달 100분</span></a></li><li><a class="fl" href="help.html#/teacher/consult-chat"><b>학생별 상담방</b><span>학생마다 학부모와 채팅 상담방이 생겨요</span></a></li><li><b>원장님 상담 확인</b><span>원장님이 모든 상담 대화를 확인할 수 있어요</span></li><li><a class="fl" href="help.html#/owner/consult-book"><b>신규생 상담 예약</b><span>상담 날짜와 문의 내용을 한곳에 적어요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></span><b>학생 · 수업</b></div><ul><li><a class="fl" href="help.html#/owner/student-register"><b>학생 등록</b><span>한 명씩, 또는 엑셀로 한 번에 등록해요</span></a></li><li><a class="fl" href="help.html#/owner/class-schedule"><b>수업 · 반 만들기</b><span>요일 · 시간 · 강의실만 정하면 돼요</span></a></li><li><a class="fl" href="help.html#/owner/class-schedule"><b>시간표</b><span>수업을 넣으면 시간표가 저절로 생겨요</span></a></li><li><a class="fl" href="help.html#/owner/teacher-invite"><b>선생님 초대</b><span>선생님마다 맡을 일과 권한을 정해요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 14.5h6M9 18h3.5"/></svg></span><b>행정 · 편의</b></div><ul><li><a class="fl" href="help.html#/owner/edu-report"><b>교육청 제출 자료</b><span>출석부 · 수강생 대장을 엑셀로 받아요</span></a></li><li><a class="fl" href="help.html#/parent/depart-homework-alert"><b>출발 · 숙제 시작 알림</b><span>정한 시간에 학생 휴대폰으로 알려 줘요</span></a></li><li><a class="fl" href="help.html#/owner/app-install"><b>앱 설치 안내</b><span>학부모께 보낼 설치 안내문을 만들어 드려요</span></a></li><li><b>PC용 인벨</b><span>휴대폰 기능을 PC 큰 화면에서 그대로</span></li></ul></div></div>
+  <div class="fgrid"><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>출결</b></div><ul><li><b>등원 · 하원 알림</b><span>학생이 오고 가면 학부모께 바로 알려요</span></li><li><a class="fl" href="help.html#/teacher/attendance-today"><b>학생 출결 관리</b><span>등원 · 하원 · 결석을 한 화면에서 처리해요</span></a></li><li><a class="fl" href="help.html#/owner/kiosk"><b>키오스크</b><span>학생이 학원 태블릿에 번호를 눌러 출결해요</span></a></li><li><a class="fl" href="help.html#/parent/absent-today"><b>지각 · 결석 · 조퇴 예고</b><span>학생과 학부모가 간편하게 알릴 수 있어요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 2.8v3.4M16 2.8v3.4M7.5 13h9M7.5 16.5h6"/></svg></span><b>공지</b></div><ul><li><a class="fl" href="help.html#/owner/notice-send"><b>공지 보내기</b><span>반 · 학년 · 학생을 골라서 보내요</span></a></li><li><a class="fl" href="help.html#/owner/notice-send"><b>읽음 확인</b><span>안 읽은 분을 보고, 그분께만 다시 알려요</span></a></li><li><a class="fl" href="help.html#/parent/notices-schedule"><b>학원 일정 달력</b><span>시험 · 행사 · 쉬는 날을 한 달력에 모아요</span></a></li><li><b>안내문</b><span>반 · 학년 · 학생별로 준비된 양식으로<br>교재 · 준비물 · 보강 일정을 간편하게 안내해요</span></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><b>상담</b></div><ul><li><a class="fl" href="help.html#/owner/safe-call"><b>안심 앱 통화</b><span>서로 번호를 몰라도 앱으로 통화해요 · 매달 100분</span></a></li><li><a class="fl" href="help.html#/teacher/consult-chat"><b>학생별 상담방</b><span>학생마다 학부모와 채팅 상담방이 생겨요</span></a></li><li><b>원장님 상담 확인</b><span>원장님이 모든 상담 대화를 확인할 수 있어요</span></li><li><a class="fl" href="help.html#/owner/consult-book"><b>신규생 상담 예약</b><span>상담 날짜와 문의 내용을 한곳에 적어요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></span><b>학생 · 수업</b></div><ul><li><a class="fl" href="help.html#/owner/student-register"><b>학생 등록</b><span>한 명씩, 또는 엑셀로 한 번에 등록해요</span></a></li><li><a class="fl" href="help.html#/owner/class-schedule"><b>수업 · 반 만들기</b><span>요일 · 시간 · 강의실만 정하면 돼요</span></a></li><li><a class="fl" href="help.html#/owner/class-schedule"><b>시간표</b><span>수업을 넣으면 시간표가 저절로 생겨요</span></a></li><li><a class="fl" href="help.html#/owner/teacher-invite"><b>선생님 초대</b><span>선생님마다 맡을 일과 권한을 정해요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 14.5h6M9 18h3.5"/></svg></span><b>행정 · 편의</b></div><ul><li><a class="fl" href="help.html#/owner/edu-report"><b>교육청 제출 자료</b><span>출석부 · 수강생 대장을 엑셀로 받아요</span></a></li><li><a class="fl" href="help.html#/parent/depart-homework-alert"><b>출발 · 숙제 시작 알림</b><span>정한 시간에 학생 휴대폰으로 알려 줘요</span></a></li><li><a class="fl" href="help.html#/owner/app-install"><b>앱 설치 안내</b><span>학부모께 보낼 설치 안내문을 만들어 드려요</span></a></li><li><b>PC용 인벨</b><span>휴대폰 기능을 PC 큰 화면에서 그대로</span></li></ul></div></div>
   <div class="fdots" id="fdots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </section>
 
@@ -650,16 +655,16 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
  #gift .gtag{margin-bottom:10px}#gift .gl{margin-top:10px;gap:4px}#gift .gl li{font-size:14px}#gift .gfoot{padding-top:12px;margin-top:12px}#gift .gc em{margin-top:10px;padding:8px 16px}#gift .ghint{display:none}#gift .sig{width:64px;height:24px}#gift .sig i{width:14px;height:14px}}
 
 /* 12-08 사진 없던 장면 배경 사진(상담 · 시간표 · 교육청 · 쉬운 시작) */
-#talk,#tt,#edu,#easy{position:relative;isolation:isolate}
-#talk::before,#tt::before,#edu::before,#easy::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background-size:cover;background-repeat:no-repeat;opacity:.55;transition:opacity 1.6s ease;pointer-events:none}
-#talk.night::before,#tt.night::before,#edu.night::before,#easy.night::before{opacity:1}
+:is(#talk,#talk2),#tt,#edu,#easy{position:relative;isolation:isolate}
+:is(#talk,#talk2)::before,#tt::before,#edu::before,#easy::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background-size:cover;background-repeat:no-repeat;opacity:.55;transition:opacity 1.6s ease;pointer-events:none}
+:is(#talk,#talk2).night::before,#tt.night::before,#edu.night::before,#easy.night::before{opacity:1}
 html{overflow-x:clip}
-#talk::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.35) 14%,rgba(4,6,26,.35) 86%,#04061a 100%),radial-gradient(ellipse 60% 70% at 50% 50%,rgba(4,6,26,.72),rgba(4,6,26,.45) 70%,rgba(4,6,26,.6)),url(bg_talk.jpg);background-position:center,center,40% 55%}
+:is(#talk,#talk2)::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.35) 14%,rgba(4,6,26,.35) 86%,#04061a 100%),radial-gradient(ellipse 60% 70% at 50% 50%,rgba(4,6,26,.72),rgba(4,6,26,.45) 70%,rgba(4,6,26,.6)),url(bg_talk.jpg);background-position:center,center,40% 55%}
 #tt::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.3) 14%,rgba(4,6,26,.3) 86%,#04061a 100%),radial-gradient(ellipse 55% 65% at 50% 55%,rgba(4,6,26,.7),rgba(4,6,26,.35) 75%,rgba(4,6,26,.5)),url(bg_tt.jpg);background-position:center,center,50% 50%}
 #edu::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.25) 14%,rgba(4,6,26,.25) 86%,#04061a 100%),linear-gradient(90deg,rgba(4,6,26,.78) 0%,rgba(4,6,26,.55) 40%,rgba(4,6,26,.35) 100%),url(bg_edu.jpg);background-position:center,center,0% 50%}
 #easy::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.55) 16%,rgba(4,6,26,.55) 84%,#04061a 100%),radial-gradient(ellipse 70% 70% at 50% 55%,rgba(4,6,26,.6),rgba(4,6,26,.4)),url(bg_easy.jpg);background-position:center,center,50% 55%}
-@media(prefers-reduced-motion:reduce){#talk::before,#tt::before,#edu::before,#easy::before{transition:none;opacity:1;transform:translateX(-50%)}}
-@media(max-width:700px){#edu::before{background-position:center,center,8% 50%}#talk::before{background-position:center,center,30% 55%}}
+@media(prefers-reduced-motion:reduce){:is(#talk,#talk2)::before,#tt::before,#edu::before,#easy::before{transition:none;opacity:1;transform:translateX(-50%)}}
+@media(max-width:700px){#edu::before{background-position:center,center,8% 50%}:is(#talk,#talk2)::before{background-position:center,center,30% 55%}}
 
 /* 12-08 밤 이미지 자리 · 휴대폰 테두리 얇게 */
 /* 휴대폰 틀: 첫 화면 사진처럼 얇은 금속 테두리 */
@@ -680,29 +685,467 @@ html{overflow-x:clip}
  /* 출결 알리기: 결과 카드를 학부모 화면의 빈 오른쪽(지각 · 결석 · 조퇴 줄과 날짜 · 시각 칸 옆)으로 */
  #tell .tcard{bottom:auto!important;top:46%!important;right:10px!important;width:56%!important}
 }
+
+/* 12-08 밤 휴대폰 머리줄 깎기: 선 없앰 · 로그인 뺌 · 다운로드는 테두리만 */
+@media(max-width:900px){
+ .r1,.r2{border-bottom:0!important}
+ .sdrop{border-left:0!important;padding-left:0!important;margin-left:14px!important}
+ .btns.m a:not(.pri){display:none!important}
+ .btns.m a.pri{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+}
+
+/* 12-08 밤 휴대폰 머리줄 A안: 지금 있는 곳 이름을 가운데로(임시) */
+@media(max-width:900px){
+ .r1{position:relative}
+ .r1 .sdrop{position:absolute!important;left:50%;transform:translateX(-50%);margin:0!important}
+ .r1 .sdrop button{font-weight:500!important;color:rgba(255,255,255,.88)!important}
+ .r1 .sdrop .pop{left:50%!important;right:auto!important;transform:translateX(-50%)}
+}
+
+/* 12-08 밤 휴대폰 지각 자동 대응 두 장면 깎기 */
+.m-h{display:none}
+@media(max-width:700px){
+ #late,#owner{padding:0!important}
+ #late .frame,#owner .frame{border-radius:0!important}
+ #late .cap small,#owner .cap small{display:none!important}
+ #owner .pc-h{display:none!important}#owner .m-h{display:block!important}
+ #owner>.concl{display:none!important}
+ #owner .slide img{filter:brightness(.62) saturate(.85) blur(1.2px)}
+ #owner .oshade{background:linear-gradient(180deg,rgba(4,6,26,.75) 0%,rgba(4,6,26,.2) 34%,rgba(4,6,26,0) 55%,rgba(4,6,26,.5) 100%)!important}
+}
+
+@media(max-width:700px){#owner .msub{margin:12px 0 0;font-size:16px;font-weight:500;color:rgba(255,255,255,.78)}}
+
+/* 12-08 밤 휴대폰 규칙 6: 그림과 글은 따로 — 글은 검정 바탕에만, 그림은 가로로 채우고 세로는 짧게 */
+@media(max-width:700px){
+ #late,#owner,#notice{justify-content:center;padding:0!important}
+ #late .frame,#owner .frame,#notice .frame{--capH:128px;flex:none!important;height:calc(var(--capH) + 100vw * 1.02)!important;min-height:0!important;background:#04061a!important;border-radius:0!important}
+ #owner .frame{--capH:150px}
+ #late .zoomable,#owner .slide,#notice .slide,#owner .oshade,#notice .nshade{top:var(--capH)!important;bottom:0!important;left:0!important;right:0!important}
+ #late .cap,#owner .cap,#notice .cap{top:22px!important;left:22px!important;right:22px!important;max-width:none!important}
+ #late .cap h2,#owner .cap h2,#notice .cap h2{text-shadow:none!important}
+ #notice .cap small{display:none!important}
+ #owner .oshade,#notice .nshade{background:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,0) 14%,rgba(4,6,26,0) 86%,#04061a 100%)!important}
+ #late .zoomable::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,0) 14%,rgba(4,6,26,0) 86%,#04061a 100%);pointer-events:none}
+ #owner .slide img{filter:brightness(.8) saturate(.9)!important}
+ #late>.concl,#notice>.concl{margin-top:8px}
+ /* 장면 배경 사진(상담 · 시간표 · 교육청 · 쉬운 시작)은 휴대폰에서 뺌: 글이 사진 위에 얹히지 않게 */
+ :is(#talk,#talk2)::before,#tt::before,#edu::before,#easy::before{display:none!important}
+}
+
+@media(max-width:700px){
+ #late .cap h2{max-width:260px}
+ #notice .ncard{top:calc(var(--capH) + (100% - var(--capH)) * .46)!important}
+}
+
+/* 12-08 밤 실제 휴대폰(화면이 짧을 때) 제목이 위로 밀려 탭 줄과 겹치던 것 고침: 위에서부터 쌓고 사진 높이를 남는 만큼만 */
+@media(max-width:700px){
+ #late,#owner,#notice{justify-content:flex-start!important}
+ #late .frame,#owner .frame,#notice .frame{height:calc(var(--capH) + min(100vw * 1.02, 100svh - var(--hdr) - var(--capH) - 150px))!important}
+ #late .cap,#owner .cap,#notice .cap{top:26px!important}
+}
+
+/* 12-08 밤 휴대폰 사진 장면 = 박물관 한 점 전시: 사진은 작게 · 가장자리는 어둠에 녹게 · 여백 크게 */
+@media(max-width:700px){
+ #late,#owner,#notice{padding:clamp(22px,4svh,40px) 0 0!important;justify-content:flex-start!important}
+ #late>.cap,#owner>.cap,#notice>.cap{position:static!important;padding:0 24px!important;max-width:none!important}
+ #late .frame,#owner .frame,#notice .frame{--capH:0px;width:84vw!important;margin:clamp(28px,5svh,52px) auto 0!important;height:min(84vw * .96, 100svh - var(--hdr) - 300px)!important;background:transparent!important;overflow:visible!important}
+ #late .zoomable,#owner .slide,#notice .slide,#owner .oshade,#notice .nshade{top:0!important}
+ #late .zoomable,#owner .slide,#notice .slide{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+ #late .zoomable::after,#owner .oshade,#notice .nshade{display:none!important}
+ #late .card{width:min(250px,84%)!important;padding:11px 13px!important;border-radius:14px!important}
+ #late .card h3{font-size:15px!important}#late .card p{font-size:12.5px!important}#late .card .t{font-size:11.5px!important}
+ #owner .bub{width:80%!important}
+ #notice .ncard{width:60%!important;left:auto!important;right:0!important;top:50%!important}
+ #late>.concl,#notice>.concl{margin-top:clamp(28px,5svh,52px)!important}
+}
+
+/* 12-08 밤 여백의 미(PC · 휴대폰 공통): 사진은 가로로 꽉 · 세로는 낮게 · 글은 사진 밖 검정 바탕 */
+#late,#owner,#notice{height:calc(100svh - var(--hdr))!important;padding:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
+#late>.cap,#owner>.cap,#notice>.cap{position:static!important;max-width:none!important;padding:0 24px!important;text-align:center!important}
+#late>.cap small,#owner>.cap small,#notice>.cap small{display:none!important}
+#late>.cap h2,#owner>.cap h2,#notice>.cap h2{text-shadow:none!important;margin:0 auto!important;font-size:clamp(26px,3vw,42px)!important;max-width:none!important}
+#owner>.cap .msub{margin:12px auto 0!important}
+#late .frame,#owner .frame,#notice .frame{--capH:0px;flex:none!important;width:100%!important;max-width:none!important;margin:clamp(32px,6svh,72px) 0 0!important;height:min(36vw, 100svh - var(--hdr) - 300px)!important;min-height:0!important;border-radius:0!important;background:#000!important;overflow:hidden!important}
+#late .zoomable,#owner .slide,#notice .slide,#owner .oshade,#notice .nshade{top:0!important;bottom:0!important;left:0!important;right:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+#owner .oshade,#notice .nshade{display:none!important}
+#late .zoomable::after{display:none!important}
+#owner .slide img{filter:none!important}
+#late>.concl,#notice>.concl,#owner>.concl{margin:clamp(32px,6svh,72px) 0 0!important;padding:0 24px!important}
+#owner .bub{width:min(380px,30%)!important}
+#notice .ncard{width:min(300px,24%)!important;left:auto!important;right:8%!important;top:50%!important;transform:translate(0,-50%)!important}
+@media(max-width:700px){
+ #late>.cap h2,#owner>.cap h2,#notice>.cap h2{font-size:26px!important}
+ #late .frame,#owner .frame,#notice .frame{height:min(64vw, 100svh - var(--hdr) - 280px)!important;margin-top:clamp(28px,5svh,48px)!important}
+ #late>.concl,#notice>.concl{margin-top:clamp(28px,5svh,48px)!important;font-size:18px!important}
+ #owner .pc-h{display:none!important}#owner .m-h{display:block!important}#owner>.concl{display:none!important}
+ #late .card{width:min(250px,70%)!important}
+ #owner .bub{width:64%!important}
+ #notice .ncard{width:34%!important;right:5%!important}
+ #late>.cap h2{max-width:none!important}
+}
+
+/* PC도 같은 글 · 사진 더 낮게 */
+#late .frame,#owner .frame,#notice .frame{height:min(30vw, 100svh - var(--hdr) - 300px)!important}
+#owner .pc-h{display:none!important}#owner .m-h{display:block!important}#owner>.concl{display:none!important}
+#owner>.cap .msub{font-size:clamp(16px,1.3vw,19px)!important;font-weight:500!important;color:rgba(255,255,255,.78)!important}
+#owner .bub{width:min(330px,24%)!important}
+#notice .ncard{width:min(240px,18%)!important}
+@media(max-width:700px){
+ #late .frame,#owner .frame,#notice .frame{height:min(64vw, 100svh - var(--hdr) - 280px)!important}
+ #owner .bub{width:64%!important}#notice .ncard{width:34%!important}
+}
+
+/* 12-09 렉서스 결: 순검정 · 낮은 목소리 글 한 덩어리 · 왼쪽 정렬 · 사진 아래만 녹임 */
+:root{--bg:#000}
+body{background:#000}
+.r1,.r2{background:#000!important}
+#late,#owner,#notice{justify-content:center!important}
+#late>.concl,#owner>.concl,#notice>.concl{display:none!important}
+#late>.cap,#owner>.cap,#notice>.cap{text-align:left!important;padding:0 max(32px,calc((100vw - 1180px) / 2))!important}
+#late>.cap h2,#owner>.cap h2,#notice>.cap h2{font-size:clamp(21px,2.1vw,30px)!important;font-weight:500!important;line-height:1.55!important;letter-spacing:-.02em!important;margin:0!important;text-wrap:pretty}
+#late .frame,#owner .frame,#notice .frame{position:relative;margin-top:clamp(40px,7svh,88px)!important;height:min(32vw, 100svh - var(--hdr) - 260px)!important}
+#late .frame::after,#owner .frame::after,#notice .frame::after{content:"";position:absolute;inset:auto 0 0 0!important;height:34%;background:linear-gradient(180deg,rgba(0,0,0,0),#000);z-index:2;pointer-events:none}
+@media(max-width:700px){
+ #late .frame,#owner .frame,#notice .frame{height:min(86vw, 100svh - var(--hdr) - 250px)!important;margin-top:clamp(32px,6svh,56px)!important}
+ #late>.cap h2,#owner>.cap h2,#notice>.cap h2{font-size:21px!important}
+}
+
+/* 12-09 나머지 장면도 렉서스 결: 작은 이름표 · 설명 · 결론 · 그림 딱지 뺌 · 글 한 덩어리 · 낮은 목소리 · 왼쪽 */
+#tell small,#tell .tp,#tell .concl2,#tell .tcard span,#tell .lab2,
+:is(#talk,#talk2)>small,:is(#talk,#talk2) .lab,:is(#talk,#talk2) .one .txt,
+#tt>small,#tt>.concl,#tt .ttdl,#tt .pclab,
+#edu .etxt small,#edu .etxt p,
+#easy .ehd small,#easy .ecol p,
+#free small,#free .fsub,#gift small{display:none!important}
+#tell h2,:is(#talk,#talk2) .lx h2,#tt .lx h2,#edu .etxt h2,#easy .ehd h2,#free h2,#gift h2{font-size:clamp(21px,2.1vw,30px)!important;font-weight:500!important;line-height:1.55!important;letter-spacing:-.02em!important;text-align:left!important;margin:0!important;text-wrap:pretty}
+:is(#talk,#talk2) .lx,#tt .lx{align-self:stretch;width:100%;max-width:1180px;margin:0 auto;padding:0 32px;text-align:left;flex:none}
+#tt .lx{margin-bottom:0}
+#tell .ttx,#edu .etxt,#free>div:first-child,#gift>div:first-child{text-align:left!important}
+#easy .ecol h3{font-size:15px!important;font-weight:500!important;color:rgba(255,255,255,.7)!important}
+#tell .tcard{margin-top:clamp(28px,5vh,48px)!important}
+@media(max-width:900px){
+ #tell .ttx{order:-1;text-align:left!important;padding:0 12px}
+ #free>div:first-child,#gift>div:first-child{padding:0 8px}
+}
+@media(max-width:700px){
+ #tell h2,:is(#talk,#talk2) .lx h2,#tt .lx h2,#edu .etxt h2,#easy .ehd h2,#free h2,#gift h2{font-size:21px!important}
+ :is(#talk,#talk2) .lx,#tt .lx{padding:0 24px}
+ #edu .etxt{text-align:left!important;padding:0 12px!important}
+}
+
+/* 12-09 PC 장면 배경 사진: 글이 놓이는 쪽은 완전히 검정으로 비움(글은 검정 위에만) */
+:is(#talk,#talk2)::before,#tt::before,#easy::before{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 24%,#000 52%);mask-image:linear-gradient(180deg,transparent 0%,transparent 24%,#000 52%)}
+#edu::before{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 34%,#000 62%);mask-image:linear-gradient(90deg,transparent 0%,transparent 34%,#000 62%)}
+
+/* 12-09 기능 이름(작은 머리글): 글 위에 조용히 */
+.eb{margin:0 0 14px;font-size:clamp(14px,1.1vw,16px);font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.55)}
+#late>.cap .eb,#owner>.cap .eb{display:block!important;margin:0 0 14px!important;font-size:clamp(14px,1.1vw,16px)!important;color:rgba(255,255,255,.55)!important}
+
+/* 12-09 제목과 설명 두 단(제목 = 굵고 크게 · 설명 = 작고 흐리게) */
+#late>.cap h2.tt2,#owner>.cap h2.tt2{display:block!important;font-size:clamp(30px,3.2vw,46px)!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.025em!important;color:#fff}
+#late>.cap .sb2,#owner>.cap .sb2{display:block!important;margin:16px 0 0!important;font-size:clamp(17px,1.4vw,20px)!important;font-weight:400!important;line-height:1.6!important;color:rgba(255,255,255,.72)!important}
+@media(max-width:700px){#late>.cap h2.tt2,#owner>.cap h2.tt2{font-size:30px!important}#late>.cap .sb2,#owner>.cap .sb2{font-size:17px!important;margin-top:12px!important}}
+
+/* 12-09 모든 장면 제목 · 설명 두 단 */
+#late h2.tt2,#owner h2.tt2,#notice h2.tt2,#tell h2.tt2,:is(#talk,#talk2) h2.tt2,#tt h2.tt2,#edu h2.tt2,#easy h2.tt2,#free h2.tt2,#gift h2.tt2{display:block!important;margin:0!important;font-size:clamp(30px,3.2vw,46px)!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.025em!important;color:#fff!important;text-align:left!important}
+#late .sb2,#owner .sb2,#notice .sb2,#tell .sb2,:is(#talk,#talk2) .sb2,#tt .sb2,#edu .sb2,#easy .sb2,#free .sb2,#gift .sb2{display:block!important;margin:16px 0 0!important;font-size:clamp(17px,1.4vw,20px)!important;font-weight:400!important;line-height:1.6!important;color:rgba(255,255,255,.72)!important;text-align:left!important;max-width:none!important}
+@media(max-width:700px){ #late h2.tt2,#owner h2.tt2,#notice h2.tt2,#tell h2.tt2,:is(#talk,#talk2) h2.tt2,#tt h2.tt2,#edu h2.tt2,#easy h2.tt2,#free h2.tt2,#gift h2.tt2{font-size:30px!important} #late .sb2,#owner .sb2,#notice .sb2,#tell .sb2,:is(#talk,#talk2) .sb2,#tt .sb2,#edu .sb2,#easy .sb2,#free .sb2,#gift .sb2{font-size:17px!important;margin-top:12px!important} }
+
+#edu .etxt p.sb2{display:block!important}
+
+/* 12-09 공지: 사진에서 조리대 위 휴대폰이 보이게 */
+#notice .slide img{object-position:42% 92%!important}
+/* 12-09 교육청 서류: 배경 사진 뺌(PC도) */
+#edu::before{display:none!important}
+/* 12-09 쉬운 시작: PC도 휴대폰처럼 크게 · 좌우 넘김 · 둘째 장 = 휴대폰 둘 나란히 */
+#easy{max-width:none!important;padding-left:0!important;padding-right:0!important}
+#easy .ehd{max-width:1180px;width:100%;margin:0 auto;padding:0 32px!important;box-sizing:border-box}
+#easy .arw{display:flex!important}
+#easy .edots{display:flex!important}
+#easy .estg{align-items:stretch!important}
+#easy .row{--r:calc(100cqh - 70px);justify-content:flex-start!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:40px!important;align-items:center;padding:0 max(32px,calc((100vw - 1180px) / 2))!important;scroll-padding:0 max(32px,calc((100vw - 1180px) / 2))!important;box-sizing:border-box}
+#easy .row::-webkit-scrollbar{display:none}
+#easy .row>.ecol{flex:none;width:min(1116px,calc(100vw - 64px))!important;align-items:center!important;text-align:center!important;scroll-snap-align:start!important}
+#easy .row>.ecol:first-child .pcw{height:var(--r)!important;width:auto!important;max-width:100%;aspect-ratio:1200/900}
+#easy .epair{flex-direction:row!important;justify-content:center;gap:clamp(20px,4vw,56px)}
+#easy .epair>.ecp{width:auto!important;display:flex;flex-direction:column;align-items:center}
+#easy .epair .eph{height:var(--r)!important;width:auto!important;max-width:none!important;aspect-ratio:.5}
+@media(max-width:700px){
+ #easy .arw{display:none!important}
+ #easy .ehd{padding:0 24px!important}
+ #easy .row{--r:min(calc(100cqh - 60px),150vw);gap:20px!important;padding:0 6vw!important;scroll-padding:0 6vw!important}
+ #easy .row>.ecol{width:88vw!important}
+ #easy .row>.ecol:first-child .pcw{height:auto!important;width:100%!important}
+ #easy .epair{gap:12px}
+ #easy .epair .eph{height:min(var(--r),86vw)!important}
+}
+/* 12-09 맨 위로 단추(끝에서만) */
+.totop{position:fixed;right:20px;bottom:24px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .35s,transform .35s}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+
+/* 12-09 PC 출결 알리기: 다른 장면과 같은 짜임(글 위 → 그림 아래) · 결과 카드는 학부모 휴대폰 오른쪽에 겹침(휴대폰 화면과 같게) */
+@media(min-width:901px){
+ #tell{position:relative!important;display:flex!important;flex-direction:column!important;max-width:none!important;padding:clamp(28px,5vh,56px) 0 clamp(16px,3vh,32px)!important;gap:0!important}
+ #tell .tcol{display:contents!important}
+ #tell .ttx{order:-1;width:100%;max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+ #tell .tst{order:0;flex:1;min-height:0;height:auto!important;margin-top:clamp(24px,4vh,48px)}
+ #tell .ph{left:45%!important}
+ #tell .tcard{order:1;position:absolute!important;left:calc(45% + 70px)!important;top:auto!important;bottom:33%!important;width:min(420px,30vw)!important;max-width:none!important;margin:0!important;z-index:3}
+}
+
+/* 12-09 PC 출결 알리기 비율을 휴대폰 화면과 같게: 휴대폰 크게 · 카드 = 휴대폰 폭의 0.94배 · 휴대폰 절반쯤 겹침 · 둘을 한 덩어리로 가운데 */
+@media(min-width:901px){
+ #tell{--H:min(calc(100svh - var(--hdr) - 250px),680px);--P:calc(var(--H) * 720 / 1480)}
+ #tell .ph{height:var(--H)!important;left:calc(50% - var(--P) * .21)!important;top:calc(50% + 16px)!important}
+ #tell .tst>.tcard{position:absolute!important;left:calc(50% - var(--P) * .23)!important;top:calc(50% + 16px - var(--H) * .05)!important;bottom:auto!important;width:calc(var(--P) * .94)!important;max-width:none!important;margin:0!important;z-index:3}
+ #tell .tst>.tcard img{border-radius:14px!important}
+}
+
+/* 12-09 상담을 두 장면으로: 장면마다 휴대폰 한 대 크게 가운데 */
+:is(#talk,#talk2) .duo{display:flex!important;justify-content:center!important;overflow:visible!important}
+:is(#talk,#talk2) .duo>.one{width:auto!important;flex:1 1 auto!important;max-width:none!important}
+:is(#talk,#talk2) .dots{display:none!important}
+#talk2{scroll-snap-align:start}
+
+@media(max-width:700px){:is(#talk,#talk2){padding-top:clamp(28px,5svh,48px)!important}}
+
+/* 12-09 PC 공지: 안 읽은 보호자 카드를 조리대 위 휴대폰 바로 위쪽으로 */
+@media(min-width:701px){#notice .ncard{width:min(230px,16vw)!important;left:47%!important;right:auto!important;top:auto!important;bottom:24%!important;transform:none!important}}
+/* 12-09 휴대폰 공지: 안 읽은 보호자 카드를 도마가 아니라 조리대 위 휴대폰 바로 위로 */
+@media(max-width:700px){#notice .ncard{width:50%!important;left:38%!important;right:auto!important;top:auto!important;bottom:-9%!important;transform:none!important}}
+/* 12-09 휴대폰 상담 두 장면: 출결 알리기만큼 글자가 보이게 휴대폰을 키움 */
+@media(max-width:700px){
+:is(#talk,#talk2) .duo{padding:0!important}
+:is(#talk,#talk2) .duo>.one{flex:1 1 100%!important}
+#talk .one .stage{--h:min(calc(100cqh - 4px),calc(86cqw * 2238 / 1098))!important}
+#talk .one .stage .ph{top:50%!important}
+#talk2 .one .stage{--h:min(calc(100cqh - 4px),calc(86cqw * 2238 / 1098))!important}
+#talk2 .one .stage .ph{top:50%!important}
+}
+/* 12-09 휴대폰 공지 카드: 사진 높이 안에 다 들어오게(사진 높이의 80%까지) · 왼쪽 아래 모서리 = 사진 속 휴대폰 왼쪽 위 끝 */
+@media(max-width:700px){#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{transform:none!important;top:auto!important;bottom:15%!important;left:38%!important;right:auto!important;width:min(50%,calc(min(86vw, 100svh - var(--hdr) - 250px) * .57))!important}}
+/* 12-09 PC 공지 카드: 상담 휴대폰과 같은 너비 · 사진 위로 뚫고 나와도 됨 · 왼쪽 아래 = 사진 속 휴대폰 왼쪽 위 끝 */
+@media(min-width:701px){
+#notice .frame{overflow:visible!important}
+#notice .frame .slide{overflow:hidden}
+#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{transform:none!important;top:auto!important;bottom:24%!important;left:47%!important;right:auto!important;width:min(294px,21.7vw)!important}
+}
+/* 12-09 휴대폰 공지 카드도 크게: 사진 위로 뚫고 나와도 설명 글에는 닿지 않게 */
+@media(max-width:700px){
+#notice .frame{overflow:visible!important}
+#notice .frame .slide{overflow:hidden}
+#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{width:min(62vw,calc(min(86vw, 100svh - var(--hdr) - 250px) * .6 + 10px))!important}
+}
+/* 12-09 휴대폰 공지: 주방이 보이게 — 사진을 냄비·불·휴대폰·도마가 다 들어오는 쪽으로 · 카드는 창문 자리(도마 위로 올림) · 아래 어둡게 줄임 */
+@media(max-width:700px){
+#notice .slide img{object-position:36% 50%!important}
+#notice .frame::after{height:12%!important}
+#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{left:38%!important;bottom:24%!important;width:min(52vw,calc(min(86vw, 100svh - var(--hdr) - 250px) * .54 + 25px))!important}
+}
+/* 12-09 휴대폰 시간표: 휴대폰 크기를 상담 장면과 같은 급으로 */
+@media(max-width:700px){#tt .ttph{--ph:min(100cqh,calc(79cqw * 2220 / 1080))!important;top:0!important;bottom:auto!important}}
+/* 12-09 휴대폰 시간표: 옆으로 넘기는 두 장(휴대폰 시간표 · PC 시간표 표만 크게) */
+#tt .ttg,#tt .tdots{display:none}
+@media(max-width:700px){
+#tt .mstage{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#tt .mstage::-webkit-scrollbar{display:none}
+#tt .mwrap{scroll-snap-align:start}
+#tt .mon{display:none!important}
+#tt .ttph{left:50%!important}
+#tt .ttg{display:flex;position:absolute;left:100%;top:0;width:100%;height:100%;align-items:flex-start;justify-content:center;scroll-snap-align:start}
+#tt .ttg img{display:block;max-width:calc(100% - 40px);max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#tt .tdots{display:flex;justify-content:center;gap:8px;padding-top:12px;flex:none}
+#tt .tdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+#tt .tdots i.on{background:#fff}
+}
+@media(max-width:700px){
+#tt .ttg{flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}
+#tt .ttg img{max-width:calc(100% - 8px)!important;max-height:calc(100% - 40px)!important}
+#tt .ttg .ttcap{margin:0;font-size:15px;color:rgba(255,255,255,.72);text-align:center}
+}
+@media(max-width:700px){#tt .ttg img{border-radius:8px!important}}
+/* 12-09 PC 교육청 서류: 다른 장면과 같은 짜임(글 왼쪽 위 · 그림 아래 가운데) · 창 키움 · 대장 표가 보이게 조금만 겹침 */
+@media(min-width:701px){
+#edu{display:flex!important;flex-direction:column!important;align-items:center!important;max-width:1400px!important;padding:clamp(20px,4vh,48px) 20px clamp(16px,3vh,32px)!important;gap:0!important}
+#edu .etxt{align-self:stretch;width:100%;max-width:1180px;margin:0 auto!important;padding:0 32px!important;flex:none}
+#edu .estage{flex:1 1 auto;width:100%;height:auto!important;margin-top:clamp(16px,3vh,36px)}
+#edu .w-front,#edu .w-back{width:min(36cqw,calc(94cqh * 587 / 824),520px)!important;top:50%!important}
+#edu .w-front{left:38%!important}
+#edu .w-back{left:66%!important;top:54%!important}
+#edu .w-front,#edu .w-back{transform:translate(-50%,calc(-50% + 40px))!important}
+#edu.night .w-front,#edu.night .w-back{transform:translate(-50%,-50%)!important}
+}
+/* 12-09 휴대폰 단체 등록: 학생 · 보호자 · 수업만 남긴 그림(글자 두 배) */
+@media(max-width:700px){#easy .row>.ecol:first-child .pcw{aspect-ratio:782/763!important}}
+/* 12-09 휴대폰 유료 기능: 카드 넓게 · 여백 줄임 · 한 화면에 */
+@media(max-width:700px){
+#gift .gcards{padding:4px 20px 8px!important;gap:10px!important}
+#gift .gc{flex:0 0 calc(100vw - 64px)!important;padding:16px 16px!important}
+#gift .gwrap{padding-top:10px!important}
+#gift .gl{margin-top:8px!important;margin-bottom:10px!important;gap:3px!important}
+#gift .gfoot{padding-top:10px!important;margin-top:4px!important}
+#gift .gwh{margin-bottom:4px!important}
+#gift .gc em{margin-top:10px!important}
+}
+/* 12-09 유료 기능: 로그인 단추 뺌 · 지각 = 오픈 혜택 크게(연한 남색 상자) · 원비 = 준비 중(회색) */
+#gift .gfoot.gopen{border-top:none!important;background:#e9ebfa;border-radius:16px;padding:16px 18px!important;margin-top:auto}
+#gift .gfoot.gopen .gtag{background:#1e1b6e!important;color:#fff!important}
+#gift .gfoot.gopen .gwh b{font-size:clamp(20px,1.9vw,26px)!important;font-weight:800}
+#gift .gfoot.gopen .gwhen{color:#1e1b6e!important;font-weight:600!important}
+#gift .gtag.gsoon{background:#e5e7eb!important;color:#475569!important}
+#gift .gfoot:not(.gopen) .gwhen{color:#64748b!important}
+@media(max-width:700px){#gift .gfoot.gopen{padding:12px 14px!important}#gift .gfoot.gopen .gwh b{font-size:19px!important}}
+/* 12-09 유료 기능 다시: 밝은 카드 그대로 · 강조는 얇은 선과 글 무게로만(남색 상자 · 진한 딱지 없음) */
+#gift .gc{background:#f5f6fa!important;box-shadow:0 20px 50px rgba(0,0,0,.35)!important;border-radius:20px!important}
+#gift.night .gc:hover{transform:none!important;box-shadow:0 20px 50px rgba(0,0,0,.35)!important}
+#gift .gtop b{font-weight:600!important}
+#gift .gl li::before{width:5px!important;height:5px!important;top:.6em!important}
+#gift .gfoot,#gift .gfoot.gopen{background:none!important;border-radius:0!important;border-top:1px solid #e1e4ec!important;padding:18px 0 0!important}
+#gift .gtag,#gift .gfoot.gopen .gtag{background:none!important;border:1px solid #1e1b6e!important;color:#1e1b6e!important;font-weight:500!important;font-size:12.5px!important;letter-spacing:.04em;padding:3px 11px!important}
+#gift .gtag.gsoon{background:none!important;border:1px solid #c3c8d4!important;color:#7a8396!important}
+#gift .gwh b,#gift .gfoot.gopen .gwh b{color:#1e1b6e!important;font-weight:600!important;font-size:17px!important}
+#gift .gwhen,#gift .gfoot.gopen .gwhen{color:#475569!important;font-weight:400!important}
+#gift .gfoot:not(.gopen) .gwhen{color:#8a93a6!important}
+@media(min-width:701px){
+#gift{display:flex!important;flex-direction:column!important}
+#gift>div:first-child{align-self:stretch;width:100%;max-width:1180px;margin:0 auto;padding:0 32px!important}
+#gift .gwrap{justify-content:flex-start!important;padding-top:clamp(32px,6vh,72px)!important;width:100%;max-width:1180px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+#gift .gcards{max-width:none!important;gap:24px!important}
+#gift .gc{padding:36px 36px 32px!important}
+}
+/* 12-09 출결 알리기: 첫 화면 같은 무대(휴대폰 뒤 반사광 · 바닥 선 · 바닥 반사) */
+#tell,:is(#talk,#talk2),#tt,#edu,#easy,#free,#gift{overflow:hidden}
+#tell .ph,:is(#talk,#talk2) .ph,#tt .ttph{overflow:visible!important;-webkit-box-reflect:below 3px linear-gradient(to bottom,rgba(255,255,255,.16),rgba(255,255,255,0) 18%)}
+#tell .ph::before,:is(#talk,#talk2) .ph::before,#tt .ttph::before{content:'';position:absolute;left:-120%;right:-120%;top:6%;bottom:-2px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 34% 62% at 50% 100%,rgba(175,188,255,.62),rgba(120,132,235,.30) 38%,rgba(60,66,160,.10) 68%,rgba(40,45,120,0) 85%)}
+#tell .ph::after,:is(#talk,#talk2) .ph::after,#tt .ttph::after{content:'';position:absolute;left:-200%;right:-200%;top:100%;height:90px;pointer-events:none;z-index:-1;
+ background:linear-gradient(90deg,rgba(150,165,255,0),rgba(170,182,255,.35) 32%,rgba(215,222,255,.7) 50%,rgba(170,182,255,.35) 68%,rgba(150,165,255,0)) top/100% 1px no-repeat,
+ radial-gradient(ellipse 22% 100% at 50% 0%,rgba(130,142,240,.28),rgba(80,90,190,.10) 55%,rgba(40,45,120,0) 100%)}
+/* 사진 배경 걷음(상담 · 시간표 · 교육청 · 쉬운 시작) · 옛 둥근 빛 걷음 */
+:is(#talk,#talk2)::before,#tt::before,#edu::before,#easy::before{display:none!important}
+:is(#talk,#talk2) .glowbg,#tt .glowbg,#edu .glowbg{display:none!important}
+/* 창 · 그림 · 카드: 뒤에서 번지는 빛(백광) */
+#edu .win2,#tt .mon .bez,#tt .ttg img{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px -10px rgba(150,165,255,.42),0 10px 30px rgba(0,0,0,.5)!important}
+#easy .pcw,#easy .eph{box-shadow:0 30px 90px -10px rgba(150,165,255,.42),0 10px 30px rgba(0,0,0,.5)!important}
+#gift .gc,#gift.night .gc:hover{box-shadow:0 30px 100px -10px rgba(150,165,255,.40),0 10px 30px rgba(0,0,0,.45)!important}
+#free .fcat{box-shadow:0 24px 80px -12px rgba(150,165,255,.34),0 8px 24px rgba(0,0,0,.4)!important}
+/* 교육청 서류: 뒤 창 아래 끝에 바닥 선 */
+#edu .estage::after{content:'';position:absolute;left:-10%;right:-10%;height:90px;pointer-events:none;z-index:0;
+ top:calc(54% + min(36cqw * 824 / 587, 94cqh, 730px) / 2);
+ background:linear-gradient(90deg,rgba(150,165,255,0),rgba(170,182,255,.35) 32%,rgba(215,222,255,.7) 55%,rgba(170,182,255,.35) 78%,rgba(150,165,255,0)) top/100% 1px no-repeat,
+ radial-gradient(ellipse 40% 100% at 55% 0%,rgba(130,142,240,.26),rgba(80,90,190,.08) 55%,rgba(40,45,120,0) 100%)}
+@media(max-width:700px){#edu .estage::after{top:calc(60% + min(62cqw * 824 / 587, 84cqh, 758px) * .7)}}
+/* 12-09 휴대폰: 옆으로 넘기는 칸 안에서도 빛이 잘리지 않게(칸 위아래에 빛 자리) */
+@media(max-width:700px){
+#gift .gcards{padding-top:36px!important;padding-bottom:60px!important;margin-top:-32px!important;margin-bottom:-52px!important}
+#free .fgrid{padding-top:36px!important;padding-bottom:60px!important;margin-top:-32px!important;margin-bottom:-52px!important}
+#easy .row{padding-top:36px!important;padding-bottom:60px!important;margin-top:-36px!important;margin-bottom:-60px!important}
+#tt .ttph::before,#tt .ttph::after{display:none!important}
+#tt .ttph{-webkit-box-reflect:none!important;--ph:min(92cqh,calc(79cqw * 2220 / 1080))!important;top:4cqh!important;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 50px rgba(150,165,255,.38)!important}
+#tt .ttg img{box-shadow:0 0 50px rgba(150,165,255,.32)!important}
+#tt .ttg{padding-top:4cqh;box-sizing:border-box}
+}
+/* 12-09 휴대폰: 빛을 짧게(넘기는 칸 · 좁은 칸에서 네모로 잘려 보이지 않게) */
+@media(max-width:700px){
+#tt .ttph,#tt .ttg img,#easy .pcw,#easy .eph,#gift .gc,#gift.night .gc:hover,#free .fcat,#edu .win2{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 0 26px rgba(150,165,255,.42)!important}
+}
+/* 12-09 교육청 서류: 두 창이 바닥 선 위에 서게(아래 끝 맞춤) · 뒤 반사광 · 바닥 반사 */
+#edu .w-front,#edu .w-back{top:auto!important;bottom:10%!important;transform:translate(-50%,40px)!important;-webkit-box-reflect:below 3px linear-gradient(to bottom,rgba(255,255,255,.14),rgba(255,255,255,0) 14%)}
+#edu.night .w-front,#edu.night .w-back{transform:translate(-50%,0)!important}
+#edu .estage::after{top:90%!important}
+#edu .estage::before{content:'';position:absolute;left:-10%;right:-10%;top:20%;bottom:10%;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse 38% 70% at 52% 100%,rgba(175,188,255,.55),rgba(120,132,235,.26) 40%,rgba(60,66,160,.08) 70%,rgba(40,45,120,0) 88%)}
+@media(min-width:701px){
+#edu .w-front,#edu .w-back{width:min(36cqw,calc(84cqh * 587 / 824),520px)!important;bottom:6%!important}
+#edu .estage::after{top:94%!important}
+#edu .estage::before{bottom:6%}
+}
+/* 12-09 유료 기능: 카드가 무대 바닥에 서게(아래에서 올라오는 빛 · 바닥 선 · 바닥 반사) */
+#gift .gc{-webkit-box-reflect:below 4px linear-gradient(to bottom,rgba(255,255,255,.12),rgba(255,255,255,0) 16%)}
+#gift .gc,#gift.night .gc:hover{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 46px 90px -34px rgba(175,188,255,.75),0 10px 30px rgba(0,0,0,.45)!important}
+#gift .gc::after{content:'';position:absolute;left:-40%;right:-40%;top:100%;height:1px;pointer-events:none;z-index:-1;
+ background:linear-gradient(90deg,rgba(150,165,255,0),rgba(170,182,255,.35) 30%,rgba(215,222,255,.7) 50%,rgba(170,182,255,.35) 70%,rgba(150,165,255,0))}
+#gift .gc{position:relative}
+/* 무료 기능: 카드 아래에서 올라오는 빛(반사는 없음 · 두 줄이라 겹침) */
+#free .fcat{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 80px -36px rgba(175,188,255,.70),0 8px 24px rgba(0,0,0,.4)!important}
+@media(max-width:700px){
+#gift .gc,#gift.night .gc:hover{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 30px 40px -24px rgba(175,188,255,.75)!important}
+#free .fcat{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 40px -24px rgba(175,188,255,.7)!important}
+}
+/* 12-09 유료 기능: 카드 아래 뿌연 반사 뺌 · 휴대폰 화면은 빛 · 선 모두 뺌(넘길 때 뿌옇게 보임) */
+#gift .gc{-webkit-box-reflect:none!important}
+@media(max-width:700px){
+#gift .gc::after{display:none!important}
+#gift .gc,#gift.night .gc:hover{box-shadow:0 10px 30px rgba(0,0,0,.45)!important}
+}
+/* 12-09 PC 시간표: 휴대폰과 PC 창 아래 끝을 같은 바닥 선에 */
+@media(min-width:701px){
+#tt .mon{top:auto!important;bottom:5%!important;transform:translate(-50%,48px)!important;-webkit-box-reflect:below 3px linear-gradient(to bottom,rgba(255,255,255,.12),rgba(255,255,255,0) 12%)}
+#tt.night .mon{transform:translate(-50%,0)!important}
+#tt .ttph{top:auto!important;bottom:5%!important}
+}
+/* 12-09 PC 유료 기능: 카드 밑 뿌연 빛 뺌(바닥 선만) */
+@media(min-width:701px){#gift .gc,#gift.night .gc:hover{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.45)!important}}
+/* 12-09 상담 두 장면 배경: 통화 = 소파의 엄마(왼쪽) · 채팅 = 책상의 선생님 손(오른쪽) · 글 자리는 검정 */
+section#talk::before,section#talk2::before{display:block!important;opacity:1!important;background-size:cover,cover!important;background-repeat:no-repeat!important;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 22%,#000 46%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 22%,#000 46%)!important}
+section#talk::before{background-image:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2) 60%,#000 100%),url(bg_call.jpg)!important;background-position:center,22% 50%!important}
+section#talk2::before{background-image:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2) 60%,#000 100%),url(bg_chat.jpg)!important;background-position:center,78% 60%!important}
+@media(max-width:700px){
+section#talk::before,section#talk2::before{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 26%,#000 48%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 26%,#000 48%)!important}
+section#talk::before{background-position:center,14% 50%!important}
+section#talk2::before{background-position:center,74% 60%!important}
+}
+/* 12-09 출결 예고 · 교육청 서류 배경: 식탁의 엄마(왼쪽 끝) · 밤 사무실 서류 책상(오른쪽 끝) · 글 자리는 검정 */
+section#tell,section#edu{position:relative;isolation:isolate}
+section#tell::before,section#edu::before{content:''!important;display:block!important;position:absolute!important;top:0!important;bottom:0!important;left:50%!important;width:100vw!important;transform:translateX(-50%)!important;z-index:-1!important;opacity:1!important;pointer-events:none;
+ background-size:cover,cover!important;background-repeat:no-repeat!important;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 22%,#000 46%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 22%,#000 46%)!important}
+section#tell::before{background-image:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2) 60%,#000 100%),url(bg_tell.jpg)!important;background-position:center,0% 60%!important}
+section#edu::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.1) 60%,#000 100%),url(bg_edu2.jpg)!important;background-position:center,100% 70%!important}
+@media(max-width:700px){
+section#tell::before,section#edu::before{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 26%,#000 48%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 26%,#000 48%)!important}
+section#tell::before{background-position:center,8% 60%!important}
+section#edu::before{background-position:center,92% 70%!important}
+}
+/* 12-09 무료 · 유료: 빛 효과 모두 뺌(눈부심) · 평범한 그림자만 */
+#free .fcat{box-shadow:0 10px 30px rgba(0,0,0,.45)!important}
+#gift .gc,#gift.night .gc:hover{box-shadow:0 10px 30px rgba(0,0,0,.45)!important;-webkit-box-reflect:none!important}
+#gift .gc::after{display:none!important}
+/* 12-09 무료 · 유료 배경: 오후 학원 입구 · 저녁 원장실 · 글 자리는 검정 */
+section#free,section#gift{position:relative;isolation:isolate}
+section#free::before,section#gift::before{content:''!important;display:block!important;position:absolute!important;top:0!important;bottom:0!important;left:50%!important;width:100vw!important;transform:translateX(-50%)!important;z-index:-1!important;opacity:1!important;pointer-events:none;
+ background-size:cover,cover!important;background-repeat:no-repeat!important;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 20%,#000 42%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 20%,#000 42%)!important}
+section#free::before{background-image:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.28) 60%,#000 100%),url(bg_free.jpg)!important;background-position:center,center 60%!important}
+section#gift::before{background-image:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.25) 60%,#000 100%),url(bg_gift.jpg)!important;background-position:center,center 55%!important}
+@media(max-width:700px){
+section#free::before,section#gift::before{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 24%,#000 44%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 24%,#000 44%)!important}
+section#free::before{background-position:center,40% 60%!important}
+section#gift::before{background-position:center,30% 55%!important}
+}
 </style>
 <section id="gift">
-  <div><small>유료 기능</small><h2>인벨이 자동으로 관리하는 일만<br class="mbr"> 유료입니다</h2></div>
+  <div><small>유료 기능</small><h2 class="tt2">유료 기능</h2><p class="sb2">원장님의 시간과 신경을<br class="mbr"> 아껴 드리는 기능입니다.</p></div>
   <div class="gwrap">
     <div class="gcards">
-      <a class="gc" href="#">
+      <div class="gc">
         <div class="gtop"><span class="sig" id="gsig"><i class="on"></i><i></i><i></i></span><b>지각 자동 대응</b></div>
-        <ul class="gl"><li>수업 시간에 등원하지 않으면</li><li>학생 · 학부모에게 바로 알리고</li><li>지각인지 결석인지 답을 받아 둡니다</li><li class="me">인벨이 알아서 관리하고 보고합니다</li></ul>
-        <div class="gfoot">
+        <ul class="gl"><li>수업 시간에 안 오면</li><li>학생 · 학부모에게 바로 알리고</li><li>지각인지 결석인지 답을 받습니다</li><li class="me">인벨이 관리하고 보고합니다</li></ul>
+        <div class="gfoot gopen">
           <div class="gwh"><span class="gtag">오픈 혜택</span><b>2027년 4월 30일까지</b></div>
-          <div class="gwhen">학원을 만드시면<br>지각 자동 대응을 무료로 사용할 수 있습니다.</div>
+          <div class="gwhen">인벨에서 학원을 만드시면<br>지각 자동 대응을 무료로 드립니다.</div>
         </div>
-        <em>로그인하기 ›</em>
-      </a>
-      <a class="gc" href="#">
+              </div>
+      <div class="gc">
         <div class="gtop"><span class="wico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><i>₩</i></span><b>원비 자동 청구</b></div>
-        <ul class="gl"><li>청구일이 되면 청구서를 보내고</li><li>기한까지 안 내면 다시 청구하고</li><li>낸 학생 · 안 낸 학생을 정리합니다</li><li class="me">인벨이 알아서 발송하고 보고합니다</li></ul>
+        <ul class="gl"><li>청구일에 청구서를 보내고</li><li>안 내면 다시 청구하고</li><li>낸 학생 · 안 낸 학생을 정리합니다</li><li class="me">인벨이 발송하고 보고합니다</li></ul>
         <div class="gfoot">
-          <div class="gwh"><span class="gtag">사전 신청</span><b>2027년 4월 30일까지</b></div>
-          <div class="gwhen">학원을 만들고 원비 결제를 미리 신청하시면<br>원비 자동 청구를 무료로 사용할 수 있습니다.</div>
+          <div class="gwh"><span class="gtag gsoon">준비 중</span></div>
+          <div class="gwhen">원비 결제 연결을 준비하고 있습니다.<br>열리면 인벨 소식으로 먼저 알려 드립니다.</div>
         </div>
-        <em>로그인하기 ›</em>
-      </a>
+              </div>
     </div>
     <div class="gdots" id="gdots"><i class="on"></i><i></i></div>
   </div>
@@ -721,9 +1164,9 @@ html{overflow-x:clip}
 const IW=2752,IH=1536,PX=.505,PY=.841,POSX=.5,POSY=.8;
 const $=id=>document.getElementById(id);
 const hd=$('hd'),frame=$('frame'),card=$('card'),btn=$('nowBtn'),pop=$('pop'),ham=$('ham'),sheet=$('sheet');
-const scenes=[{sec:$('late'),st:frame},{sec:$('owner'),st:$('ostage')},{sec:$('tell'),st:$('tell')},{sec:$('talk'),st:$('talk')},{sec:$('notice'),st:$('nstage')},{sec:$('tt'),st:$('tt')},{sec:$('edu'),st:$('edu')},{sec:$('easy'),st:$('easy')},{sec:$('gift'),st:$('gift')},{sec:$('free'),st:$('free')}];
+const scenes=[{sec:$('late'),st:frame},{sec:$('owner'),st:$('ostage')},{sec:$('tell'),st:$('tell')},{sec:$('talk'),st:$('talk')},{sec:$('talk2'),st:$('talk2')},{sec:$('notice'),st:$('nstage')},{sec:$('tt'),st:$('tt')},{sec:$('edu'),st:$('edu')},{sec:$('easy'),st:$('easy')},{sec:$('gift'),st:$('gift')},{sec:$('free'),st:$('free')}];
 const sceneLinks=[...document.querySelectorAll('#tabs a[data-s],#pop a[data-s]')];
-const names={top:'인벨',late:'지각 자동 대응',tell:'출결 알리기',talk:'상담',notice:'공지',tt:'시간표',edu:'교육청 서류',easy:'쉬운 시작',gift:'유료 기능',free:'무료 기능'};
+const names={top:'인벨',late:'지각 자동 대응',tell:'출결 예고',talk:'상담',notice:'공지',tt:'시간표',edu:'교육청 서류',easy:'쉬운 시작',gift:'유료 기능',free:'무료 기능'};
 function place(){
   const W=frame.clientWidth,H=frame.clientHeight,s=Math.max(W/IW,H/IH),w=IW*s,h=IH*s;
   const x=(W-w)*POSX+PX*w,y=(H-h)*POSY+PY*h,cw=card.offsetWidth,ch=card.offsetHeight;
@@ -747,7 +1190,7 @@ function tick(){
     const r=S.st.getBoundingClientRect(),nt=r.top+r.height*(mob?.35:.44)<=vh*(mob?.75:.68);
     S.st.classList.toggle('night',nt);
   });
-  let k='top';[['late','late'],['owner','late'],['tell','tell'],['talk','talk'],['notice','notice'],['tt','tt'],['edu','edu'],['easy','easy'],['free','free'],['gift','gift']].forEach(([id,n])=>{if($(id).getBoundingClientRect().top<vh*.5)k=n});
+  let k='top';[['late','late'],['owner','late'],['tell','tell'],['talk','talk'],['talk2','talk'],['notice','notice'],['tt','tt'],['edu','edu'],['easy','easy'],['free','free'],['gift','gift']].forEach(([id,n])=>{if($(id).getBoundingClientRect().top<vh*.5)k=n});
   btn.textContent=names[k];
   sceneLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===k));
 }
@@ -809,5 +1252,17 @@ g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.cl
 </script>
 <script>(function(){var g=document.querySelector('#gift .gcards'),d=[...document.querySelectorAll('#gdots i')];
 g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.clientWidth/2,b=0,bd=1e9;c.forEach(function(e,i){var m=Math.abs(e.offsetLeft+e.offsetWidth/2-x);if(m<bd){bd=m;b=i}});d.forEach(function(e,i){e.classList.toggle('on',i===b)})},{passive:true})})();</script>
+
+<script>
+/* 12-08 밤 휴대폰에서는 사진 장면의 글(.cap)을 사진 밖 위로 옮김 */
+(function(){
+ function mv(){const mob=true;['late','owner','notice'].forEach(id=>{const s=document.getElementById(id);if(!s)return;const f=s.querySelector('.frame'),c=s.querySelector('.cap');if(!f||!c)return;if(mob&&c.parentNode===f)s.insertBefore(c,f);else if(!mob&&c.parentNode!==f)f.appendChild(c);});dispatchEvent(new Event('scroll'));}
+ mv();addEventListener('resize',mv);
+})();
+</script>
+<button class="totop" id="totop" aria-label="맨 위로">↑</button>
+<script>(function(){var b=document.getElementById("totop");function u(){var e=document.documentElement;b.classList.toggle("on",scrollY+innerHeight>=e.scrollHeight-innerHeight*0.9)}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u();b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})})})();</script>
+<script>(function(){function mv(){var t=document.getElementById('tell');if(!t)return;var c=t.querySelector('.tcard'),st=t.querySelector('.tst'),col=t.querySelector('.tcol');if(!c||!st||!col)return;var pc=innerWidth>900;if(pc&&c.parentNode!==st)st.appendChild(c);else if(!pc&&c.parentNode===st){var cc=col.querySelector('.concl2');col.insertBefore(c,cc)}}mv();addEventListener('resize',mv)})();{const tm=document.querySelector('#tt .mstage'),td=[...document.querySelectorAll('#tdots i')];tm.addEventListener('scroll',()=>{const k=tm.scrollLeft>tm.clientWidth/2?1:0;td.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true})}
+</script>
 </body>
 </html>

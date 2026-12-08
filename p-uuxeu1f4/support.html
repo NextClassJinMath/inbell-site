@@ -176,6 +176,26 @@ details[open]>summary .cv{transform:rotate(-135deg)}
  .hero::after,.top2::after,.top::after{background:linear-gradient(180deg,rgba(4,6,26,.55) 0%,rgba(4,6,26,.45) 45%,rgba(4,6,26,.9) 100%)}
  .top2{min-height:300px}.hero{min-height:340px}
 }
+
+/* 12-08 밤 휴대폰 머리줄 깎기: 선 없앰 · 로그인 뺌 · 다운로드는 테두리만 */
+@media(max-width:900px){
+ .r1,.r2{border-bottom:0!important}
+ .sdrop{border-left:0!important;padding-left:0!important;margin-left:14px!important}
+ .btns.m a:not(.pri){display:none!important}
+ .btns.m a.pri{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+}
+
+/* 12-08 밤 휴대폰 머리줄 A안: 지금 있는 곳 이름을 가운데로(임시) */
+@media(max-width:900px){
+ .r1{position:relative}
+ .r1 .sdrop{position:absolute!important;left:50%;transform:translateX(-50%);margin:0!important}
+ .r1 .sdrop button{font-weight:500!important;color:rgba(255,255,255,.88)!important}
+ .r1 .sdrop .pop{left:50%!important;right:auto!important;transform:translateX(-50%)}
+}
+
+/* 12-09 순검정 바탕 */
+:root{--bg:#000}
+.r1,.r2{background:#000!important}
 </style>
 </head>
 <body>
@@ -186,14 +206,14 @@ details[open]>summary .cv{transform:rotate(-135deg)}
     </a>
     <div class="sdrop"><button id="sBtn">고객센터</button><nav class="pop" id="sPop"><a href="index.html">소개</a><a href="help.html">기능 안내</a><a href="support.html" class="on">고객센터</a></nav></div>
     <nav class="gm"><a href="index.html">소개</a><a href="help.html">기능 안내</a><a href="support.html" class="on">고객센터</a></nav>
-    <div class="btns m"><a href="#">로그인</a><a class="pri" href="download.html">다운로드</a></div>
+    <div class="btns m"><a class="pri" href="download.html">다운로드</a></div>
     <button class="ham" id="ham" aria-label="사이트 메뉴"><span></span></button>
   </div>
   <div class="r2">
     <span class="hlab">고객센터</span><nav class="pop" id="rPop" hidden></nav><button id="rBtn" hidden></button>
     <nav class="tabs" id="tabs"></nav>
     <div class="now"><button id="nBtn"></button><nav class="pop" id="nPop"></nav></div>
-    <div class="btns w"><a href="#">로그인</a><a class="pri" href="download.html">다운로드</a></div>
+    <div class="btns w"><a class="pri" href="download.html">다운로드</a></div>
   </div>
 </header>
 <nav class="sheet" id="sheet"><a href="index.html">소개</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a></nav>
