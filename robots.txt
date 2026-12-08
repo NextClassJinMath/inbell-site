@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://inbell.co.kr/sitemap.xml
 Disallow: /review/
+Disallow: /p-
