@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인벨 기능 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#04061a;--navy:#1e1b6e;--ink:#1a1a2e;--gray:#64748b;--line:#e3e6ee;--paper:#f5f6fa;--sub:rgba(255,255,255,.72)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-width:360px;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+h1,h2,h3,p,li,a{word-break:keep-all}
+a{color:inherit}
+.hd{position:fixed;inset:0 0 auto;z-index:40;transition:transform .35s ease}
+:root{--h1:52px;--h2:48px}
+.hd.up{transform:translateY(calc(-1 * var(--h1)))}
+.r1,.r2{position:relative;display:flex;align-items:center;padding:0 max(3vw,16px);background:rgba(4,6,26,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.r1{height:var(--h1);border-bottom:1px solid rgba(255,255,255,.06)}
+.r2{height:var(--h2);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.logo svg{width:28px;height:28px}
+.gm{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:32px;height:100%}
+.gm a,.tabs a{display:flex;align-items:center;height:100%;border-bottom:2px solid transparent;color:var(--sub);text-decoration:none;font-size:14px;white-space:nowrap}
+.gm a:hover,.tabs a:hover{color:#fff}.gm a.on,.tabs a.on{color:#fff;border-color:#fff}
+.tabs{display:flex;gap:24px;margin:0 auto;height:100%}
+.btns{display:flex;gap:8px}.btns.m{display:none}
+.btns a{font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:4px;white-space:nowrap}
+.btns a.pri{background:#fff;color:var(--bg);border-color:#fff}
+.drop,.now{position:relative}.now{display:none;margin-left:auto}
+.drop button,.now button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:none;border:0;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.now button{font-size:14px;font-weight:500}
+.drop button::after,.now button::after{content:"";width:7px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px)}
+.pop{position:absolute;right:0;top:46px;min-width:200px;background:#10123a;border-radius:10px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:none}
+.drop .pop{left:0;right:auto}.pop.open{display:block}
+.pop a{display:block;padding:12px 14px;color:var(--sub);text-decoration:none;border-radius:8px;font-size:15px}
+.pop a.on{color:#fff;background:rgba(255,255,255,.08)}
+.ham{display:none;width:44px;height:44px;margin-left:4px;background:none;border:0;cursor:pointer}
+.ham span,.ham span::before,.ham span::after{display:block;width:20px;height:2px;background:#fff;margin:auto;position:relative;content:""}
+.ham span::before{position:absolute;top:-6px}.ham span::after{position:absolute;top:6px}
+.sheet{position:fixed;inset:var(--h1) 0 auto;background:#0a0c2a;padding:8px 16px 16px;display:none;z-index:39}
+.sheet.open{display:block}.sheet a{display:block;padding:14px 4px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+main{padding-top:calc(var(--h1) + var(--h2))}
+@media(max-width:900px){.gm,.tabs,.btns.w{display:none}.btns.m{display:flex;margin-left:auto}.ham{display:flex}.now{display:flex}
+ .drop{padding-right:14px;border-right:1px solid rgba(255,255,255,.15)}.btns a{padding:6px 10px}
+ .hd.up{transform:none}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+/* 첫 화면 */
+.hero{background:var(--bg);color:#fff;padding:clamp(48px,8vh,96px) 0 clamp(110px,14vh,150px)}
+.hero small{display:block;font-size:16px;font-weight:700;color:#b9c0ff;margin-bottom:12px}
+.hero h1{margin:0;font-size:clamp(30px,4vw,52px);line-height:1.2;letter-spacing:-.02em}
+.hero p{margin:14px 0 0;color:var(--sub);font-size:17px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);margin-top:calc(-1 * clamp(70px,10vh,100px));padding-bottom:80px}
+.rc{display:flex;flex-direction:column;background:#fff;border-radius:20px;padding:clamp(20px,2vw,28px);text-decoration:none;box-shadow:0 18px 40px rgba(10,12,40,.12);transition:transform .25s,box-shadow .25s}
+.rc:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(10,12,40,.18)}
+.rc .ri{width:48px;height:48px;border-radius:14px;background:#e3e6f6;display:grid;place-items:center}
+.ri svg,.ti svg{width:26px;height:26px;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rc b{display:block;margin-top:16px;font-size:22px;color:var(--navy)}
+.rc .cnt{font-size:14px;color:var(--gray);margin-top:2px}
+.rc ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px;color:#334155;flex:1}
+.rc li{position:relative;padding-left:14px;line-height:1.45}.rc li::before{content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:#b9c0e6}
+.rc .go{margin-top:18px;font-size:14px;font-weight:700;color:var(--navy)}
+@media(max-width:1000px){.roles{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.roles{grid-template-columns:1fr}.rc ul{display:none}}
+
+/* 역할 · 주제 머리 */
+.top{background:var(--bg);color:#fff;padding:22px 0 0}
+.crumb{font-size:14px;color:var(--sub)}.crumb a{color:var(--sub);text-decoration:none}.crumb a:hover{color:#fff}.crumb i{font-style:normal;margin:0 8px;opacity:.5}
+.rtabs{display:flex;gap:28px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.rtabs a{padding:0 0 14px;color:var(--sub);text-decoration:none;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+.rtabs a.on{color:#fff;border-color:#fff;font-weight:700}
+.rtitle{padding:34px 0 36px}.rtitle .crumb{margin-bottom:10px}
+.rtitle h1{margin:0;font-size:clamp(28px,3.2vw,42px);line-height:1.25;letter-spacing:-.02em}
+.rtitle p{margin:10px 0 0;color:var(--sub);font-size:17px;max-width:760px}
+
+/* 역할 페이지 */
+.rbody{max-width:900px;padding-top:40px;padding-bottom:96px}
+.gnav{position:sticky;top:88px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.gnav a{padding:10px 14px;border-radius:10px;text-decoration:none;color:#475569;font-size:15px}
+.gnav a:hover{background:#e9ebf5}.gnav a.on{background:#e3e6f6;color:var(--navy);font-weight:700}
+.grp{scroll-margin-top:72px}.rbody .grp:last-child{min-height:calc(100vh - 140px)}.grp+.grp{margin-top:44px}
+.grp h2{margin:0 0 14px;font-size:20px;color:var(--navy)}
+.tl{display:flex;flex-direction:column;gap:10px}
+.tr{display:flex;align-items:center;gap:18px;background:#fff;border-radius:14px;padding:18px 22px;text-decoration:none;border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.tr:hover{border-color:#b9c0e6;box-shadow:0 8px 24px rgba(10,12,40,.07)}
+.tr div{flex:1}.tr b{display:block;font-size:17px;color:var(--ink)}.tr span{display:block;font-size:14px;color:var(--gray);margin-top:3px;line-height:1.5}
+.tr em{font-style:normal;color:#94a3b8;font-size:20px}
+@media(max-width:900px){.rbody{grid-template-columns:1fr;gap:20px}.gnav{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none}.gnav a{white-space:nowrap}}
+
+/* 주제 페이지 */
+.tbody{padding-top:44px;padding-bottom:96px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:36px 28px;justify-content:center}
+.st{width:min(250px,calc(50% - 14px));display:flex;flex-direction:column;align-items:center}
+.st img{width:100%;aspect-ratio:720/1480;object-fit:cover;border-radius:22px;border:6px solid #11132e;box-shadow:0 18px 40px rgba(10,12,40,.18);background:#fff}
+.st .cap{display:flex;gap:10px;margin-top:16px;width:100%}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.st p{margin:0;font-size:15px;line-height:1.55;color:#334155}
+.st.txt{width:100%;max-width:820px}.st.txt .cap{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.end{max-width:820px;margin:48px auto 0;display:flex;gap:28px;align-items:center;background:#fff;border-radius:20px;padding:24px 28px;border:1px solid var(--line)}
+.end img{width:150px;flex:none;border-radius:16px;border:5px solid #11132e}
+.end b{display:block;color:#2e9d4f;font-size:15px;margin-bottom:6px}.end p{margin:0;color:#334155;font-size:15.5px;line-height:1.65}
+.more{max-width:820px;margin:56px auto 0}
+.more h2{margin:0 0 14px;font-size:18px;color:var(--navy)}
+.all{display:inline-block;margin-top:18px;font-weight:700;color:var(--navy);text-decoration:none}
+@media(max-width:560px){.st{width:calc(50% - 10px)}.steps{gap:28px 20px}.end{flex-direction:column;align-items:flex-start}.st img{border-width:4px;border-radius:16px}}
+.sf{background:#03040f;color:rgba(255,255,255,.5);font-size:13px;line-height:1.8;padding:36px 0 44px;border-top:1px solid rgba(255,255,255,.06)}
+.sfw{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.sfl{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:12px}.sfl a{color:rgba(255,255,255,.75);text-decoration:none}.sfl a:hover{color:#fff}.sfl b{color:#fff}
+.sf p{margin:0;word-break:keep-all}.sf .biz{color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:1px 7px;margin-left:6px;text-decoration:none;font-size:12px}
+.sf .tbd{color:#ffb4b4;border-bottom:1px dashed #ffb4b4}.sf .cp{margin-top:10px;color:rgba(255,255,255,.35)}
+
+
+
+/* 휴대폰 머리줄: 1열 사이트 고르기 · 2열 가로 밀기 탭 */
+.r1{z-index:3}.sdrop{display:none;position:relative;margin-left:12px;padding-left:12px;border-left:1px solid rgba(255,255,255,.18)}
+.sdrop button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:none;border:0;display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;padding:0}
+.sdrop button::after{content:"";width:6px;height:6px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px)}
+.sdrop .pop{left:-12px;right:auto;top:48px}
+@media(max-width:900px){
+ .ham,.sheet{display:none!important}.sdrop{display:block}.now{display:none!important}
+ .r2{padding-right:0!important}
+ .tabs{display:flex!important;flex:1;margin:0!important;gap:20px!important;overflow-x:auto;scrollbar-width:none;padding:0 28px 0 16px;scroll-behavior:smooth;
+   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent 100%)}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs a{font-size:14px!important;flex:none}
+ .tabs a:first-child{margin-left:auto}.tabs a:last-child{margin-right:auto}
+ .drop,.hlab{flex:none}
+}
+/* 공통 머리줄(세 페이지 같음) */
+.hlab{display:none!important}
+.r1,.r2{background:#04061a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.r1,.r2{border-bottom:1px solid rgba(255,255,255,.08)!important}
+.btns.m{display:flex!important;margin-left:auto}
+.btns.w{display:none!important}
+.hd.up .btns.w{display:flex!important;margin-left:auto}
+.drop button{font-size:15px!important;font-weight:700!important;padding:0!important}
+.hlab{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.hd.up .btns.w{display:none!important}.hlab{padding-right:14px;border-right:1px solid rgba(255,255,255,.15)}}
+
+/* 12-08 제목 띠 사진 — 소개와 같은 결로 */
+.hero,.top2,.top{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.top2::before,.top::before{content:"";position:absolute;inset:-4%;z-index:-2;background:url(band_help.jpg) 72% 55%/cover no-repeat;animation:bandIn 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero::after,.top2::after,.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,6,26,.92) 0%,rgba(4,6,26,.72) 38%,rgba(4,6,26,.28) 72%,rgba(4,6,26,.18) 100%),linear-gradient(180deg,rgba(4,6,26,.35) 0%,rgba(4,6,26,0) 30%,rgba(4,6,26,0) 70%,rgba(4,6,26,.85) 100%)}
+.top::before{filter:blur(2px) brightness(.8)}
+.top2{min-height:clamp(300px,42vh,440px);display:flex;align-items:center;padding-top:56px!important;padding-bottom:64px}
+.top2>.wrap,.hero>.wrap,.top>.wrap{width:100%;position:relative}
+.hero{min-height:clamp(340px,48vh,500px);display:flex;align-items:center}
+.hero h1,.top2 h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+/* 카드가 사진 띠 위로 */
+.roles{position:relative;z-index:2}
+@keyframes bandIn{from{transform:scale(1.08);opacity:.0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero::before,.top2::before,.top::before{animation:none}}
+@media(max-width:700px){
+ .hero::after,.top2::after,.top::after{background:linear-gradient(180deg,rgba(4,6,26,.55) 0%,rgba(4,6,26,.45) 45%,rgba(4,6,26,.9) 100%)}
+ .top2{min-height:300px}.hero{min-height:340px}
+}
+
+/* 12-08 밤 휴대폰 머리줄 깎기: 선 없앰 · 로그인 뺌 · 다운로드는 테두리만 */
+@media(max-width:900px){
+ .r1,.r2{border-bottom:0!important}
+ .sdrop{border-left:0!important;padding-left:0!important;margin-left:14px!important}
+ .btns.m a:not(.pri){display:none!important}
+ .btns.m a.pri{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+}
+
+/* 12-08 밤 휴대폰 머리줄 A안: 지금 있는 곳 이름을 가운데로(임시) */
+@media(max-width:900px){
+ .r1{position:relative}
+ .r1 .sdrop{position:absolute!important;left:50%;transform:translateX(-50%);margin:0!important}
+ .r1 .sdrop button{font-weight:500!important;color:rgba(255,255,255,.88)!important}
+ .r1 .sdrop .pop{left:50%!important;right:auto!important;transform:translateX(-50%)}
+}
+
+/* 12-09 순검정 바탕 */
+:root{--bg:#000}
+.r1,.r2{background:#000!important}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="r1"><a class="logo" href="index.html" aria-label="인벨 처음으로">
+      <svg viewBox="0 80 1024 1024" aria-hidden="true"><defs><clipPath id="bl"><path d="M352 330 C340 480 306 620 196 742 L828 742 C718 620 684 480 672 330 A172 172 0 0 0 352 330 Z"/><path d="M150 742 H874 a24 24 0 0 1 24 24 v42 a24 24 0 0 1 -24 24 H150 a24 24 0 0 1 -24 -24 v-42 a24 24 0 0 1 24 -24 Z"/><circle cx="512" cy="876" r="88"/></clipPath></defs><rect x="0" y="80" width="1024" height="1024" rx="230" fill="#1d1d76"/><g clip-path="url(#bl)"><rect x="0" y="80" width="1024" height="1200" fill="#fff"/><polygon points="0,287 1024,1021 1024,1200 0,1200" fill="#d6d6e6"/></g></svg>
+      인벨
+    </a>
+    <div class="sdrop"><button id="sBtn">기능 안내</button><nav class="pop" id="sPop"><a href="index.html">소개</a><a href="help.html" class="on">기능 안내</a><a href="support.html">고객센터</a></nav></div>
+    <nav class="gm"><a href="index.html">소개</a><a href="#/" class="on">기능 안내</a><a href="support.html">고객센터</a></nav>
+    <div class="btns m"><a class="pri" href="download.html">다운로드</a></div>
+    <button class="ham" id="ham" aria-label="사이트 메뉴"><span></span></button>
+  </div>
+  <div class="r2">
+    <span class="hlab" id="rLab">기능 안내</span><div class="drop" id="rDrop"><button id="rBtn">기능 안내</button><nav class="pop" id="rPop"></nav></div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="now"><button id="nBtn"></button><nav class="pop" id="nPop"></nav></div>
+    <div class="btns w"><a class="pri" href="download.html">다운로드</a></div>
+  </div>
+</header>
+<nav class="sheet" id="sheet"><a href="index.html">소개</a><a href="#/">기능 안내</a><a href="support.html">고객센터</a></nav>
+<main id="app"></main>
+<footer class="sf">
+  <div class="sfw">
+    <div class="sfl"><a href="https://inbell.co.kr/terms/">이용약관</a><a href="https://inbell.co.kr/privacy.html"><b>개인정보처리방침</b></a><a href="https://inbell.co.kr/terms/tuition.html">원비 서비스 약관</a><a href="support.html">고객센터</a></div>
+    <p>상호 인벨 · 대표 안진우 · 사업자등록번호 628-47-01025 · 개업일 2026년 11월 4일 · 이메일 help@inbell.co.kr</p>
+    <p class="cp">© 2026 인벨</p>
+  </div>
+</footer>
+<script src="help_data.js"></script>
+<script>
+const H=window.HELP,app=document.getElementById('app'),R=['owner','teacher','parent','student'];
+const IC={owner:'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>',
+teacher:'<circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><rect x="16" y="6" width="5" height="9" rx="1"/>',
+parent:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 7 0"/>',
+student:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.3 18.2h3.4"/>'};
+const DESC={owner:'학원을 꾸리고 학부모님과 연락하는 일',teacher:'수업 시간에 출결 · 숙제 · 공지를 챙기는 일',parent:'아이 학원 소식을 받고, 학원에 알리는 일',student:'학원에 갈 때와 선생님께 연락할 때'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const all=r=>H.roles[r].groups.flatMap(g=>g.items);
+const crumb=a=>'<div class="crumb"><a href="#/">기능 안내</a>'+a.map(([h,t])=>'<i>›</i>'+(h?`<a href="${h}">${t}</a>`:esc(t))).join('')+'</div>';
+const rtabs=on=>'<nav class="rtabs">'+R.map(r=>`<a href="#/${r}" class="${r==on?'on':''}">${H.roles[r].name}</a>`).join('')+'</nav>';
+const $=id=>document.getElementById(id),tabs=$('tabs'),rBtn=$('rBtn'),rPop=$('rPop'),nBtn=$('nBtn'),nPop=$('nPop');
+let spy=null,lockUntil=0;
+function nav(cur,items,onKey){ // cur = 지금 역할(없으면 첫 화면) · items = [[href,이름,key]]
+  rBtn.textContent=cur?H.roles[cur].name:'기능 안내';$('rLab').style.display=cur?'none':'';$('rDrop').style.display=cur?'':'none';
+  rPop.innerHTML=`<a href="#/" class="${cur?'':'on'}">기능 안내 처음</a>`+R.map(r=>`<a href="#/${r}" class="${r==cur?'on':''}">${H.roles[r].name}</a>`).join('');
+  tabs.innerHTML=items.map(([h,t,k])=>`<a href="${h}" data-k="${k}" class="${k==onKey?'on':''}">${t}</a>`).join('');
+  nPop.innerHTML=tabs.innerHTML;
+  setOn(onKey);
+}
+function setOn(k){[...tabs.children,...nPop.children].forEach(a=>a.classList.toggle('on',a.dataset.k==k));
+  const f=[...tabs.children].find(a=>a.dataset.k==k);nBtn.textContent=f?f.textContent:(tabs.children[0]||{}).textContent||'';}
+function home(){
+  document.body.classList.remove('sub');
+  nav(null,[['#/','처음','home'],...R.map(r=>['#/'+r,H.roles[r].name,r])],'home');
+  app.innerHTML=`<section class="hero"><div class="wrap"><small>인벨 기능 안내</small><h1>누가 쓰시나요?</h1><p>쓰는 사람마다, 상황마다 차근차근 알려 드려요.</p></div></section>
+  <div class="wrap roles">${R.map(r=>`<a class="rc" href="#/${r}"><span class="ri"><svg viewBox="0 0 24 24">${IC[r]}</svg></span><b>${H.roles[r].name}</b><span class="cnt">${DESC[r]} · ${all(r).length}가지</span><ul>${all(r).slice(0,3).map(k=>`<li>${esc(H.topics[k].title)}</li>`).join('')}</ul><span class="go">전체 보기 ›</span></a>`).join('')}</div>`;
+}
+const gtabs=r=>H.roles[r].groups.map((g,i)=>[`#/${r}~${i}`,g.name,'g'+i]);
+function role(r,gi){
+  document.body.classList.add('sub');
+  const ro=H.roles[r];
+  nav(r,gtabs(r),'g0');
+  app.innerHTML=`<section class="top"><div class="wrap"><div class="rtitle"><h1>${ro.name}이 할 수 있는 일</h1><p>${DESC[r]}을 상황별로 모았어요. 궁금한 상황을 누르세요.</p></div></div></section>
+  <div class="wrap rbody">${ro.groups.map((g,i)=>`<section class="grp" id="g${i}"><h2>${g.name}</h2><div class="tl">${g.items.map(k=>`<a class="tr" href="#/${k}"><div><b>${esc(H.topics[k].title)}</b><span>${esc(H.topics[k].line)}</span></div><em>›</em></a>`).join('')}</div></section>`).join('')}</div>`;
+  const ss=[...app.querySelectorAll('.grp')];
+  spy=()=>{if(Date.now()<lockUntil)return;let k='g0';ss.forEach(s=>{if(s.getBoundingClientRect().top<160)k=s.id});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=ss[ss.length-1].id;setOn(k)};
+  if(gi!=null){requestAnimationFrame(()=>{goGroup(gi,false)});return true}
+}
+function topic(k){
+  const t=H.topics[k];if(!t)return home();const ro=H.roles[t.role];
+  document.body.classList.add('sub');
+  const gi=ro.groups.findIndex(g=>g.name==t.group);
+  nav(t.role,gtabs(t.role),'g'+gi);
+  const sim=(ro.groups[gi]||{items:[]}).items.filter(x=>x!=k);
+  let n=0;
+  app.innerHTML=`<section class="top"><div class="wrap"><div class="rtitle"><div class="crumb"><a href="#/${t.role}~${gi}">${ro.name} › ${t.group}</a></div><h1>${esc(t.title)}</h1><p>${esc(t.line)}</p></div></div></section>
+  <div class="wrap tbody"><ol class="steps">${t.steps.map(s=>{n++;return s.img?`<li class="st"><img src="${s.img}" alt="${esc(s.t)}" loading="lazy"><div class="cap"><span class="num">${n}</span><p>${esc(s.t)}</p></div></li>`:`<li class="st txt"><div class="cap"><span class="num">${n}</span><p>${esc(s.t)}</p></div></li>`}).join('')}</ol>
+  ${t.end?`<div class="end">${t.endImg?`<img src="${t.endImg}" alt="" loading="lazy">`:''}<div><b>이렇게 돼요</b><p>${esc(t.end)}</p></div></div>`:''}
+  ${sim.length?`<div class="more"><h2>비슷한 상황</h2><div class="tl">${sim.map(x=>`<a class="tr" href="#/${x}"><div><b>${esc(H.topics[x].title)}</b><span>${esc(H.topics[x].line)}</span></div><em>›</em></a>`).join('')}</div><a class="all" href="#/${t.role}">${ro.name}이 할 수 있는 일 전체 ›</a></div>`:''}</div>`;
+}
+function route(){spy=null;const h=location.hash.replace(/^#\/?/,'');let kept=false;
+  const m=h.match(/^(\w+)(?:~(\d+))?$/);
+  if(!h)home();else if(m&&H.roles[m[1]])kept=role(m[1],m[2]);else if(H.topics[h])topic(h);else home();
+  if(!kept)scrollTo(0,0);closeAll();requestAnimationFrame(()=>upd());}
+function closeAll(){rPop.classList.remove('open');nPop.classList.remove('open');$('sheet').classList.remove('open')}
+rBtn.onclick=e=>{e.stopPropagation();nPop.classList.remove('open');rPop.classList.toggle('open')};
+nBtn.onclick=e=>{e.stopPropagation();rPop.classList.remove('open');nPop.classList.toggle('open')};
+$('ham').onclick=e=>{e.stopPropagation();$('sheet').classList.toggle('open')};
+document.addEventListener('click',e=>{if(!e.target.closest('.pop,.sheet'))closeAll()});
+const upd=()=>$('hd').classList.toggle('up',scrollY>60);addEventListener('scroll',()=>{if(spy)spy();upd()},{passive:true});
+
+function goGroup(gi,smooth){const el=$('g'+gi);if(!el)return;
+  const y=el.getBoundingClientRect().top+scrollY-(document.querySelector('.r2').offsetHeight)-16;
+  lockUntil=Date.now()+1200;scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});setOn('g'+gi);}
+function onTab(e){const a=e.target.closest('a[data-k]');if(!a)return;
+  const m=a.getAttribute('href').match(/^#\/(\w+)~(\d+)$/);if(!m)return;
+  if(document.getElementById('g'+m[2])&&location.hash.replace(/~\d+$/,'')==='#/'+m[1]){e.preventDefault();closeAll();
+    history.replaceState(null,'','#/'+m[1]+'~'+m[2]);goGroup(+m[2],true);}}
+tabs.addEventListener('click',onTab);nPop.addEventListener('click',onTab);
+addEventListener('hashchange',route);route();
+</script>
+<script>
+(function(){var b=document.getElementById('sBtn'),p=document.getElementById('sPop');
+ b.addEventListener('click',function(e){e.stopPropagation();p.classList.toggle('open')});
+ document.addEventListener('click',function(e){if(!e.target.closest('.sdrop'))p.classList.remove('open')});
+ var t=document.getElementById('tabs');if(!t)return;
+ function c(){if(innerWidth>900)return;var a=t.querySelector('a.on');if(!a)return;t.scrollTo({left:a.offsetLeft-(t.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
+ new MutationObserver(function(){clearTimeout(t._c);t._c=setTimeout(c,60)}).observe(t,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+ setTimeout(c,300);})();
+</script>
+</body>
+</html>
