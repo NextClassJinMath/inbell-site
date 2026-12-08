@@ -651,8 +651,9 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 
 /* 12-08 사진 없던 장면 배경 사진(상담 · 시간표 · 교육청 · 쉬운 시작) */
 #talk,#tt,#edu,#easy{position:relative;isolation:isolate}
-#talk::before,#tt::before,#edu::before,#easy::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%) scale(1.06);z-index:-1;background-size:cover;background-repeat:no-repeat;opacity:.55;transition:opacity 1.6s ease,transform 2.4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-#talk.night::before,#tt.night::before,#edu.night::before,#easy.night::before{opacity:1;transform:translateX(-50%) scale(1)}
+#talk::before,#tt::before,#edu::before,#easy::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background-size:cover;background-repeat:no-repeat;opacity:.55;transition:opacity 1.6s ease;pointer-events:none}
+#talk.night::before,#tt.night::before,#edu.night::before,#easy.night::before{opacity:1}
+html{overflow-x:clip}
 #talk::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.35) 14%,rgba(4,6,26,.35) 86%,#04061a 100%),radial-gradient(ellipse 60% 70% at 50% 50%,rgba(4,6,26,.72),rgba(4,6,26,.45) 70%,rgba(4,6,26,.6)),url(bg_talk.jpg);background-position:center,center,40% 55%}
 #tt::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.3) 14%,rgba(4,6,26,.3) 86%,#04061a 100%),radial-gradient(ellipse 55% 65% at 50% 55%,rgba(4,6,26,.7),rgba(4,6,26,.35) 75%,rgba(4,6,26,.5)),url(bg_tt.jpg);background-position:center,center,50% 50%}
 #edu::before{background-image:linear-gradient(180deg,#04061a 0%,rgba(4,6,26,.25) 14%,rgba(4,6,26,.25) 86%,#04061a 100%),linear-gradient(90deg,rgba(4,6,26,.78) 0%,rgba(4,6,26,.55) 40%,rgba(4,6,26,.35) 100%),url(bg_edu.jpg);background-position:center,center,0% 50%}
