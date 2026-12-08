@@ -137,6 +137,24 @@ main{padding-top:calc(var(--h1) + var(--h2))}
 .drop button{font-size:15px!important;font-weight:700!important;padding:0!important}
 .hlab{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 @media(max-width:900px){.hd.up .btns.w{display:none!important}.hlab{padding-right:14px;border-right:1px solid rgba(255,255,255,.15)}}
+
+/* 12-08 제목 띠 사진 — 소개와 같은 결로 */
+.hero,.top2,.top{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.top2::before,.top::before{content:"";position:absolute;inset:-4%;z-index:-2;background:url(office.jpg) 62% 40%/cover no-repeat;animation:bandIn 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero::after,.top2::after,.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,6,26,.92) 0%,rgba(4,6,26,.72) 38%,rgba(4,6,26,.28) 72%,rgba(4,6,26,.18) 100%),linear-gradient(180deg,rgba(4,6,26,.35) 0%,rgba(4,6,26,0) 30%,rgba(4,6,26,0) 70%,rgba(4,6,26,.85) 100%)}
+.top::before{filter:blur(2px) brightness(.8)}
+.top2{min-height:clamp(300px,42vh,440px);display:flex;align-items:center;padding-top:56px!important;padding-bottom:64px}
+.top2>.wrap,.hero>.wrap,.top>.wrap{width:100%;position:relative}
+.hero{min-height:clamp(340px,48vh,500px);display:flex;align-items:center}
+.hero h1,.top2 h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+/* 카드가 사진 띠 위로 */
+.roles{position:relative;z-index:2}
+@keyframes bandIn{from{transform:scale(1.08);opacity:.0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero::before,.top2::before,.top::before{animation:none}}
+@media(max-width:700px){
+ .hero::after,.top2::after,.top::after{background:linear-gradient(180deg,rgba(4,6,26,.55) 0%,rgba(4,6,26,.45) 45%,rgba(4,6,26,.9) 100%)}
+ .top2{min-height:300px}.hero{min-height:340px}
+}
 </style>
 </head>
 <body>
