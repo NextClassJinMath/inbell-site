@@ -39,6 +39,9 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 .sfl{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:12px}.sfl a{color:rgba(255,255,255,.75);text-decoration:none}.sfl a:hover{color:#fff}.sfl b{color:#fff}
 .sf p{margin:0;word-break:keep-all}.sf .biz{color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:1px 7px;margin-left:6px;text-decoration:none;font-size:12px}
 .sf .tbd{color:#ffb4b4;border-bottom:1px dashed #ffb4b4}.sf .cp{margin-top:10px;color:rgba(255,255,255,.35)}
+picture.dc{display:contents}
+/* 세션 200 — 배경 그림은 그 장면이 가까워질 때 받음(.bgon · 맨 아래 스크립트) */
+:root body :is(#tell,#talk,#talk2,#tt,#edu,#easy,#free,#gift):not(.bgon)::before{background-image:none!important}
 </style>
 </head>
 <body>
@@ -232,7 +235,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 .mbr{display:none}@media(max-width:700px){.mbr{display:inline}}
 </style>
 <section id="top">
-  <img class="hero-img" src="hero_phone.jpg" alt="남색 무대 위 휴대폰, 화면에 인벨 원장 학원 홈(출결 현황 · 지각 자동 대응)">
+  <picture class="dc"><source media="(max-width:700px)" srcset="hero_phone_m.jpg"><img class="hero-img" src="hero_phone.jpg" srcset="hero_phone_1600.jpg 1600w, hero_phone.jpg 2752w" sizes="100vw" alt="남색 무대 위 휴대폰, 화면에 인벨 원장 학원 홈(출결 현황 · 지각 자동 대응)"></picture>
   <div class="ht">
     <p>학원 행정 앱</p>
     <h1>인벨</h1>
@@ -270,8 +273,8 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 <section id="late">
   <div class="frame" id="frame">
     <div class="zoomable">
-      <img src="day.jpg" alt="오후 햇살이 드는 학생 방, 침대 위 가방과 꺼진 휴대폰">
-      <img id="eve" src="eve.jpg" alt="해 진 뒤 같은 방, 이불 위 휴대폰 화면이 켜짐">
+      <picture class="dc"><source media="(max-width:700px)" srcset="day_m.jpg"><img style="aspect-ratio:auto 2200/1227" loading="lazy" decoding="async" src="day.jpg" srcset="day_1600.jpg 1600w, day.jpg 2200w" sizes="100vw" alt="오후 햇살이 드는 학생 방, 침대 위 가방과 꺼진 휴대폰"></picture>
+      <picture class="dc"><source media="(max-width:700px)" srcset="eve_m.jpg"><img style="aspect-ratio:auto 2200/1227" loading="lazy" decoding="async" id="eve" src="eve.jpg" srcset="eve_1600.jpg 1600w, eve.jpg 2200w" sizes="100vw" alt="해 진 뒤 같은 방, 이불 위 휴대폰 화면이 켜짐"></picture>
     </div>
     <div class="cap">
       <small>지각 자동 대응 · 학생과 학부모</small>
@@ -301,13 +304,13 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 </style>
 <section id="owner">
   <div class="frame" id="ostage">
-    <div class="slide"><img src="office.jpg" alt="저녁, 빈 학원 강의실 앞 선생님 책상 위 문제집과 휴대폰"></div>
+    <div class="slide"><picture class="dc"><source media="(max-width:700px)" srcset="office_m.jpg"><img style="aspect-ratio:auto 2752/1536" loading="lazy" decoding="async" src="office.jpg" srcset="office_1600.jpg 1600w, office.jpg 2752w" sizes="100vw" alt="저녁, 빈 학원 강의실 앞 선생님 책상 위 문제집과 휴대폰"></picture></div>
     <div class="oshade"></div>
     <div class="cap">
       <small>지각 자동 대응 · 원장님</small>
       <h2 class="pc-h">물어보는 일은,<br>이미 끝났습니다</h2><h2 class="tt2">원장님은 보기만 하세요</h2><p class="sb2">결과는 인벨이 보고드립니다.</p>
     </div>
-    <div class="bub" id="bub"><img src="late_card.png" alt="원장 학원 홈의 지각 자동 대응 칸: 학부모에게 물어봤어요 · 무단 지각 1명 서이준 80분째"></div>
+    <div class="bub" id="bub"><img style="aspect-ratio:auto 660/406" loading="lazy" decoding="async" src="late_card.png" alt="원장 학원 홈의 지각 자동 대응 칸: 학부모에게 물어봤어요 · 무단 지각 1명 서이준 80분째"></div>
   </div>
   <p class="concl">원장님은 보기만 하세요.</p>
 </section>
@@ -337,13 +340,13 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 </style>
 <section id="tell">
   <div class="tst"><span class="glowbg"></span><span class="lab2">학부모님 휴대폰</span>
-    <div class="ph"><div class="scr"><img src="tell_parent.jpg" alt="학부모 앱 「오늘 지각 알리기」 창: 지각 · 결석 · 조퇴 고르기 · 도착 시각 12:10(10분 늦게) · 이유 고르기 · 학원에 알리기"></div></div>
+    <div class="ph"><div class="scr"><img style="aspect-ratio:auto 640/1316" loading="lazy" decoding="async" src="tell_parent.jpg" alt="학부모 앱 「오늘 지각 알리기」 창: 지각 · 결석 · 조퇴 고르기 · 도착 시각 12:10(10분 늦게) · 이유 고르기 · 학원에 알리기"></div></div>
   </div>
   <div class="tcol">
     <div class="ttx"><small>지각 · 결석 · 조퇴 예고</small>
     <h2 class="tt2">출결 예고</h2><p class="sb2">결석 연락, 이제 전화로 받지 않습니다.</p>
     <p class="tp">학부모님이 앱에서 지각 · 결석 · 조퇴를 알리면, 출결 현황과 담당 선생님께 바로 전해집니다.</p></div>
-    <div class="tcard"><span>원장님 학원 홈 · 출결 현황</span><img src="tell_card.png" alt="출결 현황 카드: 등원 5 · 하원 0 · 결석 1 · 지각 예고 1 · 결석 예고 1 · 조퇴 예고 0"></div>
+    <div class="tcard"><span>원장님 학원 홈 · 출결 현황</span><img style="aspect-ratio:auto 650/288" loading="lazy" decoding="async" src="tell_card.png" alt="출결 현황 카드: 등원 5 · 하원 0 · 결석 1 · 지각 예고 1 · 결석 예고 1 · 조퇴 예고 0"></div>
     <p class="concl2 ttx2">수업 중에 전화를 받지 않아도,<br>누가 왜 빠지는지 압니다.</p>
   </div>
 </section>
@@ -420,7 +423,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
   <small>상담</small>
   <div class="duo"><div class="one">
       <div class="stage"><span class="glowbg"></span><span class="lab">안심 앱 통화</span>
-        <div class="ph"><div class="scr"><img src="talk_call.jpg" alt="인벨 안심 앱 통화 중 화면: 백시원 선생님 · 중2 정규반 · 담임 · 02:52 · 소리 끄기 · 스피커 · 끊기"></div></div>
+        <div class="ph"><div class="scr"><img style="aspect-ratio:auto 640/1316" loading="lazy" decoding="async" src="talk_call.jpg" alt="인벨 안심 앱 통화 중 화면: 백시원 선생님 · 중2 정규반 · 담임 · 02:52 · 소리 끄기 · 스피커 · 끊기"></div></div>
       </div>
       <div class="txt">
         <h2>번호를 몰라도,<br>통화가 가능합니다</h2>
@@ -434,7 +437,7 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
   <small>상담</small>
   <div class="duo"><div class="one">
       <div class="stage"><span class="glowbg"></span><span class="lab">채팅 상담</span>
-        <div class="ph"><div class="scr"><img src="talk_room.jpg" alt="인벨 상담방: 지각 발생 · 학부모와 선생님 말풍선 · 안심 앱 통화 3분 12초 · 등원 14분 늦음 · 안내문"></div></div>
+        <div class="ph"><div class="scr"><img style="aspect-ratio:auto 640/1316" loading="lazy" decoding="async" src="talk_room.jpg" alt="인벨 상담방: 지각 발생 · 학부모와 선생님 말풍선 · 안심 앱 통화 3분 12초 · 등원 14분 늦음 · 안내문"></div></div>
       </div>
       <div class="txt">
         <h2>모든 상담을,<br>확인할 수 있습니다</h2>
@@ -456,13 +459,13 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 </style>
 <section id="notice">
   <div class="frame" id="nstage">
-    <div class="slide"><img src="kitchen.jpg" alt="저녁 부엌, 끓는 냄비 옆 조리대 위에 엎어 놓은 휴대폰"></div>
+    <div class="slide"><picture class="dc"><source media="(max-width:700px)" srcset="kitchen_m.jpg"><img style="aspect-ratio:auto 2064/1152" loading="lazy" decoding="async" src="kitchen.jpg" srcset="kitchen_1600.jpg 1600w, kitchen.jpg 2064w" sizes="100vw" alt="저녁 부엌, 끓는 냄비 옆 조리대 위에 엎어 놓은 휴대폰"></picture></div>
     <div class="nshade"></div>
     <div class="cap">
       <small>공지</small>
       <h2 class="tt2">공지 다시 알림</h2><p class="sb2">안 읽은 분을 확인하고,<br class="mbr"> 그분께만 다시 알립니다.</p>
     </div>
-    <div class="ncard"><img src="notice_bub.png" alt="원장 화면 안 읽은 보호자: 12월 시험 대비 보강 일정 안내 · 보호자 25명 가운데 22명 읽음 · 안 읽은 3명 중 2명 골라 다시 알리기"></div>
+    <div class="ncard"><img style="aspect-ratio:auto 588/825" loading="lazy" decoding="async" src="notice_bub.png" alt="원장 화면 안 읽은 보호자: 12월 시험 대비 보강 일정 안내 · 보호자 25명 가운데 22명 읽음 · 안 읽은 3명 중 2명 골라 다시 알리기"></div>
   </div>
   <p class="concl">읽은 분과 안 읽은 분이, 따로 보입니다.</p>
 </section>
@@ -502,9 +505,9 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
   <small>시간표</small>
   <div class="lx"><h2 class="tt2">시간표</h2><p class="sb2">수업만 넣으면,<br class="mbr"> 시간표는 인벨이 만들어 드립니다.</p></div>
   <div class="mstage"><span class="glowbg"></span><div class="mwrap">
-    <div class="mon"><div class="bez"><img src="tt_full.png" alt="PC용 인벨 넓은 창: 왼쪽 학원 홈, 오른쪽 시간표(선생님별 · 화요일 · 학생 이름 보기 켬)"></div></div>
-    <div class="ttph"><div class="scr"><img src="tt_phone.jpg" alt="휴대폰 인벨 시간표: 선생님별 · 화요일 · 시간대별 수업 카드"></div></div>
-  </div><div class="ttg"><img src="tt_grid.png?v=3" alt="PC용 인벨 시간표: 선생님별 · 강의실별 · 요일 · 선생님 넷의 표 · 시간대마다 수업과 학생 이름"><p class="ttcap">PC용 인벨에서는 한 화면에 크게 봅니다.</p></div></div>
+    <div class="mon"><div class="bez"><img style="aspect-ratio:auto 1878/1316" loading="lazy" decoding="async" src="tt_full.png" alt="PC용 인벨 넓은 창: 왼쪽 학원 홈, 오른쪽 시간표(선생님별 · 화요일 · 학생 이름 보기 켬)"></div></div>
+    <div class="ttph"><div class="scr"><img style="aspect-ratio:auto 540/1110" loading="lazy" decoding="async" src="tt_phone.jpg" alt="휴대폰 인벨 시간표: 선생님별 · 화요일 · 시간대별 수업 카드"></div></div>
+  </div><div class="ttg"><img style="aspect-ratio:auto 710/855" loading="lazy" decoding="async" src="tt_grid.png?v=3" alt="PC용 인벨 시간표: 선생님별 · 강의실별 · 요일 · 선생님 넷의 표 · 시간대마다 수업과 학생 이름"><p class="ttcap">PC용 인벨에서는 한 화면에 크게 봅니다.</p></div></div>
   <div class="tdots" id="tdots"><i class="on"></i><i></i></div>
   <p class="concl">휴대폰에서도,<br class="mbr"> PC에서도 바로 봅니다.</p>
 </section>
@@ -538,8 +541,8 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
     <p>수강생 대장 · 출석부를 엑셀로 만들어 드립니다.</p>
   </div>
   <div class="estage"><span class="glowbg"></span>
-    <div class="win2 w-back"><img src="edu_attend_s.png" alt="PC용 인벨 출석부 화면: 기간 · 학년별 · 수업별 · 전체 · 엑셀 만들기"></div>
-    <div class="win2 w-front"><img src="edu_roster_s.png" alt="PC용 인벨 수강생 대장 화면: 교육청 서식(별지 제25호) 미리보기 · 엑셀 만들기"></div>
+    <div class="win2 w-back"><img style="aspect-ratio:auto 587/574" loading="lazy" decoding="async" src="edu_attend_s.png" alt="PC용 인벨 출석부 화면: 기간 · 학년별 · 수업별 · 전체 · 엑셀 만들기"></div>
+    <div class="win2 w-front"><img style="aspect-ratio:auto 587/824" loading="lazy" decoding="async" src="edu_roster_s.png" alt="PC용 인벨 수강생 대장 화면: 교육청 서식(별지 제25호) 미리보기 · 엑셀 만들기"></div>
   </div>
 </section>
 
@@ -582,9 +585,9 @@ html{scroll-padding-top:var(--hdr);scroll-snap-type:y mandatory}
 <section id="easy">
   <div class="ehd"><div><small>쉬운 시작</small><h2 class="tt2">쉬운 시작</h2><p class="sb2">학생 등록부터 학부모 안내까지,<br class="mbr"> 인벨이 준비해 두었습니다.</p></div><div class="arw"><button id="eprev" aria-label="이전" disabled>‹</button><button id="enext" aria-label="다음">›</button></div></div>
   <div class="estg"><div class="row">
-    <div class="ecol"><div class="pcw"><picture><source media="(max-width:700px)" srcset="easy_bulk_m.png"><img src="easy_bulk.png" alt="PC용 인벨 단체 등록 확인 표: 학생 8명 · 보호자 · 수업 · 등록 가능 · 8명 등록"></picture></div><h3>단체 등록</h3><p>엑셀 한 장으로 학생을 한 번에 등록합니다.</p></div>
-    <div class="ecol epair"><div class="ecol ecp"><div class="eph"><div><img src="easy_notice.png" alt="앱 설치 안내문: 학부모께 보낼 카톡·문자 글 미리 보기"></div></div><h3>앱 안내문</h3><p>학부모께 보낼 안내 글과 안내장을 만들어 드립니다.</p></div>
-    <div class="ecol ecp"><div class="eph"><div><img src="easy_onboard.png" alt="학원 홈 인벨 시작하기: 수업 만들기 · 학생 등록 · 학부모님께 앱 설치 안내하기 · 지각 자동 대응 켜기"></div></div><h3>시작 가이드</h3><p>무엇부터 할지, 홈에서 차례대로 알려 드립니다.</p></div></div>
+    <div class="ecol"><div class="pcw"><picture><source media="(max-width:700px)" srcset="easy_bulk_m.png"><img style="aspect-ratio:auto 1200/900" loading="lazy" decoding="async" src="easy_bulk.png" alt="PC용 인벨 단체 등록 확인 표: 학생 8명 · 보호자 · 수업 · 등록 가능 · 8명 등록"></picture></div><h3>단체 등록</h3><p>엑셀 한 장으로 학생을 한 번에 등록합니다.</p></div>
+    <div class="ecol epair"><div class="ecol ecp"><div class="eph"><div><img style="aspect-ratio:auto 566/1156" loading="lazy" decoding="async" src="easy_notice.png" alt="앱 설치 안내문: 학부모께 보낼 카톡·문자 글 미리 보기"></div></div><h3>앱 안내문</h3><p>학부모께 보낼 안내 글과 안내장을 만들어 드립니다.</p></div>
+    <div class="ecol ecp"><div class="eph"><div><img style="aspect-ratio:auto 566/1163" loading="lazy" decoding="async" src="easy_onboard.png" alt="학원 홈 인벨 시작하기: 수업 만들기 · 학생 등록 · 학부모님께 앱 설치 안내하기 · 지각 자동 대응 켜기"></div></div><h3>시작 가이드</h3><p>무엇부터 할지, 홈에서 차례대로 알려 드립니다.</p></div></div>
   </div></div>
   <div class="edots" id="edots"><i class="on"></i><i></i></div>
 </section>
@@ -1287,5 +1290,6 @@ g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.cl
 
 <script>(function(){function mv(){var t=document.getElementById('tell');if(!t)return;var c=t.querySelector('.tcard'),st=t.querySelector('.tst'),col=t.querySelector('.tcol');if(!c||!st||!col)return;var pc=innerWidth>900;if(pc&&c.parentNode!==st)st.appendChild(c);else if(!pc&&c.parentNode===st){var cc=col.querySelector('.concl2');col.insertBefore(c,cc)}}mv();addEventListener('resize',mv)})();{const tm=document.querySelector('#tt .mstage'),td=[...document.querySelectorAll('#tdots i')];tm.addEventListener('scroll',()=>{const k=tm.scrollLeft>tm.clientWidth/2?1:0;td.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true})}
 </script>
+<script>/* 세션 200 — 배경 그림 · 가로 넘김 칸 그림은 장면이 1200px 안으로 오면 받기 */(function(){var s=[].slice.call(document.querySelectorAll('#tell,#talk,#talk2,#tt,#edu,#easy,#free,#gift'));if(!('IntersectionObserver' in window)){s.forEach(function(e){e.classList.add('bgon')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bgon');[].forEach.call(e.target.querySelectorAll('img[loading=lazy]'),function(i){i.loading='eager'});io.unobserve(e.target)}})},{rootMargin:'1200px 0px'});s.forEach(function(e){io.observe(e)})})();</script>
 </body>
 </html>
