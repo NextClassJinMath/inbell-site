@@ -7,6 +7,8 @@
   <url><loc>https://inbell.co.kr/parent</loc></url>
   <url><loc>https://inbell.co.kr/get</loc></url>
   <url><loc>https://inbell.co.kr/terms/</loc></url>
+  <url><loc>https://inbell.co.kr/terms/all/</loc></url>
+  <url><loc>https://inbell.co.kr/terms/history/</loc></url>
   <url><loc>https://inbell.co.kr/news/</loc></url>
   <url><loc>https://inbell.co.kr/contact/</loc></url>
   <url><loc>https://inbell.co.kr/privacy.html</loc></url>
@@ -57,4 +59,8 @@
   <url><loc>https://inbell.co.kr/help/owner/notice-for-parent/</loc></url>
   <url><loc>https://inbell.co.kr/help/teacher/notice-for-parent/</loc></url>
   <url><loc>https://inbell.co.kr/help/parent/chat-notify/</loc></url>
+  <url><loc>https://inbell.co.kr/help/owner/bulk-register/</loc></url>
+  <url><loc>https://inbell.co.kr/help/owner/inbell-guide/</loc></url>
+  <url><loc>https://inbell.co.kr/help/owner/safe-call/</loc></url>
+  <url><loc>https://inbell.co.kr/help/parent/safe-call/</loc></url>
 </urlset>
