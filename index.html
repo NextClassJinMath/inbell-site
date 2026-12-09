@@ -1137,6 +1137,15 @@ section#free::before,section#gift::before{-webkit-mask-image:linear-gradient(180
 section#free::before{background-position:center,40% 60%!important}
 section#gift::before{background-position:center,30% 55%!important}
 }
+/* 12-09 소개 끝: 떠 있는 위로 단추 대신 마무리 띠(다운로드 + 처음으로) */
+.totop{display:none!important}
+.endcta{text-align:center;padding:clamp(72px,14vh,140px) 24px clamp(64px,12vh,120px);border-top:1px solid rgba(255,255,255,.08)}
+.endcta h2{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:700;color:#fff;letter-spacing:-.01em}
+.endcta p{margin:14px 0 32px;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.72)}
+.endcta .ebtn{display:inline-block;min-width:220px;padding:17px 36px;border-radius:999px;background:#fff;color:#000;font-size:18px;font-weight:700;text-decoration:none}
+.endcta .ebtn:hover{background:#e9ebf3}
+.endcta .etop{display:block;margin:26px auto 0;width:max-content;font-size:15px;color:rgba(255,255,255,.6);text-decoration:none}
+.endcta .etop:hover{color:#fff}
 </style>
 <section id="gift">
   <div><small>유료 기능</small><h2 class="tt2">유료 기능</h2><p class="sb2">원장님의 시간과 신경을<br class="mbr"> 아껴 드리는 기능입니다.</p></div>
@@ -1162,6 +1171,8 @@ section#gift::before{background-position:center,30% 55%!important}
     <div class="gdots" id="gdots"><i class="on"></i><i></i></div>
   </div>
 </section>
+<div class="endcta"><h2>인벨, 지금 시작하세요.</h2><p>휴대폰과 컴퓨터, 어디서든<br class="mbr"> 같은 번호로 이어서 씁니다.</p><a class="ebtn" href="download.html">다운로드</a><a class="etop" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">처음으로 ↑</a></div>
+
 
 <footer class="sf">
   <div class="sfw">
@@ -1272,8 +1283,8 @@ g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.cl
  mv();addEventListener('resize',mv);
 })();
 </script>
-<button class="totop" id="totop" aria-label="맨 위로">↑</button>
-<script>(function(){var b=document.getElementById("totop");function u(){var e=document.documentElement;b.classList.toggle("on",scrollY+innerHeight>=e.scrollHeight-innerHeight*0.9)}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u();b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})})})();</script>
+
+
 <script>(function(){function mv(){var t=document.getElementById('tell');if(!t)return;var c=t.querySelector('.tcard'),st=t.querySelector('.tst'),col=t.querySelector('.tcol');if(!c||!st||!col)return;var pc=innerWidth>900;if(pc&&c.parentNode!==st)st.appendChild(c);else if(!pc&&c.parentNode===st){var cc=col.querySelector('.concl2');col.insertBefore(c,cc)}}mv();addEventListener('resize',mv)})();{const tm=document.querySelector('#tt .mstage'),td=[...document.querySelectorAll('#tdots i')];tm.addEventListener('scroll',()=>{const k=tm.scrollLeft>tm.clientWidth/2?1:0;td.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true})}
 </script>
 </body>

@@ -225,6 +225,12 @@ details[open]>summary .cv{transform:rotate(-135deg)}
 /* 12-09 순검정 바탕 */
 :root{--bg:#000}
 .r1,.r2{background:#000!important}
+/* 12-09 다운로드: 세 덩어리 · 다른 기기 안 소제목 · 줄 바꿈 고정 */
+.dsub{margin:26px 0 12px;font-size:17px;font-weight:700;color:var(--navy)}
+.dsub span{margin-left:8px;font-size:14px;font-weight:400;color:#64748b}
+#other .cards+.dsub{margin-top:30px}
+.steps2 span br{display:block}
+#now .here{margin-top:14px}
 </style>
 </head>
 <body>
@@ -249,17 +255,21 @@ details[open]>summary .cv{transform:rotate(-135deg)}
 <main id="app">
 <section class="top2"><div class="wrap"><small>인벨 다운로드</small><h1>휴대폰에도, 컴퓨터에도</h1><p>같은 휴대폰 번호로 로그인하면, 어디서든 이어서 씁니다.</p></div></section>
 <div class="wrap dl">
+<section class="dsec" id="now"><h2>지금 이 기기</h2><p class="lead" id="nowLead">이 기기에 맞는 인벨을 바로 받으세요.</p>
 <div class="here" id="here">
-  <div class="hi"><small>지금 이 기기</small><b id="hName"></b><a class="bt" id="hBtn" href="#">다운로드</a><p class="warn" id="hWarn" hidden>설치할 때 경고 창이 뜨면 〈추가 정보〉 → 〈실행〉을 누르세요.</p></div>
+  <div class="hi"><b id="hName"></b><a class="bt" id="hBtn" href="#">다운로드</a><p class="warn" id="hWarn" hidden>설치할 때 경고 창이 뜨면 〈추가 정보〉 → 〈실행〉을 누르세요.</p></div>
   <div class="qr" id="hQr"><img src="qr_get.svg" alt="휴대폰용 인벨 다운로드 QR 코드"><p><b>휴대폰에도 설치하세요</b>휴대폰 카메라로 찍으면 바로 설치 화면이 열려요.</p></div>
 </div>
-<section class="dsec" id="phone"><h2>휴대폰 · 태블릿</h2><p class="lead">출결 알림 · 공지 · 상담은 휴대폰 앱으로 받아요.</p>
-<div class="cards"><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.3 18.2h3.4"/></svg></span><div class="t"><b>Android 휴대폰 · 태블릿</b></div><a href="https://play.google.com/store/apps/details?id=com.jinuri.inbell">Google Play에서 다운로드</a></div><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M10.5 18h3"/></svg></span><div class="t"><b>iPhone · iPad</b></div><a href="https://apps.apple.com/kr/app/id6818784496">App Store에서 다운로드</a></div></div></section>
-<section class="dsec" id="pc"><h2>컴퓨터</h2><p class="lead">시간표 · 단체 등록 · 교육청 서류는 큰 화면에서 더 편해요.</p>
-<div class="cards"><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M8.5 20h7M12 16v4"/></svg></span><div class="t"><b>Windows PC</b><span>경고 창이 뜨면 〈추가 정보〉 → 〈실행〉</span></div><a href="https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.13/Inbell-Setup.exe">Windows용 다운로드</a></div><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.6"/><path d="M2.5 18.5h19"/></svg></span><div class="t"><b>Mac</b></div><a href="https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.13/Inbell-1.0.13.dmg">Mac용 다운로드</a></div></div></section>
-<section class="dsec" id="after"><h2>설치한 뒤</h2><p class="lead">처음엔 세 가지만 하면 돼요.</p>
-<ol class="steps2"><li><b>휴대폰 번호로 로그인</b><span>문자로 온 인증번호만 넣으면 돼요. 비밀번호는 없어요.</span></li><li><b>학원 만들기 · 초대받기</b><span>원장님은 학원 이름만 적으면 바로 만들어져요. 선생님 · 학부모님은 받은 초대로 들어가요.</span></li><li><b>학생 등록</b><span>한 명씩, 또는 엑셀로 한 번에 등록하고 학부모님께 안내문을 보내요.</span></li></ol>
+</section>
+<section class="dsec" id="guide"><h2>간편 가이드</h2><p class="lead">설치한 뒤, 아래 세 가지만 하세요.</p>
+<ol class="steps2"><li><b>휴대폰 번호로 로그인</b><span>문자로 온 인증번호만 넣으면 돼요.<br>비밀번호는 없어요.</span></li><li><b>학원 만들기 · 초대받기</b><span>원장님은 학원 이름만 적으면 끝나요.<br>선생님 · 학부모님은 초대로 들어가요.</span></li><li><b>학생 등록</b><span>한 명씩, 또는 엑셀로 한 번에 등록해요.<br>학부모님께 안내문도 바로 보내요.</span></li></ol>
 <div class="more2"><a href="help.html#/owner~0">학원 처음 꾸리기 보기 ›</a><a href="support.html#faq">궁금한 점 › 고객센터</a></div></section>
+<section class="dsec" id="other"><h2>다른 기기</h2><p class="lead">같은 휴대폰 번호로 로그인하면, 어디서든 이어서 씁니다.</p>
+<h3 class="dsub">휴대폰 · 태블릿 <span>출결 알림 · 공지 · 상담</span></h3>
+<div class="cards"><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.3 18.2h3.4"/></svg></span><div class="t"><b>Android 휴대폰 · 태블릿</b></div><a href="https://play.google.com/store/apps/details?id=com.jinuri.inbell">Google Play에서 다운로드</a></div><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M10.5 18h3"/></svg></span><div class="t"><b>iPhone · iPad</b></div><a href="https://apps.apple.com/kr/app/id6818784496">App Store에서 다운로드</a></div></div>
+<h3 class="dsub">컴퓨터 <span>시간표 · 단체 등록 · 교육청 서류</span></h3>
+<div class="cards"><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M8.5 20h7M12 16v4"/></svg></span><div class="t"><b>Windows PC</b><span>경고 창이 뜨면 〈추가 정보〉 → 〈실행〉</span></div><a href="https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.13/Inbell-Setup.exe">Windows용 다운로드</a></div><div class="dc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.6"/><path d="M2.5 18.5h19"/></svg></span><div class="t"><b>Mac</b></div><a href="https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.13/Inbell-1.0.13.dmg">Mac용 다운로드</a></div></div>
+</section>
 </div>
 </main>
 <footer class="sf">
@@ -271,19 +281,19 @@ details[open]>summary .cv{transform:rotate(-135deg)}
 </footer>
 <script>
 const $=id=>document.getElementById(id),tabs=$('tabs'),nPop=$('nPop'),nBtn=$('nBtn');
-const T=[['phone','휴대폰'],['pc','컴퓨터'],['after','설치한 뒤']];
+const T=[['now','지금 이 기기'],['guide','간편 가이드'],['other','다른 기기']];
 tabs.innerHTML=T.map(([k,t])=>`<a href="#${k}" data-k="${k}">${t}</a>`).join('');nPop.innerHTML=tabs.innerHTML;
 let lock=0;
 function setOn(k){[...tabs.children,...nPop.children].forEach(a=>a.classList.toggle('on',a.dataset.k==k))}
 function go(k){const el=$(k);if(!el)return;lock=Date.now()+1200;scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('.r2').offsetHeight-8,behavior:'smooth'});setOn(k)}
 [tabs,nPop].forEach(n=>n.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();go(a.dataset.k)}));
-addEventListener('scroll',()=>{$('hd').classList.toggle('up',scrollY>60);if(Date.now()<lock)return;let k='phone';T.forEach(([x])=>{if($(x).getBoundingClientRect().top<200)k=x});setOn(k)},{passive:true});
-setOn('phone');
+addEventListener('scroll',()=>{$('hd').classList.toggle('up',scrollY>60);if(Date.now()<lock)return;let k='now';T.forEach(([x])=>{if($(x).getBoundingClientRect().top<200)k=x});setOn(k)},{passive:true});
+setOn('now');
 // 지금 이 기기
 const ua=navigator.userAgent,P={android:['Android 휴대폰 · 태블릿','Google Play에서 다운로드','PLAY'],ios:['iPhone · iPad','App Store에서 다운로드','IOS'],win:['Windows PC','Windows용 다운로드','WIN'],mac:['Mac','Mac용 다운로드','MAC']};
 const U={PLAY:'https://play.google.com/store/apps/details?id=com.jinuri.inbell',IOS:'https://apps.apple.com/kr/app/id6818784496',WIN:'https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.13/Inbell-Setup.exe',MAC:'https://github.com/NextClassJinMath/inbell-site/releases/download/pc-1.0.13/Inbell-1.0.13.dmg'};
 let d=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Windows/i.test(ua)?'win':/Macintosh/i.test(ua)?'mac':null;
-if(d){const p=P[d];$('hName').textContent=p[0];$('hBtn').textContent=p[1];$('hBtn').href=U[p[2]];$('hWarn').hidden=d!=='win';$('hQr').style.display=(d==='win'||d==='mac')?'':'none';$('here').classList.add('on')}
+if(d){const p=P[d];$('hName').textContent=p[0];$('hBtn').textContent=p[1];$('hBtn').href=U[p[2]];$('hWarn').hidden=d!=='win';$('hQr').style.display=(d==='win'||d==='mac')?'':'none';$('here').classList.add('on')}else{$('here').style.display='none';$('nowLead').textContent='아래 「다른 기기」에서 쓰시는 기기를 골라 받으세요.'}
 </script>
 <script>
 (function(){var b=document.getElementById('sBtn'),p=document.getElementById('sPop');
