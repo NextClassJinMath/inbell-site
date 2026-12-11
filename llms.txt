@@ -1,0 +1,133 @@
+# 인벨 (InBell)
+
+> 원장님이 쓰는 학원 행정 앱입니다. 학생이 지각하면 인벨이 먼저 확인합니다. 수업 시간이 지나도 등원 기록이 없으면 학생과 학부모님께 앱 알림으로 묻고, 답을 원장님과 선생님 화면에 띄웁니다.
+
+## 누구를 위한 앱인가요
+
+- 학원 · 교습소 원장님: 학원을 만들고 학생 · 선생님 · 학부모님을 이어 출결 · 공지 · 상담을 관리합니다.
+- 선생님: 원장님 초대로 들어와 맡은 학생의 출결을 찍고, 숙제를 기록하고, 학부모님과 상담합니다.
+- 학부모님: 학원에서 등록한 휴대폰 번호로 로그인해 등원 · 하원 알림과 공지를 받고, 결석 · 지각 · 조퇴를 앱으로 알립니다.
+- 학생: 학원 입구 태블릿(키오스크)에 출결번호를 눌러 등원 · 하원을 찍고, 오늘 수업과 학원 소식을 봅니다.
+
+## 주요 기능
+
+- 지각 자동 대응: 수업 시각이 지나도 등원 기록이 없으면 학생과 보호자에게 앱 알림으로 「가는 중」인지 「결석」인지 묻고, 답을 선생님 화면에 띄웁니다. 원장님이 고르면 답이 없을 때 자동 안내 전화를 걸고, 그래도 답이 없으면 원장님께 알립니다. 학원 휴무 공지에 넣은 날과 공휴일에는 쉽니다.
+- 등원 · 하원 알림: 학생이 학원에 도착하고 떠날 때 학부모님께 바로 앱 알림이 갑니다.
+- 출결 예고: 학부모님이 앱에서 지각 · 결석 · 조퇴를 알리면 출결 현황과 담당 선생님께 바로 전해집니다.
+- 공지와 읽음 확인: 반 · 학년 · 학생을 골라 공지를 보내고, 안 읽은 분에게만 다시 알립니다.
+- 상담: 학생마다 학부모님과 채팅 상담방이 생기고, 원장님도 모든 상담 대화를 확인합니다. 안심 앱 통화로 서로 전화번호를 몰라도 앱으로 통화합니다(통화 음성은 녹음하지 않음).
+- 시간표: 수업(반)의 요일 · 시간 · 강의실을 넣으면 시간표가 저절로 생깁니다.
+- 교육청 제출 자료: 출석부 · 수강생 대장을 인벨에 쌓인 기록으로 엑셀 파일로 만듭니다.
+- 학생 등록: 한 명씩, 또는 PC용 인벨에서 엑셀 양식 한 장으로 한 번에 100명까지 등록합니다.
+
+## 요금
+
+- 출결 · 공지 · 상담은 무료입니다.
+- 지각 자동 대응은 2027년 4월 30일까지 인벨에 학원을 만든 원장님께 인벨을 쓰시는 동안 계속 무료로 드립니다.
+- 안심 앱 통화는 학원마다 매달 100분까지 무료입니다.
+
+## 받는 곳
+
+- [Android (Google Play)](https://play.google.com/store/apps/details?id=com.jinuri.inbell)
+- [iPhone · iPad (App Store)](https://apps.apple.com/kr/app/id6818784496)
+- [Windows PC · Mac 프로그램과 모든 받기](https://inbell.co.kr/download.html)
+
+## 자주 묻는 질문
+
+전체 = https://inbell.co.kr/faq/
+
+### 인벨은 어떤 앱인가요?
+
+인벨은 원장님이 쓰는 학원 행정 앱입니다. 학생이 지각하면 인벨이 먼저 확인합니다. 수업 시간이 지나도 등원 기록이 없으면 학생과 학부모님께 앱 알림으로 묻고, 답을 원장님과 선생님 화면에 띄웁니다. 그 밖에 등원 · 하원 알림, 공지와 읽음 확인, 학생별 상담방, 시간표, 교육청에 내는 출석부 · 수강생 대장 엑셀 만들기를 같은 앱에서 합니다. 원장님 · 선생님 · 학부모님 · 학생이 같은 앱을 쓰고, 맡은 역할에 맞는 화면이 열립니다.
+
+### 학생이 지각하면 인벨이 무엇을 하나요?
+
+수업 시각이 지나도 등원 기록이 없으면, 인벨이 학생과 보호자에게 앱 알림을 보내고 학부모님 상담방에 「지각 발생」 카드를 올립니다. 학부모님이 「가는 중」 또는 「결석」을 누르면 그 답이 선생님 화면에 뜹니다. 원장님이 설정에서 고르면, 앱 알림에 답이 없을 때 학생과 학부모님 휴대폰에 자동 안내 전화를 걸고, 그래도 답이 없으면 원장님께 알립니다. 학원 휴무 공지에 넣은 날과 공휴일에는 지각 자동 대응이 쉽니다.
+
+### 요금은 얼마인가요?
+
+출결 · 공지 · 상담은 무료입니다. 지각 자동 대응은 2027년 4월 30일까지 인벨에 학원을 만든 원장님께 인벨을 쓰시는 동안 계속 무료로 드립니다. 선생님과 학부모님이 서로 번호를 몰라도 앱으로 통화하는 「안심 앱 통화」는 학원마다 매달 100분까지 무료입니다.
+
+### 학부모와 학생도 앱을 설치해야 하나요?
+
+학부모님은 앱을 설치해야 등원 · 하원 알림과 공지, 상담을 받습니다. 학원에서 등록한 휴대폰 번호로 인벨을 시작하면 원장님이 보낸 초대로 학원과 바로 이어지고, 원장님은 앱 안 「앱 설치 현황」에서 아직 설치하지 않은 가족을 보고 설치 안내문을 보낼 수 있습니다. 학생은 학원 입구 태블릿(키오스크)에 출결번호를 눌러 등원 · 하원을 기록합니다. 학생 휴대폰에서 인벨을 쓰려면 보호자 동의를 거칩니다.
+
+### 선생님과 학부모가 전화번호를 주고받지 않고 연락할 수 있나요?
+
+네. 선생님과 학부모님은 서로 전화번호를 몰라도 학생별 상담방에서 채팅하고, 학원이 「안심 앱 통화」를 켜면 앱으로 음성 통화도 합니다. 통화 음성은 녹음하지 않고, 통화한 시각과 길이만 대화방에 남습니다. 원장님은 학원의 상담 대화를 모두 확인할 수 있습니다.
+
+### 지금 다니는 학생은 어떻게 등록하나요?
+
+원장님이 학생과 보호자 휴대폰 번호를 적어 한 명씩 등록하면, 보호자가 그 번호로 인벨에 들어올 때 자녀가 바로 보입니다. 학생이 많으면 PC용 인벨에서 엑셀 양식 한 장으로 한 번에 100명까지 등록합니다. 등록할 때 수업 시작일을 고르면, 그날 전에는 출결을 보지 않고 지각 알림도 보내지 않습니다.
+
+### 학원 컴퓨터에서도 쓸 수 있나요?
+
+네. 다운로드 페이지에서 Windows PC와 Mac용 인벨 프로그램을 받아, 휴대폰과 같은 번호로 로그인하면 이어서 씁니다. 컴퓨터에서는 시간표를 한 화면에 크게 보고, 엑셀로 학생을 한 번에 등록하고, 교육청에 내는 출석부 · 수강생 대장을 엑셀로 받습니다.
+
+### 누가 만들었나요?
+
+학원장이 직접 만들고, 자기 학원에서 매일 사용하며 개선합니다. 사업자 정보(상호 인벨 · 대표 안진우 · 사업자등록번호 628-47-01025)는 모든 페이지 맨 아래에 있습니다.
+
+## 기능 안내 (역할별 · 상황별 사용법)
+
+- [기능 안내 처음](https://inbell.co.kr/help/)
+- [원장님이 할 수 있는 일](https://inbell.co.kr/help/owner/)
+  - [학원을 처음 만들고 싶어요](https://inbell.co.kr/help/owner/create-academy/)
+  - [수업(반)을 만들고 요일·시간을 정하고 싶어요](https://inbell.co.kr/help/owner/class-schedule/)
+  - [새 학생을 등록하고 보호자를 이어 주고 싶어요](https://inbell.co.kr/help/owner/student-register/)
+  - [학생이 많아서 엑셀로 한 번에 등록하고 싶어요](https://inbell.co.kr/help/owner/bulk-register/)
+  - [선생님을 학원에 초대하고 싶어요](https://inbell.co.kr/help/owner/teacher-invite/)
+  - [기능이 어디 있는지 모르겠어요](https://inbell.co.kr/help/owner/inbell-guide/)
+  - [학원 입구 태블릿으로 등하원을 찍고 싶어요](https://inbell.co.kr/help/owner/kiosk/)
+  - [지각하면 자동으로 연락이 가게 하고 싶어요](https://inbell.co.kr/help/owner/late-auto/)
+  - [학부모 대신 결석 · 지각을 예고하고 싶어요](https://inbell.co.kr/help/owner/notice-for-parent/)
+  - [학부모님께 앱 설치를 안내하고 누가 깔았는지 보고 싶어요](https://inbell.co.kr/help/owner/app-install/)
+  - [학부모님께 공지나 안내를 보내고 싶어요](https://inbell.co.kr/help/owner/notice-send/)
+  - [학부모님께 주소 입력을 부탁하고 싶어요](https://inbell.co.kr/help/owner/address-request/)
+  - [안심 앱 통화를 켜고 싶어요](https://inbell.co.kr/help/owner/safe-call/)
+  - [신규생 상담 예약을 잡고 싶어요](https://inbell.co.kr/help/owner/consult-book/)
+  - [학생 정보를 고치거나 휴원 · 퇴원 처리하고 싶어요](https://inbell.co.kr/help/owner/student-edit/)
+  - [교육청에 낼 출석부 · 수강생 대장을 뽑고 싶어요](https://inbell.co.kr/help/owner/edu-report/)
+- [선생님이 할 수 있는 일](https://inbell.co.kr/help/teacher/)
+  - [원장님 초대를 받아 학원에 들어가고 싶어요](https://inbell.co.kr/help/teacher/invite-start/)
+  - [학생 출결을 찍고 싶어요](https://inbell.co.kr/help/teacher/attendance-today/)
+  - [수업 시간이 지났는데 안 온 학생을 챙기고 싶어요](https://inbell.co.kr/help/teacher/late-student/)
+  - [숙제를 안 해 온 학생을 기록하고 싶어요](https://inbell.co.kr/help/teacher/homework-check/)
+  - [이 학생만 오는 시간을 따로 정하고 싶어요](https://inbell.co.kr/help/teacher/personal-time/)
+  - [학부모 대신 결석 · 지각을 예고하고 싶어요](https://inbell.co.kr/help/teacher/notice-for-parent/)
+  - [여러 학생에게 같은 안내를 보내고 싶어요](https://inbell.co.kr/help/teacher/group-notice/)
+  - [학부모님과 이야기하고 싶어요](https://inbell.co.kr/help/teacher/consult-chat/)
+  - [학원 공지를 올리고 싶어요](https://inbell.co.kr/help/teacher/write-notice/)
+- [학부모님이 할 수 있는 일](https://inbell.co.kr/help/parent/)
+  - [아이가 오늘 학원에 못 가요](https://inbell.co.kr/help/parent/absent-today/)
+  - [아이가 늦을 것 같아요](https://inbell.co.kr/help/parent/late-today/)
+  - [오늘 일찍 데려가야 해요](https://inbell.co.kr/help/parent/early-pickup/)
+  - [다른 날이나 며칠 동안 빠져요](https://inbell.co.kr/help/parent/absent-other-day/)
+  - [상담방에서 바로 알리고 싶어요](https://inbell.co.kr/help/parent/chat-notify/)
+  - [「아직 등원하지 않았어요」 알림이 왔어요](https://inbell.co.kr/help/parent/not-arrived-alert/)
+  - [학원 알림이 안 와요](https://inbell.co.kr/help/parent/no-notifications/)
+  - [학원 공지와 일정을 보고 싶어요](https://inbell.co.kr/help/parent/notices-schedule/)
+  - [아이에게 학원 갈 시각 · 숙제 시각을 알려 주고 싶어요](https://inbell.co.kr/help/parent/depart-homework-alert/)
+  - [선생님께 메시지를 보내고 싶어요](https://inbell.co.kr/help/parent/message-teacher/)
+  - [선생님께 앱으로 전화하고 싶어요(안심 앱 통화)](https://inbell.co.kr/help/parent/safe-call/)
+  - [앱을 깔고 학원과 이어지고 싶어요](https://inbell.co.kr/help/parent/install-connect/)
+  - [아빠 · 엄마도 같이 알림을 받게 하고 싶어요](https://inbell.co.kr/help/parent/add-guardian/)
+  - [아이 폰에도 인벨을 쓰게 하고 싶어요](https://inbell.co.kr/help/parent/child-app-consent/)
+  - [학원이 보호자 주소를 적어 달래요](https://inbell.co.kr/help/parent/guardian-address/)
+  - [휴대폰 번호를 바꿨어요](https://inbell.co.kr/help/parent/phone-number-changed/)
+- [학생이 할 수 있는 일](https://inbell.co.kr/help/student/)
+  - [앱을 깔고 보호자 허락을 받고 싶어요](https://inbell.co.kr/help/student/install-consent/)
+  - [학원에 와서 등원 · 하원을 찍고 싶어요](https://inbell.co.kr/help/student/kiosk-check/)
+  - [오늘 학원에 늦을 것 같아요](https://inbell.co.kr/help/student/running-late/)
+  - [선생님께 메시지를 보내고 싶어요](https://inbell.co.kr/help/student/message-teacher/)
+  - [출발·숙제 알림이 와요](https://inbell.co.kr/help/student/alert-settings/)
+
+## 그 밖
+
+- [소개(첫 화면)](https://inbell.co.kr/)
+- [학부모님 안내](https://inbell.co.kr/parent/)
+- [고객센터 · 인벨 소식](https://inbell.co.kr/support.html)
+- [이용약관](https://inbell.co.kr/terms/)
+- [개인정보처리방침](https://inbell.co.kr/privacy.html)
+- 문의: help@inbell.co.kr
+- 사업자: 상호 인벨 · 대표 안진우 · 사업자등록번호 628-47-01025
