@@ -20,6 +20,13 @@
 <meta name="theme-color" content="#1D1D76">
 <link rel="icon" href="/inbell_logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script>/* 12-14 휴대폰(폭 700 이하) — 장면 높이를 처음 연 화면 높이로 고정 · 폭이 바뀔 때만 다시 잼 · 앱 안 브라우저는 세로 스냅 끔 */
+(function(){var d=document.documentElement,N=['100','4','5','6','7','56','62'],U=['2','2.4','3','4','5','6','12','14'],lw=-1;
+if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|\bLine\/|DaumApps/.test(navigator.userAgent))d.classList.add('inapp');
+function set(){var w=innerWidth;if(w===lw)return;lw=w;var A=N.map(function(n){return '--vh'+n}).concat(U.map(function(n){return '--uvh'+n.replace('.','_')})),V=N.concat(U);if(w<=700){var h=innerHeight;A.forEach(function(a,i){d.style.setProperty(a,(h*V[i]/100)+'px')})}else A.forEach(function(a){d.style.removeProperty(a)})}
+set();addEventListener('resize',set);
+window.inbW=function(fn){var w=innerWidth;addEventListener('resize',function(){var n=innerWidth;if(n!==w||n>700){w=n;fn()}})};})();
+</script>
 <style>
 /* VOICE: 렉서스 모델 페이지처럼 조용하고 글은 적게
    IDEA: 제품(앱이 켜진 휴대폰)을 먼저 세우고, 다음 장면에서 해가 지며 지각 카드가 뜬다
@@ -121,7 +128,7 @@ picture.dc{display:contents}
 .ph{border-radius:13% / 6.3%!important}.ph .scr{border-radius:11.5% / 5.5%!important}
 @media(max-width:700px){
  /* 출결 알리기: 한 화면 */
- #tell{position:relative!important;min-height:calc(100svh - var(--hdr))!important;height:calc(100svh - var(--hdr))!important;gap:0!important;padding:18px 16px 14px!important;grid-template-rows:auto 1fr auto!important;align-content:stretch!important;align-items:stretch!important}
+ #tell{position:relative!important;min-height:calc(var(--vh100,100svh) - var(--hdr))!important;height:calc(var(--vh100,100svh) - var(--hdr))!important;gap:0!important;padding:18px 16px 14px!important;grid-template-rows:auto 1fr auto!important;align-content:stretch!important;align-items:stretch!important}
  #tell .tp{display:none!important}#tell small{margin-bottom:6px!important;font-size:14px!important}#tell h2{font-size:24px!important}
  #tell .tst{height:auto!important;min-height:0!important;margin-top:10px!important}
  #tell .tst .lab2{display:none!important}
@@ -194,8 +201,9 @@ picture.dc{display:contents}
       <a href="#tt" data-s="tt">시간표</a>
       <a href="#edu" data-s="edu">교육청 서류</a>
       <a href="#easy" data-s="easy">쉬운 시작</a>
-      <a href="#free" data-s="free">무료 기능</a>
+      <a href="#free" data-s="free">필수 기능 무료</a>
       <a href="#gift" data-s="gift">유료 기능</a>
+      <a href="#start" data-s="start">시작하기</a>
     </nav>
     <div class="now">
       <button id="nowBtn" aria-expanded="false" aria-controls="pop">인벨</button>
@@ -207,8 +215,9 @@ picture.dc{display:contents}
         <a href="#tt" data-s="tt">시간표</a>
         <a href="#edu" data-s="edu">교육청 서류</a>
         <a href="#easy" data-s="easy">쉬운 시작</a>
-        <a href="#free" data-s="free">무료 기능</a>
+        <a href="#free" data-s="free">필수 기능 무료</a>
         <a href="#gift" data-s="gift">유료 기능</a>
+        <a href="#start" data-s="start">시작하기</a>
       </nav>
     </div>
     <div class="btns w"><a class="pri" href="download.html">다운로드</a></div>
@@ -227,7 +236,7 @@ picture.dc{display:contents}
 .ht p{margin:0 0 0 4px;font-size:clamp(18px,1.9vw,26px);font-weight:700;color:rgba(255,255,255,.8)}
 .ht .by{display:block;margin:22px 0 0 4px;font-size:clamp(15px,1.3vw,18px);color:rgba(255,255,255,.88)}
 @media(max-width:700px){
-  #top{container-type:inline-size;height:min(100svh,860px);background:linear-gradient(90deg,#04061a,#0c1128);--mid:calc(var(--h1) + var(--h2) + (min(100svh,860px) - var(--h1) - var(--h2)) / 2)}
+  #top{container-type:inline-size;height:min(var(--vh100,100svh),860px);background:linear-gradient(90deg,#04061a,#0c1128);--mid:calc(var(--h1) + var(--h2) + (min(var(--vh100,100svh),860px) - var(--h1) - var(--h2)) / 2)}
   .hero-img{inset:auto;width:214cqw;height:auto;max-width:none;left:calc(-78.9cqw - 20px);top:calc(var(--mid) - 59.6cqw);object-fit:fill;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 86%,transparent 100%)}
   .ht{left:20px;top:var(--mid);transform:translateY(-50%);max-width:calc(58cqw - 56px)}
@@ -247,9 +256,9 @@ picture.dc{display:contents}
 </section>
 
 <style>
-#late,#owner{height:calc(100svh - var(--hdr));padding:16px 8px 0;display:flex;flex-direction:column}
+#late,#owner{height:calc(var(--vh100,100svh) - var(--hdr));padding:16px 8px 0;display:flex;flex-direction:column}
 #late .frame,#owner .frame{flex:1;height:auto;min-height:0;width:100%}
-.frame{position:relative;margin:0 auto;max-width:1400px;height:min(calc(100svh - var(--hdr) - 150px),56.25vw);min-height:380px;overflow:hidden;background:#000}
+.frame{position:relative;margin:0 auto;max-width:1400px;height:min(calc(var(--vh100,100svh) - var(--hdr) - 150px),56.25vw);min-height:380px;overflow:hidden;background:#000}
 .zoomable{position:absolute;inset:0;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,6,26,.55) 0%,rgba(4,6,26,0) 50%);pointer-events:none;z-index:1}
 .cap{z-index:2}.card,.bub{z-index:3}
@@ -319,7 +328,7 @@ picture.dc{display:contents}
 </section>
 
 <style>
-#tell{height:calc(100svh - var(--hdr));max-width:1200px;margin:0 auto;padding:clamp(16px,3vh,40px) clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+#tell{height:calc(var(--vh100,100svh) - var(--hdr));max-width:1200px;margin:0 auto;padding:clamp(16px,var(--uvh3,3vh),40px) clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
 #tell .tst{position:relative;height:100%;min-height:0;container-type:size}
 #tell .tst .glowbg{position:absolute;left:50%;top:50%;width:80%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(110,120,255,.28),rgba(110,120,255,0))}
 #tell .tst .lab2{position:absolute;left:0;right:0;top:calc((100cqh - min(100cqh - 40px,640px)) / 2 - 2px);text-align:center;font-size:15px;font-weight:700;color:#c9cdf7}
@@ -328,16 +337,16 @@ picture.dc{display:contents}
 #tell small{display:block;font-size:17px;font-weight:700;color:#b9c0ff;margin-bottom:12px}
 #tell h2{margin:0;font-size:clamp(26px,2.9vw,44px);word-break:keep-all;line-height:1.22;letter-spacing:-.02em}
 #tell .tp{margin:16px 0 0;color:var(--sub);font-size:17px;max-width:460px}
-#tell .tcard{margin-top:clamp(20px,4vh,40px);max-width:440px;opacity:0;transform:translateY(24px);transition:opacity 1s .6s,transform 1.2s .6s cubic-bezier(.16,1,.3,1)}
+#tell .tcard{margin-top:clamp(20px,var(--uvh4,4vh),40px);max-width:440px;opacity:0;transform:translateY(24px);transition:opacity 1s .6s,transform 1.2s .6s cubic-bezier(.16,1,.3,1)}
 #tell.night .tcard{opacity:1;transform:none}
 #tell .tcard span{display:block;font-size:13px;font-weight:700;color:#c9cdf7;margin-bottom:8px}
 #tell .tcard img{display:block;width:100%;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-#tell .concl2{margin:clamp(18px,3vh,32px) 0 0;font-size:clamp(18px,1.6vw,22px);font-weight:700}
+#tell .concl2{margin:clamp(18px,var(--uvh3,3vh),32px) 0 0;font-size:clamp(18px,1.6vw,22px);font-weight:700}
 @media(max-width:900px){
- #tell{height:auto;min-height:calc(100svh - var(--hdr));grid-template-columns:1fr;gap:18px;padding:28px 20px 36px}
+ #tell{height:auto;min-height:calc(var(--vh100,100svh) - var(--hdr));grid-template-columns:1fr;gap:18px;padding:28px 20px 36px}
  #tell .tcol{display:contents}#tell .ttx{order:-1;text-align:center}#tell .tcard{order:1}#tell .ttx2{order:2}#tell .tp{margin-left:auto;margin-right:auto}
- #tell .tst{height:62svh}
- #tell .tcard{margin:4px auto 0;width:92%;position:relative;z-index:2}#tell .tst{height:56svh}
+ #tell .tst{height:var(--vh62,62svh)}
+ #tell .tcard{margin:4px auto 0;width:92%;position:relative;z-index:2}#tell .tst{height:var(--vh56,56svh)}
  #tell .ttx2{text-align:center}
 }
 </style>
@@ -355,9 +364,9 @@ picture.dc{display:contents}
 </section>
 
 <style>
-:is(#talk,#talk2){height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(16px,3vh,36px) 20px clamp(16px,3vh,32px);display:flex;flex-direction:column}
+:is(#talk,#talk2){height:calc(var(--vh100,100svh) - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(16px,var(--uvh3,3vh),36px) 20px clamp(16px,var(--uvh3,3vh),32px);display:flex;flex-direction:column}
 :is(#talk,#talk2)>small{flex:none;text-align:center;font-size:17px;font-weight:700;color:#b9c0ff;letter-spacing:.04em}
-.duo{flex:1;min-height:0;width:100%;max-width:1040px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:clamp(12px,2vh,24px)}
+.duo{flex:1;min-height:0;width:100%;max-width:1040px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:clamp(12px,var(--uvh2,2vh),24px)}
 .one{min-height:0;display:flex;flex-direction:column;align-items:center}
 .one .stage{position:relative;flex:1;min-height:0;width:100%;container-type:size}
 .one .stage{--h:min(calc(100cqh - 76px),660px,calc(92cqw * 2238 / 1098))}
@@ -367,7 +376,7 @@ picture.dc{display:contents}
 .one+.one .ph{transition-delay:.3s}
 .night .one .ph{opacity:1;transform:translate(-50%,-50%)}
 .one .glowbg{position:absolute;left:50%;top:50%;width:70%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(110,120,255,.28),rgba(110,120,255,0));pointer-events:none}
-.one .txt{flex:none;text-align:center;padding-top:clamp(14px,2.4vh,28px)}
+.one .txt{flex:none;text-align:center;padding-top:clamp(14px,var(--uvh2_4,2.4vh),28px)}
 .one .txt h2{margin:0;font-size:clamp(24px,2.6vw,38px);line-height:1.22;letter-spacing:-.02em}
 .one .txt p{margin:10px auto 0;color:var(--sub);font-size:16px;max-width:360px;min-height:3.2em;text-wrap:balance}
 .dots{display:none;flex:none;justify-content:center;gap:8px;padding-top:10px}
@@ -451,7 +460,7 @@ picture.dc{display:contents}
 </section>
 
 <style>
-#notice{height:calc(100svh - var(--hdr));padding:16px 8px 0;display:flex;flex-direction:column}
+#notice{height:calc(var(--vh100,100svh) - var(--hdr));padding:16px 8px 0;display:flex;flex-direction:column}
 #notice .frame{flex:1;height:auto;min-height:0;width:100%}
 #notice .slide img{object-position:40% 60%}
 #notice .ncard{position:absolute;left:54%;top:50%;z-index:3;width:min(340px,30%);opacity:0;transform:translate(-50%,calc(-50% + 28px)) scale(.92);transform-origin:50% 100%;transition:opacity .6s 1.2s,transform .9s 1.2s cubic-bezier(.22,1,.36,1)}
@@ -474,10 +483,10 @@ picture.dc{display:contents}
 </section>
 
 <style>
-#tt{height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,4vh,48px) 20px clamp(16px,3vh,32px);display:flex;flex-direction:column;align-items:center;text-align:center}
+#tt{height:calc(var(--vh100,100svh) - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,var(--uvh4,4vh),48px) 20px clamp(16px,var(--uvh3,3vh),32px);display:flex;flex-direction:column;align-items:center;text-align:center}
 #tt small{display:block;font-size:17px;font-weight:700;color:#b9c0ff;margin-bottom:10px}
 #tt h2{margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.22;letter-spacing:-.02em}
-#tt .mstage{position:relative;flex:1;min-height:0;width:100%;margin-top:clamp(16px,3vh,36px);container-type:size}
+#tt .mstage{position:relative;flex:1;min-height:0;width:100%;margin-top:clamp(16px,var(--uvh3,3vh),36px);container-type:size}
 #tt .mwrap{position:absolute;inset:0;--w:min(88cqw,calc((100cqh - 34px) * 1878 / 1316),1180px);--h:calc(var(--w) * 1316 / 1878)}
 #tt .mon{position:absolute;left:calc(50% - 4cqw);top:calc(50% - 4cqh);width:var(--w);transform:translate(-50%,calc(-50% + 48px));opacity:0;transition:opacity 1.2s cubic-bezier(.33,0,.2,1),transform 1.5s cubic-bezier(.16,1,.3,1)}
 #tt.night .mon{opacity:1;transform:translate(-50%,-50%)}
@@ -501,7 +510,7 @@ picture.dc{display:contents}
 #tt .glowbg{position:absolute;left:50%;top:45%;width:80%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(110,120,255,.22),rgba(110,120,255,0));pointer-events:none}
 #tt .ttdl{flex:none;margin-top:6px;color:#fff;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
 #tt .pclab{position:absolute;left:0;right:0;top:calc(50% + 17px - var(--h) / 2 - 30px);text-align:center;font-size:15px;font-weight:700;color:#c9cdf7;letter-spacing:.02em}
-#tt .concl{padding-top:clamp(12px,2vh,22px)!important;padding-bottom:0!important}
+#tt .concl{padding-top:clamp(12px,var(--uvh2,2vh),22px)!important;padding-bottom:0!important}
 
 </style>
 <section id="tt">
@@ -516,7 +525,7 @@ picture.dc{display:contents}
 </section>
 
 <style>
-#edu{height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:16px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,4vw,64px);align-items:center}
+#edu{height:calc(var(--vh100,100svh) - var(--hdr));max-width:1400px;margin:0 auto;padding:16px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,4vw,64px);align-items:center}
 #edu .etxt{padding-left:clamp(8px,4vw,64px)}
 #edu .etxt small{display:block;font-size:17px;font-weight:700;color:#b9c0ff;margin-bottom:12px}
 #edu .etxt h2{margin:0;font-size:clamp(28px,3.4vw,48px);line-height:1.2;letter-spacing:-.02em}
@@ -550,10 +559,10 @@ picture.dc{display:contents}
 </section>
 
 <style>
-#easy{height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,4vh,48px) clamp(20px,4vw,64px) clamp(16px,3vh,32px);display:flex;flex-direction:column}
+#easy{height:calc(var(--vh100,100svh) - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,var(--uvh4,4vh),48px) clamp(20px,4vw,64px) clamp(16px,var(--uvh3,3vh),32px);display:flex;flex-direction:column}
 #easy small{display:block;font-size:17px;font-weight:700;color:#b9c0ff;margin-bottom:10px}
 #easy h2{margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.22;letter-spacing:-.02em}
-#easy .estg{flex:1;min-height:0;margin-top:clamp(16px,3vh,32px);container-type:size;display:flex;align-items:center}
+#easy .estg{flex:1;min-height:0;margin-top:clamp(16px,var(--uvh3,3vh),32px);container-type:size;display:flex;align-items:center}
 #easy .row{--r:min(calc(100cqh - 84px),calc((100cqw - 56px) / 2.333),620px);display:flex;gap:28px;justify-content:center;width:100%}
 #easy .ecol{display:flex;flex-direction:column;flex:none;opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.33,0,.2,1),transform 1.3s cubic-bezier(.16,1,.3,1)}
 #easy .ecol:nth-child(2){transition-delay:.2s}#easy .ecol:nth-child(3){transition-delay:.4s}
@@ -596,11 +605,11 @@ picture.dc{display:contents}
 </section>
 
 <style>
-#free{height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,4vh,48px) clamp(20px,4vw,64px) clamp(16px,3vh,32px);display:flex;flex-direction:column}
+#free{height:calc(var(--vh100,100svh) - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,var(--uvh4,4vh),48px) clamp(20px,4vw,64px) clamp(16px,var(--uvh3,3vh),32px);display:flex;flex-direction:column}
 #free small{display:block;font-size:17px;font-weight:700;color:#b9c0ff;margin-bottom:10px}
 #free h2{margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.22;letter-spacing:-.02em}
 #free .fsub{margin:12px 0 0;color:var(--sub);font-size:17px}
-#free .fgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);max-width:1180px;width:100%;margin-left:auto;margin-right:auto;gap:clamp(12px,1.6vw,24px);align-content:center;margin-top:clamp(16px,3vh,32px)}
+#free .fgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);max-width:1180px;width:100%;margin-left:auto;margin-right:auto;gap:clamp(12px,1.6vw,24px);align-content:center;margin-top:clamp(16px,var(--uvh3,3vh),32px)}
 #free .fcat{grid-column:span 2;background:#f6f7fc;color:#1a1a2e;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.4);padding:clamp(18px,2vw,28px);opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.33,0,.2,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
 #free .fcat:nth-child(2){transition-delay:.1s}#free .fcat:nth-child(3){transition-delay:.2s}#free .fcat:nth-child(4){transition-delay:.3s}#free .fcat:nth-child(5){transition-delay:.4s}#free .fcat:nth-child(6){transition-delay:.5s}
 #free.night .fcat{opacity:1;transform:none}
@@ -614,12 +623,12 @@ picture.dc{display:contents}
 #free ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 #free li{position:relative;padding-left:24px;font-size:clamp(14px,1vw,16px);line-height:1.45;color:#334155;word-break:keep-all}
 #free li::before{content:'';position:absolute;left:2px;top:.32em;width:13px;height:7px;border-left:2px solid #2e9d4f;border-bottom:2px solid #2e9d4f;transform:rotate(-45deg);transform-origin:left top;top:.85em}
-#free .fpaid{flex:none;text-align:center;margin:clamp(14px,2.4vh,24px) 0 0;color:rgba(255,255,255,.6);font-size:14px}
+#free .fpaid{flex:none;text-align:center;margin:clamp(14px,var(--uvh2_4,2.4vh),24px) 0 0;color:rgba(255,255,255,.6);font-size:14px}
 #free .fpaid a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .note{text-align:center;font-size:12px;color:rgba(255,255,255,.45);padding:24px 16px}
 @media(min-width:1101px) and (max-height:900px){#free .fcat{padding:16px 20px}#free .fgrid{gap:12px;margin-top:12px}#free ul{gap:3px;margin-top:10px}#free li{line-height:1.3;font-size:14px}#free .fi{width:32px;height:32px}#free .fi svg{width:18px;height:18px}#free h2{font-size:clamp(26px,2.6vw,36px)}#free .fsub{margin-top:8px;font-size:15px}#free small{margin-bottom:6px;font-size:15px}#free .fpaid{margin-top:10px}}
-@media(max-width:1100px){#free .fgrid{grid-template-columns:repeat(2,1fr)}#free .fcat,#free .fcat:nth-child(4){grid-column:auto}#free{height:auto;min-height:calc(100svh - var(--hdr))}}
-@media(max-width:700px){#free{height:auto;min-height:calc(100svh - var(--hdr));padding-left:0;padding-right:0}#free>div:first-child{padding:0 20px}
+@media(max-width:1100px){#free .fgrid{grid-template-columns:repeat(2,1fr)}#free .fcat,#free .fcat:nth-child(4){grid-column:auto}#free{height:auto;min-height:calc(var(--vh100,100svh) - var(--hdr))}}
+@media(max-width:700px){#free{height:auto;min-height:calc(var(--vh100,100svh) - var(--hdr));padding-left:0;padding-right:0}#free>div:first-child{padding:0 20px}
  #free .fgrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:4px 9% 8px;align-content:normal;flex:none}
  #free .fgrid::-webkit-scrollbar{display:none}
  #free .fcat,#free .fcat:nth-child(4){flex:0 0 82%;scroll-snap-align:center;grid-column:auto;padding:20px}
@@ -628,14 +637,14 @@ picture.dc{display:contents}
 #free .fdots{justify-content:center;gap:8px;padding-top:12px}#free .fdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}#free .fdots i.on{background:#fff}
 </style>
 <section id="free">
-  <div><small>무료 기능</small><h2 class="tt2">무료 기능</h2><p class="sb2">학원 운영에 필요한 기능, 대부분 무료입니다.</p>
+  <div><small>필수 기능 무료</small><h2 class="tt2">필수 기능 무료</h2><p class="sb2">학원 운영에 필요한 기능, 대부분 무료입니다.</p>
   <p class="fsub">출결 · 공지 · 상담은 물론, 수업 관리와 서류까지 비용 없이 쓰세요.</p></div>
   <div class="fgrid"><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>출결</b></div><ul><li><b>등원 · 하원 알림</b><span>학생이 오고 가면 학부모께 바로 알려요</span></li><li><a class="fl" href="help/teacher/attendance-today/"><b>학생 출결 관리</b><span>등원 · 하원 · 결석을 한 화면에서 처리해요</span></a></li><li><a class="fl" href="help/owner/kiosk/"><b>키오스크</b><span>학생이 학원 태블릿에 번호를 눌러 출결해요</span></a></li><li><a class="fl" href="help/parent/absent-today/"><b>지각 · 결석 · 조퇴 예고</b><span>학생과 학부모가 간편하게 알릴 수 있어요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 2.8v3.4M16 2.8v3.4M7.5 13h9M7.5 16.5h6"/></svg></span><b>공지</b></div><ul><li><a class="fl" href="help/owner/notice-send/"><b>공지 보내기</b><span>반 · 학년 · 학생을 골라서 보내요</span></a></li><li><a class="fl" href="help/owner/notice-send/"><b>읽음 확인</b><span>안 읽은 분을 보고, 그분께만 다시 알려요</span></a></li><li><a class="fl" href="help/parent/notices-schedule/"><b>학원 일정 달력</b><span>시험 · 행사 · 쉬는 날을 한 달력에 모아요</span></a></li><li><b>안내문</b><span>반 · 학년 · 학생별로 준비된 양식으로<br>교재 · 준비물 · 보강 일정을 간편하게 안내해요</span></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><b>상담</b></div><ul><li><a class="fl" href="help/owner/safe-call/"><b>앱 통화</b><span>서로 번호를 몰라도 앱으로 통화해요 · 매달 100분</span></a></li><li><a class="fl" href="help/teacher/consult-chat/"><b>학생별 상담방</b><span>학생마다 학부모와 채팅 상담방이 생겨요</span></a></li><li><b>원장님 상담 확인</b><span>원장님이 모든 상담 대화를 확인할 수 있어요</span></li><li><a class="fl" href="help/owner/consult-book/"><b>신규생 상담 예약</b><span>상담 날짜와 문의 내용을 한곳에 적어요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></span><b>학생 · 수업</b></div><ul><li><a class="fl" href="help/owner/student-register/"><b>학생 등록</b><span>한 명씩, 또는 엑셀로 한 번에 등록해요</span></a></li><li><a class="fl" href="help/owner/class-schedule/"><b>수업 · 반 만들기</b><span>요일 · 시간 · 강의실만 정하면 돼요</span></a></li><li><a class="fl" href="help/owner/class-schedule/"><b>시간표</b><span>수업을 넣으면 시간표가 저절로 생겨요</span></a></li><li><a class="fl" href="help/owner/teacher-invite/"><b>선생님 초대</b><span>선생님마다 맡을 일과 권한을 정해요</span></a></li></ul></div><div class="fcat"><div class="fh"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 14.5h6M9 18h3.5"/></svg></span><b>행정 · 편의</b></div><ul><li><a class="fl" href="help/owner/edu-report/"><b>교육청 제출 자료</b><span>출석부 · 수강생 대장을 엑셀로 받아요</span></a></li><li><a class="fl" href="help/parent/depart-homework-alert/"><b>출발 · 숙제 시작 알림</b><span>정한 시간에 학생 휴대폰으로 알려 줘요</span></a></li><li><a class="fl" href="help/owner/app-install/"><b>앱 설치 안내</b><span>학부모께 보낼 설치 안내문을 만들어 드려요</span></a></li><li><b>PC용 인벨</b><span>휴대폰 기능을 PC 큰 화면에서 그대로</span></li></ul></div></div>
   <div class="fdots" id="fdots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </section>
 
 <style>
-#gift{height:calc(100svh - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,4vh,48px) clamp(20px,4vw,64px) clamp(16px,3vh,32px);display:flex;flex-direction:column}
+#gift{height:calc(var(--vh100,100svh) - var(--hdr));max-width:1400px;margin:0 auto;padding:clamp(20px,var(--uvh4,4vh),48px) clamp(20px,4vw,64px) clamp(16px,var(--uvh3,3vh),32px);display:flex;flex-direction:column}
 #gift small{display:block;font-size:17px;font-weight:700;color:#b9c0ff;margin-bottom:10px}
 #gift h2{margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.22;letter-spacing:-.02em}
 #gift .gwrap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
@@ -669,7 +678,7 @@ picture.dc{display:contents}
 #gift .gwhen{font-size:15px;font-weight:500;color:#334155;line-height:1.55}
 #gift .ghint{font-size:13px;color:#64748b;margin-top:4px}
 #gift .gc em{font-style:normal;display:inline-flex;margin-top:14px;font-size:15px;font-weight:700;color:#fff;background:#1e1b6e;border-radius:999px;padding:10px 20px;align-self:flex-start}
-@media(max-width:700px){#gift{height:auto;min-height:calc(100svh - var(--hdr))}#gift .gwrap{justify-content:flex-start;padding-top:16px}#gift .gcards{grid-template-columns:1fr;gap:12px}#gift .gc{padding:18px 20px;border-radius:18px}
+@media(max-width:700px){#gift{height:auto;min-height:calc(var(--vh100,100svh) - var(--hdr))}#gift .gwrap{justify-content:flex-start;padding-top:16px}#gift .gcards{grid-template-columns:1fr;gap:12px}#gift .gc{padding:18px 20px;border-radius:18px}
  #gift .gtag{margin-bottom:10px}#gift .gl{margin-top:10px;gap:4px}#gift .gl li{font-size:14px}#gift .gfoot{padding-top:12px;margin-top:12px}#gift .gc em{margin-top:10px;padding:8px 16px}#gift .ghint{display:none}#gift .sig{width:64px;height:24px}#gift .sig i{width:14px;height:14px}}
 
 /* 12-08 사진 없던 장면 배경 사진(상담 · 시간표 · 교육청 · 쉬운 시작) */
@@ -759,15 +768,15 @@ html{overflow-x:clip}
 /* 12-08 밤 실제 휴대폰(화면이 짧을 때) 제목이 위로 밀려 탭 줄과 겹치던 것 고침: 위에서부터 쌓고 사진 높이를 남는 만큼만 */
 @media(max-width:700px){
  #late,#owner,#notice{justify-content:flex-start!important}
- #late .frame,#owner .frame,#notice .frame{height:calc(var(--capH) + min(100vw * 1.02, 100svh - var(--hdr) - var(--capH) - 150px))!important}
+ #late .frame,#owner .frame,#notice .frame{height:calc(var(--capH) + min(100vw * 1.02, var(--vh100,100svh) - var(--hdr) - var(--capH) - 150px))!important}
  #late .cap,#owner .cap,#notice .cap{top:26px!important}
 }
 
 /* 12-08 밤 휴대폰 사진 장면 = 박물관 한 점 전시: 사진은 작게 · 가장자리는 어둠에 녹게 · 여백 크게 */
 @media(max-width:700px){
- #late,#owner,#notice{padding:clamp(22px,4svh,40px) 0 0!important;justify-content:flex-start!important}
+ #late,#owner,#notice{padding:clamp(22px,var(--vh4,4svh),40px) 0 0!important;justify-content:flex-start!important}
  #late>.cap,#owner>.cap,#notice>.cap{position:static!important;padding:0 24px!important;max-width:none!important}
- #late .frame,#owner .frame,#notice .frame{--capH:0px;width:84vw!important;margin:clamp(28px,5svh,52px) auto 0!important;height:min(84vw * .96, 100svh - var(--hdr) - 300px)!important;background:transparent!important;overflow:visible!important}
+ #late .frame,#owner .frame,#notice .frame{--capH:0px;width:84vw!important;margin:clamp(28px,var(--vh5,5svh),52px) auto 0!important;height:min(84vw * .96, var(--vh100,100svh) - var(--hdr) - 300px)!important;background:transparent!important;overflow:visible!important}
  #late .zoomable,#owner .slide,#notice .slide,#owner .oshade,#notice .nshade{top:0!important}
  #late .zoomable,#owner .slide,#notice .slide{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
  #late .zoomable::after,#owner .oshade,#notice .nshade{display:none!important}
@@ -775,27 +784,27 @@ html{overflow-x:clip}
  #late .card h3{font-size:15px!important}#late .card p{font-size:12.5px!important}#late .card .t{font-size:11.5px!important}
  #owner .bub{width:80%!important}
  #notice .ncard{width:60%!important;left:auto!important;right:0!important;top:50%!important}
- #late>.concl,#notice>.concl{margin-top:clamp(28px,5svh,52px)!important}
+ #late>.concl,#notice>.concl{margin-top:clamp(28px,var(--vh5,5svh),52px)!important}
 }
 
 /* 12-08 밤 여백의 미(PC · 휴대폰 공통): 사진은 가로로 꽉 · 세로는 낮게 · 글은 사진 밖 검정 바탕 */
-#late,#owner,#notice{height:calc(100svh - var(--hdr))!important;padding:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
+#late,#owner,#notice{height:calc(var(--vh100,100svh) - var(--hdr))!important;padding:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
 #late>.cap,#owner>.cap,#notice>.cap{position:static!important;max-width:none!important;padding:0 24px!important;text-align:center!important}
 #late>.cap small,#owner>.cap small,#notice>.cap small{display:none!important}
 #late>.cap h2,#owner>.cap h2,#notice>.cap h2{text-shadow:none!important;margin:0 auto!important;font-size:clamp(26px,3vw,42px)!important;max-width:none!important}
 #owner>.cap .msub{margin:12px auto 0!important}
-#late .frame,#owner .frame,#notice .frame{--capH:0px;flex:none!important;width:100%!important;max-width:none!important;margin:clamp(32px,6svh,72px) 0 0!important;height:min(36vw, 100svh - var(--hdr) - 300px)!important;min-height:0!important;border-radius:0!important;background:#000!important;overflow:hidden!important}
+#late .frame,#owner .frame,#notice .frame{--capH:0px;flex:none!important;width:100%!important;max-width:none!important;margin:clamp(32px,var(--vh6,6svh),72px) 0 0!important;height:min(36vw, var(--vh100,100svh) - var(--hdr) - 300px)!important;min-height:0!important;border-radius:0!important;background:#000!important;overflow:hidden!important}
 #late .zoomable,#owner .slide,#notice .slide,#owner .oshade,#notice .nshade{top:0!important;bottom:0!important;left:0!important;right:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 #owner .oshade,#notice .nshade{display:none!important}
 #late .zoomable::after{display:none!important}
 #owner .slide img{filter:none!important}
-#late>.concl,#notice>.concl,#owner>.concl{margin:clamp(32px,6svh,72px) 0 0!important;padding:0 24px!important}
+#late>.concl,#notice>.concl,#owner>.concl{margin:clamp(32px,var(--vh6,6svh),72px) 0 0!important;padding:0 24px!important}
 #owner .bub{width:min(380px,30%)!important}
 #notice .ncard{width:min(300px,24%)!important;left:auto!important;right:8%!important;top:50%!important;transform:translate(0,-50%)!important}
 @media(max-width:700px){
  #late>.cap h2,#owner>.cap h2,#notice>.cap h2{font-size:26px!important}
- #late .frame,#owner .frame,#notice .frame{height:min(64vw, 100svh - var(--hdr) - 280px)!important;margin-top:clamp(28px,5svh,48px)!important}
- #late>.concl,#notice>.concl{margin-top:clamp(28px,5svh,48px)!important;font-size:18px!important}
+ #late .frame,#owner .frame,#notice .frame{height:min(64vw, var(--vh100,100svh) - var(--hdr) - 280px)!important;margin-top:clamp(28px,var(--vh5,5svh),48px)!important}
+ #late>.concl,#notice>.concl{margin-top:clamp(28px,var(--vh5,5svh),48px)!important;font-size:18px!important}
  #owner .pc-h{display:none!important}#owner .m-h{display:block!important}#owner>.concl{display:none!important}
  #late .card{width:min(250px,70%)!important}
  #owner .bub{width:64%!important}
@@ -804,13 +813,13 @@ html{overflow-x:clip}
 }
 
 /* PC도 같은 글 · 사진 더 낮게 */
-#late .frame,#owner .frame,#notice .frame{height:min(30vw, 100svh - var(--hdr) - 300px)!important}
+#late .frame,#owner .frame,#notice .frame{height:min(30vw, var(--vh100,100svh) - var(--hdr) - 300px)!important}
 #owner .pc-h{display:none!important}#owner .m-h{display:block!important}#owner>.concl{display:none!important}
 #owner>.cap .msub{font-size:clamp(16px,1.3vw,19px)!important;font-weight:500!important;color:rgba(255,255,255,.78)!important}
 #owner .bub{width:min(330px,24%)!important}
 #notice .ncard{width:min(240px,18%)!important}
 @media(max-width:700px){
- #late .frame,#owner .frame,#notice .frame{height:min(64vw, 100svh - var(--hdr) - 280px)!important}
+ #late .frame,#owner .frame,#notice .frame{height:min(64vw, var(--vh100,100svh) - var(--hdr) - 280px)!important}
  #owner .bub{width:64%!important}#notice .ncard{width:34%!important}
 }
 
@@ -822,10 +831,10 @@ body{background:#000}
 #late>.concl,#owner>.concl,#notice>.concl{display:none!important}
 #late>.cap,#owner>.cap,#notice>.cap{text-align:left!important;padding:0 max(32px,calc((100vw - 1180px) / 2))!important}
 #late>.cap h2,#owner>.cap h2,#notice>.cap h2{font-size:clamp(21px,2.1vw,30px)!important;font-weight:500!important;line-height:1.55!important;letter-spacing:-.02em!important;margin:0!important;text-wrap:pretty}
-#late .frame,#owner .frame,#notice .frame{position:relative;margin-top:clamp(40px,7svh,88px)!important;height:min(32vw, 100svh - var(--hdr) - 260px)!important}
+#late .frame,#owner .frame,#notice .frame{position:relative;margin-top:clamp(40px,var(--vh7,7svh),88px)!important;height:min(32vw, var(--vh100,100svh) - var(--hdr) - 260px)!important}
 #late .frame::after,#owner .frame::after,#notice .frame::after{content:"";position:absolute;inset:auto 0 0 0!important;height:34%;background:linear-gradient(180deg,rgba(0,0,0,0),#000);z-index:2;pointer-events:none}
 @media(max-width:700px){
- #late .frame,#owner .frame,#notice .frame{height:min(86vw, 100svh - var(--hdr) - 250px)!important;margin-top:clamp(32px,6svh,56px)!important}
+ #late .frame,#owner .frame,#notice .frame{height:min(86vw, var(--vh100,100svh) - var(--hdr) - 250px)!important;margin-top:clamp(32px,var(--vh6,6svh),56px)!important}
  #late>.cap h2,#owner>.cap h2,#notice>.cap h2{font-size:21px!important}
 }
 
@@ -841,7 +850,7 @@ body{background:#000}
 #tt .lx{margin-bottom:0}
 #tell .ttx,#edu .etxt,#free>div:first-child,#gift>div:first-child{text-align:left!important}
 #easy .ecol h3{font-size:15px!important;font-weight:500!important;color:rgba(255,255,255,.7)!important}
-#tell .tcard{margin-top:clamp(28px,5vh,48px)!important}
+#tell .tcard{margin-top:clamp(28px,var(--uvh5,5vh),48px)!important}
 @media(max-width:900px){
  #tell .ttx{order:-1;text-align:left!important;padding:0 12px}
  #free>div:first-child,#gift>div:first-child{padding:0 8px}
@@ -904,17 +913,17 @@ body{background:#000}
 
 /* 12-09 PC 출결 알리기: 다른 장면과 같은 짜임(글 위 → 그림 아래) · 결과 카드는 학부모 휴대폰 오른쪽에 겹침(휴대폰 화면과 같게) */
 @media(min-width:901px){
- #tell{position:relative!important;display:flex!important;flex-direction:column!important;max-width:none!important;padding:clamp(28px,5vh,56px) 0 clamp(16px,3vh,32px)!important;gap:0!important}
+ #tell{position:relative!important;display:flex!important;flex-direction:column!important;max-width:none!important;padding:clamp(28px,var(--uvh5,5vh),56px) 0 clamp(16px,var(--uvh3,3vh),32px)!important;gap:0!important}
  #tell .tcol{display:contents!important}
  #tell .ttx{order:-1;width:100%;max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box}
- #tell .tst{order:0;flex:1;min-height:0;height:auto!important;margin-top:clamp(24px,4vh,48px)}
+ #tell .tst{order:0;flex:1;min-height:0;height:auto!important;margin-top:clamp(24px,var(--uvh4,4vh),48px)}
  #tell .ph{left:45%!important}
  #tell .tcard{order:1;position:absolute!important;left:calc(45% + 70px)!important;top:auto!important;bottom:33%!important;width:min(420px,30vw)!important;max-width:none!important;margin:0!important;z-index:3}
 }
 
 /* 12-09 PC 출결 알리기 비율을 휴대폰 화면과 같게: 휴대폰 크게 · 카드 = 휴대폰 폭의 0.94배 · 휴대폰 절반쯤 겹침 · 둘을 한 덩어리로 가운데 */
 @media(min-width:901px){
- #tell{--H:min(calc(100svh - var(--hdr) - 250px),680px);--P:calc(var(--H) * 720 / 1480)}
+ #tell{--H:min(calc(var(--vh100,100svh) - var(--hdr) - 250px),680px);--P:calc(var(--H) * 720 / 1480)}
  #tell .ph{height:var(--H)!important;left:calc(50% - var(--P) * .21)!important;top:calc(50% + 16px)!important}
  #tell .tst>.tcard{position:absolute!important;left:calc(50% - var(--P) * .23)!important;top:calc(50% + 16px - var(--H) * .05)!important;bottom:auto!important;width:calc(var(--P) * .94)!important;max-width:none!important;margin:0!important;z-index:3}
  #tell .tst>.tcard img{border-radius:14px!important}
@@ -926,7 +935,7 @@ body{background:#000}
 :is(#talk,#talk2) .dots{display:none!important}
 #talk2{scroll-snap-align:start}
 
-@media(max-width:700px){:is(#talk,#talk2){padding-top:clamp(28px,5svh,48px)!important}}
+@media(max-width:700px){:is(#talk,#talk2){padding-top:clamp(28px,var(--vh5,5svh),48px)!important}}
 
 /* 12-09 PC 공지: 안 읽은 보호자 카드를 조리대 위 휴대폰 바로 위쪽으로 */
 @media(min-width:701px){#notice .ncard{width:min(230px,16vw)!important;left:47%!important;right:auto!important;top:auto!important;bottom:24%!important;transform:none!important}}
@@ -942,7 +951,7 @@ body{background:#000}
 #talk2 .one .stage .ph{top:50%!important}
 }
 /* 12-09 휴대폰 공지 카드: 사진 높이 안에 다 들어오게(사진 높이의 80%까지) · 왼쪽 아래 모서리 = 사진 속 휴대폰 왼쪽 위 끝 */
-@media(max-width:700px){#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{transform:none!important;top:auto!important;bottom:15%!important;left:38%!important;right:auto!important;width:min(50%,calc(min(86vw, 100svh - var(--hdr) - 250px) * .57))!important}}
+@media(max-width:700px){#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{transform:none!important;top:auto!important;bottom:15%!important;left:38%!important;right:auto!important;width:min(50%,calc(min(86vw, var(--vh100,100svh) - var(--hdr) - 250px) * .57))!important}}
 /* 12-09 PC 공지 카드: 상담 휴대폰과 같은 너비 · 사진 위로 뚫고 나와도 됨 · 왼쪽 아래 = 사진 속 휴대폰 왼쪽 위 끝 */
 @media(min-width:701px){
 #notice .frame{overflow:visible!important}
@@ -953,13 +962,13 @@ body{background:#000}
 @media(max-width:700px){
 #notice .frame{overflow:visible!important}
 #notice .frame .slide{overflow:hidden}
-#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{width:min(62vw,calc(min(86vw, 100svh - var(--hdr) - 250px) * .6 + 10px))!important}
+#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{width:min(62vw,calc(min(86vw, var(--vh100,100svh) - var(--hdr) - 250px) * .6 + 10px))!important}
 }
 /* 12-09 휴대폰 공지: 주방이 보이게 — 사진을 냄비·불·휴대폰·도마가 다 들어오는 쪽으로 · 카드는 창문 자리(도마 위로 올림) · 아래 어둡게 줄임 */
 @media(max-width:700px){
 #notice .slide img{object-position:36% 50%!important}
 #notice .frame::after{height:12%!important}
-#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{left:38%!important;bottom:24%!important;width:min(52vw,calc(min(86vw, 100svh - var(--hdr) - 250px) * .54 + 25px))!important}
+#notice.night .frame .ncard,#notice .frame.night .ncard,#notice .frame .ncard{left:38%!important;bottom:24%!important;width:min(52vw,calc(min(86vw, var(--vh100,100svh) - var(--hdr) - 250px) * .54 + 25px))!important}
 }
 /* 12-09 휴대폰 시간표: 휴대폰 크기를 상담 장면과 같은 급으로 */
 @media(max-width:700px){#tt .ttph{--ph:min(100cqh,calc(79cqw * 2220 / 1080))!important;top:0!important;bottom:auto!important}}
@@ -985,9 +994,9 @@ body{background:#000}
 @media(max-width:700px){#tt .ttg img{border-radius:8px!important}}
 /* 12-09 PC 교육청 서류: 다른 장면과 같은 짜임(글 왼쪽 위 · 그림 아래 가운데) · 창 키움 · 대장 표가 보이게 조금만 겹침 */
 @media(min-width:701px){
-#edu{display:flex!important;flex-direction:column!important;align-items:center!important;max-width:1400px!important;padding:clamp(20px,4vh,48px) 20px clamp(16px,3vh,32px)!important;gap:0!important}
+#edu{display:flex!important;flex-direction:column!important;align-items:center!important;max-width:1400px!important;padding:clamp(20px,var(--uvh4,4vh),48px) 20px clamp(16px,var(--uvh3,3vh),32px)!important;gap:0!important}
 #edu .etxt{align-self:stretch;width:100%;max-width:1180px;margin:0 auto!important;padding:0 32px!important;flex:none}
-#edu .estage{flex:1 1 auto;width:100%;height:auto!important;margin-top:clamp(16px,3vh,36px)}
+#edu .estage{flex:1 1 auto;width:100%;height:auto!important;margin-top:clamp(16px,var(--uvh3,3vh),36px)}
 #edu .w-front,#edu .w-back{width:min(36cqw,calc(94cqh * 587 / 824),520px)!important;top:50%!important}
 #edu .w-front{left:38%!important}
 #edu .w-back{left:66%!important;top:54%!important}
@@ -996,6 +1005,8 @@ body{background:#000}
 }
 /* 12-09 휴대폰 단체 등록: 학생 · 보호자 · 수업만 남긴 그림(글자 두 배) */
 @media(max-width:700px){#easy .row>.ecol:first-child .pcw{aspect-ratio:782/763!important}}
+/* 12-14 낮은 휴대폰 화면 — 단체 등록 그림이 설명 글 · 「단체 등록」 글을 덮지 않게 칸 높이 안으로 줄임 */
+@media(max-width:700px){#easy .row>.ecol:first-child .pcw{width:min(100%,calc((100cqh - 44px) * 782 / 763))!important}}
 /* 12-09 휴대폰 유료 기능: 카드 넓게 · 여백 줄임 · 한 화면에 */
 @media(max-width:700px){
 #gift .gcards{padding:4px 20px 8px!important;gap:10px!important}
@@ -1028,7 +1039,7 @@ body{background:#000}
 @media(min-width:701px){
 #gift{display:flex!important;flex-direction:column!important}
 #gift>div:first-child{align-self:stretch;width:100%;max-width:1180px;margin:0 auto;padding:0 32px!important}
-#gift .gwrap{justify-content:flex-start!important;padding-top:clamp(32px,6vh,72px)!important;width:100%;max-width:1180px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+#gift .gwrap{justify-content:flex-start!important;padding-top:clamp(32px,var(--uvh6,6vh),72px)!important;width:100%;max-width:1180px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
 #gift .gcards{max-width:none!important;gap:24px!important}
 #gift .gc{padding:36px 36px 32px!important}
 }
@@ -1145,13 +1156,49 @@ section#gift::before{background-position:center,30% 55%!important}
 }
 /* 12-09 소개 끝: 떠 있는 위로 단추 대신 마무리 띠(다운로드 + 처음으로) */
 .totop{display:none!important}
-.endcta{text-align:center;padding:clamp(72px,14vh,140px) 24px clamp(64px,12vh,120px);border-top:1px solid rgba(255,255,255,.08)}
+.endcta{text-align:center;padding:clamp(72px,var(--uvh14,14vh),140px) 24px clamp(64px,var(--uvh12,12vh),120px);border-top:1px solid rgba(255,255,255,.08)}
 .endcta h2{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:700;color:#fff;letter-spacing:-.01em}
 .endcta p{margin:14px 0 32px;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.72)}
 .endcta .ebtn{display:inline-block;min-width:220px;padding:17px 36px;border-radius:999px;background:#fff;color:#000;font-size:18px;font-weight:700;text-decoration:none}
 .endcta .ebtn:hover{background:#e9ebf3}
 .endcta .etop{display:block;margin:26px auto 0;width:max-content;font-size:15px;color:rgba(255,255,255,.6);text-decoration:none}
 .endcta .etop:hover{color:#fff}
+/* 12-14 마무리 띠를 한 화면 장면으로(유료 기능 다음 세로 스냅 자리 · 글 · 단추는 세로 가운데 · 탭 줄에는 안 넣음) · 휴대폰은 고정 높이 변수 · PC 는 100svh */
+.endcta{height:calc(var(--vh100,100svh) - var(--hdr));box-sizing:border-box;padding-top:0;padding-bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;scroll-snap-align:start;scroll-snap-stop:always}
+/* 12-14 휴대폰(폭 700 이하) 스크롤 끊김 줄이기 — PC 는 그대로
+   ① 휴대폰 그림 반사(box-reflect) 끔
+   ② 휴대폰 뒤 큰 빛 · 바닥 선을 휴대폰 그림(.ph) 안 층에서 무대(.tst · .stage) 층으로 옮김 — 자리 · 크기 · 색은 같게(휴대폰 높이 · 폭 식을 그대로 씀) · 휴대폰이 나타날 때(.night) 함께 켬
+   ③ 장면 배경 사진의 mask-image 를 빼고, 같은 모양을 검은 그라데이션 한 겹으로(사진 위 어둡게 덮기) · 투명도 전환 끔
+   ④ 교육청 서류 창 뒤 빛을 창 아래 층(z-index -1)으로 */
+@media(max-width:700px){
+#tell .ph,:is(#talk,#talk2) .ph{-webkit-box-reflect:none!important}
+#tell .ph::before,:is(#talk,#talk2) .ph::before,#tell .ph::after,:is(#talk,#talk2) .ph::after{display:none!important}
+#tell .tst{--gh:min(90cqh,520px);--gp:calc(var(--gh) * 720 / 1480);--gx:40cqw;--gy:46cqh}
+:is(#talk,#talk2) .one .stage{--gh:var(--h);--gp:calc(var(--h) * 1098 / 2238);--gx:50cqw;--gy:50cqh}
+/* 무대 ::before = 휴대폰 그림자(옛 .ph 바깥 그림자 · 같은 자리 · 빛보다 아래) */
+#tell .tst::before,:is(#talk,#talk2) .one .stage::before{content:'';position:absolute;z-index:-1;pointer-events:none;opacity:0;
+ left:calc(var(--gx) - var(--gp) / 2);top:calc(var(--gy) - var(--gh) / 2);width:var(--gp);height:var(--gh);border-radius:13% / 6.3%;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+/* 무대 ::after = 바닥 선 · 바닥 빛 · 뒤 빛(옛 .ph::after 위 · .ph::before 아래 순서) — 상자 = 폭 5P · 휴대폰 위 6% ~ 바닥 아래 90px */
+#tell .tst::after,:is(#talk,#talk2) .one .stage::after{content:'';position:absolute;z-index:-1;pointer-events:none;opacity:0;
+ left:calc(var(--gx) - var(--gp) * 2.5);width:calc(var(--gp) * 5);top:calc(var(--gy) - var(--gh) * .44);height:calc(var(--gh) * .94 + 90px);background-repeat:no-repeat;
+ background-image:linear-gradient(90deg,rgba(150,165,255,0),rgba(170,182,255,.35) 32%,rgba(215,222,255,.7) 50%,rgba(170,182,255,.35) 68%,rgba(150,165,255,0)),radial-gradient(ellipse 22% 100% at 50% 0%,rgba(130,142,240,.28),rgba(80,90,190,.10) 55%,rgba(40,45,120,0) 100%),radial-gradient(ellipse 34% 62% at 50% 100%,rgba(175,188,255,.62),rgba(120,132,235,.30) 38%,rgba(60,66,160,.10) 68%,rgba(40,45,120,0) 85%);
+ background-size:100% 1px,100% 90px,calc(var(--gp) * 3.4) calc(var(--gh) * .94 + 2px);
+ background-position:0 calc(var(--gh) * .94),0 calc(var(--gh) * .94),50% 0}
+/* 휴대폰 테두리 위에 겹치던 빛은 휴대폰 배경 맨 위 한 겹으로(옛 순서 = 테두리 → 빛 → 화면) · 바깥 그림자는 무대로 옮김 */
+#tell .ph,:is(#talk,#talk2) .ph{box-shadow:0 0 0 1px rgba(255,255,255,.16) inset!important;background:radial-gradient(ellipse 34% 62% at 50% 100%,rgba(175,188,255,.62),rgba(120,132,235,.30) 38%,rgba(60,66,160,.10) 68%,rgba(40,45,120,0) 85%) calc(var(--gp) * -1.2) calc(var(--gh) * .06)/calc(var(--gp) * 3.4) calc(var(--gh) * .94 + 2px) no-repeat,linear-gradient(150deg,#4a4d5c 0%,#14151c 28%,#0b0c12 60%,#33353f 100%)!important}
+#tell.night .tst::before,#tell.night .tst::after,:is(#talk,#talk2).night .one .stage::before,:is(#talk,#talk2).night .one .stage::after{opacity:1}
+html body section:is(#tell,#talk,#talk2,#edu,#gift,#free)::before{-webkit-mask-image:none!important;mask-image:none!important;transition:none!important}
+section#tell::before{background-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.818) 31.5%,rgba(0,0,0,.629) 37%,rgba(0,0,0,.433) 42.5%,rgba(0,0,0,.23) 48%,rgba(0,0,0,.2) 60%,#000 100%),url(bg_tell.jpg)!important}
+section#talk::before{background-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.818) 31.5%,rgba(0,0,0,.629) 37%,rgba(0,0,0,.433) 42.5%,rgba(0,0,0,.23) 48%,rgba(0,0,0,.2) 60%,#000 100%),url(bg_call.jpg)!important}
+section#talk2::before{background-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.818) 31.5%,rgba(0,0,0,.629) 37%,rgba(0,0,0,.433) 42.5%,rgba(0,0,0,.23) 48%,rgba(0,0,0,.2) 60%,#000 100%),url(bg_chat.jpg)!important}
+section#edu::before{background-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.793) 31.5%,rgba(0,0,0,.579) 37%,rgba(0,0,0,.358) 42.5%,rgba(0,0,0,.13) 48%,rgba(0,0,0,.1) 60%,#000 100%),url(bg_edu2.jpg)!important}
+section#free::before{background-image:linear-gradient(180deg,#000 0%,#000 24%,rgba(0,0,0,.836) 29%,rgba(0,0,0,.666) 34%,rgba(0,0,0,.492) 39%,rgba(0,0,0,.312) 44%,rgba(0,0,0,.28) 60%,#000 100%),url(bg_free.jpg)!important}
+section#gift::before{background-image:linear-gradient(180deg,#000 0%,#000 24%,rgba(0,0,0,.832) 29%,rgba(0,0,0,.657) 34%,rgba(0,0,0,.477) 39%,rgba(0,0,0,.29) 44%,rgba(0,0,0,.25) 60%,#000 100%),url(bg_gift.jpg)!important}
+#edu .estage::before{z-index:-1}
+/* 12-14 쉬운 시작 좌우 넘김: 세게 튕겨도 칸을 건너뛰지 않게 · 옆 줄 넘김이 페이지로 새지 않게 */
+#easy .row{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+#easy .row>.ecol{scroll-snap-stop:always}
+}
 </style>
 <section id="gift">
   <div><small>유료 기능</small><h2 class="tt2">유료 기능</h2><p class="sb2">원장님의 시간과 신경을<br class="mbr"> 아껴 드리는 기능입니다.</p></div>
@@ -1177,7 +1224,7 @@ section#gift::before{background-position:center,30% 55%!important}
     <div class="gdots" id="gdots"><i class="on"></i><i></i></div>
   </div>
 </section>
-<div class="endcta"><h2>인벨, 지금 시작하세요.</h2><p>휴대폰과 컴퓨터, 어디서든<br class="mbr"> 같은 번호로 이어서 씁니다.</p><a class="ebtn" href="download.html">다운로드</a><a class="etop" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">처음으로 ↑</a></div>
+<div class="endcta" id="start"><h2>인벨, 지금 시작하세요.</h2><p>휴대폰과 컴퓨터, 어디서든<br class="mbr"> 같은 번호로 이어서 씁니다.</p><a class="ebtn" href="download.html">다운로드</a><a class="etop" href="#" onclick="document.getElementById('top').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return false">처음으로 ↑</a></div>
 
 
 <footer class="sf">
@@ -1195,7 +1242,7 @@ const $=id=>document.getElementById(id);
 const hd=$('hd'),frame=$('frame'),card=$('card'),btn=$('nowBtn'),pop=$('pop'),ham=$('ham'),sheet=$('sheet');
 const scenes=[{sec:$('late'),st:frame},{sec:$('owner'),st:$('ostage')},{sec:$('tell'),st:$('tell')},{sec:$('talk'),st:$('talk')},{sec:$('talk2'),st:$('talk2')},{sec:$('notice'),st:$('nstage')},{sec:$('tt'),st:$('tt')},{sec:$('edu'),st:$('edu')},{sec:$('easy'),st:$('easy')},{sec:$('gift'),st:$('gift')},{sec:$('free'),st:$('free')}];
 const sceneLinks=[...document.querySelectorAll('#tabs a[data-s],#pop a[data-s]')];
-const names={top:'인벨',late:'지각 자동 대응',tell:'출결 예고',talk:'상담',notice:'공지',tt:'시간표',edu:'교육청 서류',easy:'쉬운 시작',gift:'유료 기능',free:'무료 기능'};
+const names={top:'인벨',late:'지각 자동 대응',tell:'출결 예고',talk:'상담',notice:'공지',tt:'시간표',edu:'교육청 서류',easy:'쉬운 시작',gift:'유료 기능',free:'필수 기능 무료',start:'시작하기'};
 function place(){
   const W=frame.clientWidth,H=frame.clientHeight,s=Math.max(W/IW,H/IH),w=IW*s,h=IH*s;
   const x=(W-w)*POSX+PX*w,y=(H-h)*POSY+PY*h,cw=card.offsetWidth,ch=card.offsetHeight;
@@ -1219,13 +1266,13 @@ function tick(){
     const r=S.st.getBoundingClientRect(),nt=r.top+r.height*(mob?.35:.44)<=vh*(mob?.75:.68);
     S.st.classList.toggle('night',nt);
   });
-  let k='top';[['late','late'],['owner','late'],['tell','tell'],['talk','talk'],['talk2','talk'],['notice','notice'],['tt','tt'],['edu','edu'],['easy','easy'],['free','free'],['gift','gift']].forEach(([id,n])=>{if($(id).getBoundingClientRect().top<vh*.5)k=n});
+  let k='top';[['late','late'],['owner','late'],['tell','tell'],['talk','talk'],['talk2','talk'],['notice','notice'],['tt','tt'],['edu','edu'],['easy','easy'],['free','free'],['gift','gift'],['start','start']].forEach(([id,n])=>{if($(id).getBoundingClientRect().top<vh*.5)k=n});
   btn.textContent=names[k];
   sceneLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===k));
 }
 let q=0;const go=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}};
 addEventListener('scroll',go,{passive:true});
-addEventListener('resize',()=>{place();place2();go()});
+inbW(()=>{place();place2();go()});
 new ResizeObserver(place).observe(frame);new ResizeObserver(place2).observe(ost);new ResizeObserver(place2).observe(bub);bub.querySelector('img').addEventListener('load',place2);
 btn.addEventListener('click',()=>{const o=pop.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
 pop.addEventListener('click',e=>{if(e.target.closest('a'))pop.classList.remove('open')});
@@ -1238,7 +1285,7 @@ duo.addEventListener('scroll',()=>{const i=Math.round(duo.scrollLeft/(duo.scroll
 const er=document.querySelector('#easy .row'),ep=$('eprev'),en=$('enext'),eds=[...document.querySelectorAll('#edots i')],ecs=[...er.children];
 const eu=()=>{ep.disabled=er.scrollLeft<4;en.disabled=er.scrollLeft>er.scrollWidth-er.clientWidth-4;let k=0;ecs.forEach((c,i)=>{if(c.offsetLeft-ecs[0].offsetLeft<=er.scrollLeft+40)k=i});if(en.disabled)k=ecs.length-1;eds.forEach((d,i)=>d.classList.toggle('on',i===k))};
 const ego=d=>{const cur=ecs.findIndex(c=>c.offsetLeft-ecs[0].offsetLeft>er.scrollLeft+5);const t=d>0?(cur<0?ecs.length-1:cur):Math.max(0,(cur<0?ecs.length:cur)-2);er.scrollTo({left:ecs[t].offsetLeft-ecs[0].offsetLeft,behavior:'smooth'})};
-ep.addEventListener('click',()=>ego(-1));en.addEventListener('click',()=>ego(1));er.addEventListener('scroll',eu,{passive:true});addEventListener('resize',eu);eu();
+ep.addEventListener('click',()=>ego(-1));en.addEventListener('click',()=>ego(1));er.addEventListener('scroll',eu,{passive:true});inbW(eu);eu();
 {const gi=[...document.querySelectorAll('#gsig i')];let gk=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{gk=(gk+1)%3;gi.forEach((d,i)=>d.classList.toggle('on',i===gk))},1000);}
 place();place2();tick();
 }
@@ -1256,7 +1303,7 @@ place();place2();tick();
 (function(){var t=document.getElementById('tabs');
  function pad(){var p=t.clientWidth/2;t.style.paddingLeft=p+'px';t.style.paddingRight=p+'px'}
  function c(sm){var a=t.querySelector('a.on')||t.querySelector('a');if(!a)return;t.scrollTo({left:a.offsetLeft+a.offsetWidth/2-t.clientWidth/2,behavior:sm?'smooth':'auto'})}
- pad();c(false);addEventListener('resize',function(){pad();c(false)});
+ pad();c(false);inbW(function(){pad();c(false)});
  new MutationObserver(function(){clearTimeout(t._k);t._k=setTimeout(function(){c(true)},40)}).observe(t,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
@@ -1286,14 +1333,36 @@ g.addEventListener('scroll',function(){var c=[...g.children],x=g.scrollLeft+g.cl
 /* 12-08 밤 휴대폰에서는 사진 장면의 글(.cap)을 사진 밖 위로 옮김 */
 (function(){
  function mv(){const mob=true;['late','owner','notice'].forEach(id=>{const s=document.getElementById(id);if(!s)return;const f=s.querySelector('.frame'),c=s.querySelector('.cap');if(!f||!c)return;if(mob&&c.parentNode===f)s.insertBefore(c,f);else if(!mob&&c.parentNode!==f)f.appendChild(c);});dispatchEvent(new Event('scroll'));}
- mv();addEventListener('resize',mv);
+ mv();inbW(mv);
 })();
 </script>
 
 
-<script>(function(){function mv(){var t=document.getElementById('tell');if(!t)return;var c=t.querySelector('.tcard'),st=t.querySelector('.tst'),col=t.querySelector('.tcol');if(!c||!st||!col)return;var pc=innerWidth>900;if(pc&&c.parentNode!==st)st.appendChild(c);else if(!pc&&c.parentNode===st){var cc=col.querySelector('.concl2');col.insertBefore(c,cc)}}mv();addEventListener('resize',mv)})();{const tm=document.querySelector('#tt .mstage'),td=[...document.querySelectorAll('#tdots i')];tm.addEventListener('scroll',()=>{const k=tm.scrollLeft>tm.clientWidth/2?1:0;td.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true})}
+<script>(function(){function mv(){var t=document.getElementById('tell');if(!t)return;var c=t.querySelector('.tcard'),st=t.querySelector('.tst'),col=t.querySelector('.tcol');if(!c||!st||!col)return;var pc=innerWidth>900;if(pc&&c.parentNode!==st)st.appendChild(c);else if(!pc&&c.parentNode===st){var cc=col.querySelector('.concl2');col.insertBefore(c,cc)}}mv();inbW(mv)})();{const tm=document.querySelector('#tt .mstage'),td=[...document.querySelectorAll('#tdots i')];tm.addEventListener('scroll',()=>{const k=tm.scrollLeft>tm.clientWidth/2?1:0;td.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true})}
 </script>
 <script>/* 세션 200 — 배경 그림 · 가로 넘김 칸 그림은 장면이 1200px 안으로 오면 받기 */(function(){var s=[].slice.call(document.querySelectorAll('#tell,#talk,#talk2,#tt,#edu,#easy,#free,#gift'));if(!('IntersectionObserver' in window)){s.forEach(function(e){e.classList.add('bgon')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bgon');[].forEach.call(e.target.querySelectorAll('img[loading=lazy]'),function(i){i.loading='eager'});io.unobserve(e.target)}})},{rootMargin:'1200px 0px'});s.forEach(function(e){io.observe(e)})})();</script>
+<script>/* 12-14 휴대폰(폭 700 이하) 가로 칸 줄 — 손을 떼고 멈췄는데 칸 자리와 3px 넘게 어긋나 있으면 그 칸으로 붙임(앱 안 브라우저에서 CSS 스냅이 빠질 때 대비) · 튕긴 방향이 분명하면 그쪽 다음 칸 · 끄는 동안 · 마우스 끌기 뒤에는 손대지 않음 */
+(function(){
+ function targets(el){var cr=el.getBoundingClientRect(),cs=getComputedStyle(el),pl=parseFloat(cs.scrollPaddingLeft)||0,pr=parseFloat(cs.scrollPaddingRight)||0,sl=el.scrollLeft,max=el.scrollWidth-el.clientWidth,t=[];
+  [].forEach.call(el.children,function(c){var a=(getComputedStyle(c).scrollSnapAlign||'').split(' ').pop();if(!a||a==='none')return;var r=c.getBoundingClientRect(),x;
+   if(a==='center')x=sl+(r.left+r.width/2)-(cr.left+el.clientLeft+pl+(el.clientWidth-pl-pr)/2);else if(a==='end')x=sl+r.right-(cr.left+el.clientLeft+el.clientWidth-pr);else x=sl+r.left-(cr.left+el.clientLeft+pl);
+   x=Math.round(Math.max(0,Math.min(max,x)));if(t.indexOf(x)<0)t.push(x)});return t.sort(function(a,b){return a-b})}
+ function attach(el){if(!el)return;var touching=false,mouse=false,dir=0,pts=[],tm=0;
+  el.addEventListener('touchstart',function(e){touching=true;mouse=false;dir=0;pts=[[e.touches[0].clientX,performance.now()]]},{passive:true});
+  el.addEventListener('touchmove',function(e){pts.push([e.touches[0].clientX,performance.now()]);if(pts.length>6)pts.shift()},{passive:true});
+  function up(){if(!touching)return;touching=false;var n=pts.length;if(n>1){var a=pts[0],b=pts[n-1],dt=b[1]-a[1];if(dt>0&&dt<200){var v=(b[0]-a[0])/dt;if(Math.abs(v)>.8)dir=v<0?1:-1}}clearTimeout(tm);tm=setTimeout(settle,160)}
+  el.addEventListener('touchend',up,{passive:true});el.addEventListener('touchcancel',up,{passive:true});
+  el.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')mouse=true});
+  function settle(){if(touching||mouse||innerWidth>700)return;var t=targets(el);if(!t.length)return;var x=el.scrollLeft,best=t[0];
+   t.forEach(function(v){if(Math.abs(v-x)<Math.abs(best-x))best=v});if(Math.abs(best-x)<=3){dir=0;return}
+   if(dir>0){for(var i=0;i<t.length;i++)if(t[i]>x+3){best=t[i];break}}else if(dir<0){for(var j=t.length-1;j>=0;j--)if(t[j]<x-3){best=t[j];break}}
+   dir=0;el.scrollTo({left:best,behavior:'smooth'})}
+  el.addEventListener('scroll',function(){if(touching)return;clearTimeout(tm);tm=setTimeout(settle,120)},{passive:true});
+  if('onscrollend' in window)el.addEventListener('scrollend',function(){clearTimeout(tm);settle()});
+ }
+ ['#easy .row','#gift .gcards','#free .fgrid','#tt .mstage'].forEach(function(s){attach(document.querySelector(s))});
+})();
+</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d21a2702551045e096b9406ea1b9a9d8"}'></script>
 </body>
 </html>
