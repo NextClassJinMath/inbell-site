@@ -1161,6 +1161,8 @@ section#gift::before{background-position:center,30% 55%!important}
 .endcta .ebtn:hover{background:#e9ebf3}
 .endcta .etop{display:block;margin:26px auto 0;width:max-content;font-size:15px;color:rgba(255,255,255,.6);text-decoration:none}
 .endcta .etop:hover{color:#fff}
+/* 12-14 마무리 띠를 한 화면 장면으로(유료 기능 다음 세로 스냅 자리 · 글 · 단추는 세로 가운데 · 탭 줄에는 안 넣음) · 휴대폰은 고정 높이 변수 · PC 는 100svh */
+.endcta{height:calc(var(--vh100,100svh) - var(--hdr));box-sizing:border-box;padding-top:0;padding-bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;scroll-snap-align:start;scroll-snap-stop:always}
 /* 12-14 휴대폰(폭 700 이하) 스크롤 끊김 줄이기 — PC 는 그대로
    ① 휴대폰 그림 반사(box-reflect) 끔
    ② 휴대폰 뒤 큰 빛 · 바닥 선을 휴대폰 그림(.ph) 안 층에서 무대(.tst · .stage) 층으로 옮김 — 자리 · 크기 · 색은 같게(휴대폰 높이 · 폭 식을 그대로 씀) · 휴대폰이 나타날 때(.night) 함께 켬
