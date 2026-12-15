@@ -84,7 +84,7 @@
   - [학부모님께 앱 설치를 안내하고 누가 깔았는지 보고 싶어요](https://inbell.co.kr/help/owner/app-install/)
   - [학부모님께 공지나 안내를 보내고 싶어요](https://inbell.co.kr/help/owner/notice-send/)
   - [학부모님께 주소 입력을 부탁하고 싶어요](https://inbell.co.kr/help/owner/address-request/)
-  - [앱 통화를 켜고 싶어요](https://inbell.co.kr/help/owner/safe-call/)
+  - [앱 통화를 끄고 싶어요](https://inbell.co.kr/help/owner/safe-call/)
   - [신규생 상담 예약을 잡고 싶어요](https://inbell.co.kr/help/owner/consult-book/)
   - [학생 정보를 고치거나 휴원 · 퇴원 처리하고 싶어요](https://inbell.co.kr/help/owner/student-edit/)
   - [교육청에 낼 출석부 · 수강생 대장을 뽑고 싶어요](https://inbell.co.kr/help/owner/edu-report/)
