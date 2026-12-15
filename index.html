@@ -180,9 +180,9 @@ picture.dc{display:contents}
       <svg viewBox="0 80 1024 1024" aria-hidden="true"><defs><clipPath id="bl"><path d="M352 330 C340 480 306 620 196 742 L828 742 C718 620 684 480 672 330 A172 172 0 0 0 352 330 Z"/><path d="M150 742 H874 a24 24 0 0 1 24 24 v42 a24 24 0 0 1 -24 24 H150 a24 24 0 0 1 -24 -24 v-42 a24 24 0 0 1 24 -24 Z"/><circle cx="512" cy="876" r="88"/></clipPath></defs><rect x="0" y="80" width="1024" height="1024" rx="230" fill="#1d1d76"/><g clip-path="url(#bl)"><rect x="0" y="80" width="1024" height="1200" fill="#fff"/><polygon points="0,287 1024,1021 1024,1200 0,1200" fill="#d6d6e6"/></g></svg>
       인벨
     </a>
-    <div class="sdrop"><button id="sBtn">소개</button><nav class="pop" id="sPop"><a href="index.html" class="on">소개</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a></nav></div>
+    <div class="sdrop"><button id="sBtn">소개</button><nav class="pop" id="sPop"><a href="index.html" class="on">소개</a><a href="/parent">학부모님께</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a></nav></div>
     <nav class="gm" aria-label="사이트">
-      <a href="#top" class="on">소개</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a>
+      <a href="#top" class="on">소개</a><a href="/parent">학부모님께</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a>
     </nav>
     <div class="side"></div>
     <div class="btns m"><a class="pri" href="download.html">다운로드</a></div>
@@ -191,7 +191,7 @@ picture.dc{display:contents}
   <div class="r2">
     <div class="drop">
       <button id="pgBtn" aria-expanded="false" aria-controls="pg">원장님께</button>
-      <nav class="pop pg" id="pg"><a href="#top" class="on">원장님께</a><a href="#">학부모님께</a></nav>
+      <nav class="pop pg" id="pg"><a href="#top" class="on">원장님께</a><a href="/parent">학부모님께</a></nav>
     </div>
     <nav class="tabs" id="tabs" aria-label="장면">
       <a href="#top" data-s="top">인벨</a>
@@ -224,7 +224,7 @@ picture.dc{display:contents}
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="사이트 메뉴">
-  <a href="#top">소개</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a>
+  <a href="#top">소개</a><a href="/parent">학부모님께</a><a href="help.html">기능 안내</a><a href="support.html">고객센터</a>
 </nav>
 
 <style>
@@ -449,7 +449,7 @@ picture.dc{display:contents}
   <small>상담</small>
   <div class="duo"><div class="one">
       <div class="stage"><span class="glowbg"></span><span class="lab">채팅 상담</span>
-        <div class="ph"><div class="scr"><img style="aspect-ratio:auto 640/1316" loading="lazy" decoding="async" src="talk_room.jpg" alt="인벨 상담방: 지각 발생 · 학부모와 선생님 말풍선 · 앱 통화 3분 12초 · 등원 14분 늦음 · 안내문"></div></div>
+        <div class="ph"><div class="scr"><img style="aspect-ratio:auto 640/1316" loading="lazy" decoding="async" src="talk_room_app.jpg" alt="인벨 상담방: 학부모와 선생님 말풍선 · 앱 통화 3분 12초 · 등원 14분 늦음 · 안내문"></div></div>
       </div>
       <div class="txt">
         <h2>모든 상담을,<br>확인할 수 있습니다</h2>
@@ -1165,6 +1165,25 @@ section#gift::before{background-position:center,30% 55%!important}
 .endcta .etop:hover{color:#fff}
 /* 12-14 마무리 띠를 한 화면 장면으로(유료 기능 다음 세로 스냅 자리 · 글 · 단추는 세로 가운데 · 탭 줄에는 안 넣음) · 휴대폰은 고정 높이 변수 · PC 는 100svh */
 .endcta{height:calc(var(--vh100,100svh) - var(--hdr));box-sizing:border-box;padding-top:0;padding-bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;scroll-snap-align:start;scroll-snap-stop:always}
+/* 12-15 세션210 마무리 장면 = 학원 입구 사진 판(캔버스 HomeEndM · HomeEndPC) — 사진(bg_free · 209 반짝이 지운 판을 그대로 불러옴) 가득 · 글 위 · 단추 아래 · 높이 규칙은 위 줄 그대로 */
+#start{position:relative;overflow:hidden;isolation:isolate;border-top:0;justify-content:space-between;padding:80px 24px 70px}
+#start .ebg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+#start::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.15) 42%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6) 90%,#000 100%)}
+#start .et,#start .ebw{display:flex;flex-direction:column;align-items:center;margin:0;padding:0}
+#start h2{font-size:46px;letter-spacing:-.02em;line-height:1.5}
+#start p{margin:16px 0 0;font-size:20px;line-height:1.6;color:rgba(255,255,255,.85)}
+#start .ebtn{display:block;width:220px;min-width:0;padding:18px 0;font-size:19px;line-height:1.6;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#start .etop{margin:20px auto 0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.75)}
+#start .etop:hover{color:#fff}
+@media(max-width:700px){
+ #start{padding:54px 24px 56px}
+ #start .ebg{object-position:50% 50%}
+ #start::before{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 20%,rgba(0,0,0,.2) 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,0) 72%,rgba(0,0,0,.75) 90%,#000 100%)}
+ #start h2{font-size:27px}
+ #start p{margin-top:12px;font-size:15.5px;line-height:1.55}
+ #start .ebtn{padding:17px 0;font-size:18px}
+ #start .etop{margin-top:18px;font-size:15px}
+}
 /* 12-14 휴대폰(폭 700 이하) 스크롤 끊김 줄이기 — PC 는 그대로
    ① 휴대폰 그림 반사(box-reflect) 끔
    ② 휴대폰 뒤 큰 빛 · 바닥 선을 휴대폰 그림(.ph) 안 층에서 무대(.tst · .stage) 층으로 옮김 — 자리 · 크기 · 색은 같게(휴대폰 높이 · 폭 식을 그대로 씀) · 휴대폰이 나타날 때(.night) 함께 켬
@@ -1224,7 +1243,7 @@ section#gift::before{background-image:linear-gradient(180deg,#000 0%,#000 24%,rg
     <div class="gdots" id="gdots"><i class="on"></i><i></i></div>
   </div>
 </section>
-<div class="endcta" id="start"><h2>인벨, 지금 시작하세요.</h2><p>휴대폰과 컴퓨터, 어디서든<br class="mbr"> 같은 번호로 이어서 씁니다.</p><a class="ebtn" href="download.html">다운로드</a><a class="etop" href="#" onclick="document.getElementById('top').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return false">처음으로 ↑</a></div>
+<div class="endcta" id="start"><img class="ebg" src="bg_free.jpg" alt="" width="1920" height="1071" loading="lazy" decoding="async"><div class="et"><h2>인벨, 지금 시작하세요.</h2><p>휴대폰과 컴퓨터, 어디서든<br class="mbr"> 같은 번호로 이어서 씁니다.</p></div><div class="ebw"><a class="ebtn" href="download.html">다운로드</a><a class="etop" href="#" onclick="document.getElementById('top').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return false">처음으로 ↑</a></div></div>
 
 
 <footer class="sf">
