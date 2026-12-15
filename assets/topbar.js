@@ -5,19 +5,21 @@
   var s = document.currentScript; if (!s) return;
   var page = s.getAttribute('data-page') || '';
   var base = new URL('..', s.src).pathname;  // …/assets/topbar.js → …/
-  var svg = '<svg width="30" height="30" viewBox="0 80 1024 1024" aria-hidden="true"><defs><clipPath id="chtb"><path d="M352 330 C340 480 306 620 196 742 L828 742 C718 620 684 480 672 330 A172 172 0 0 0 352 330 Z"/><path d="M150 742 H874 a24 24 0 0 1 24 24 v42 a24 24 0 0 1 -24 24 H150 a24 24 0 0 1 -24 -24 v-42 a24 24 0 0 1 24 -24 Z"/><circle cx="512" cy="876" r="88"/></clipPath></defs><rect x="0" y="80" width="1024" height="1024" rx="230" fill="#1d1d76"/><g clip-path="url(#chtb)"><rect x="0" y="80" width="1024" height="1200" fill="#ffffff"/><polygon points="0,287 1024,1021 1024,1200 0,1200" fill="#d6d6e6"/></g></svg>';
-  var tabs = [['help/', '기능 안내', 'help'], ['get', '다운로드']];  // 11-30 5회차 — 메뉴 = 기능 안내 · 다운로드 둘(로그인 · 휴대폰 앱 안내 창 뺌 · 로고 = 원장님께 영상)  // [주소, 글자, data-page(없으면 주소)] · 기능 안내 = /help/(앱 세션 165 · 167 이름)
-  var cur = page === 'owner' ? null : page;
-  var h = '<div class="tbar' + (page === 'owner' ? '' : ' lt') + '" id="tbar"><div class="tb-in"><a href="' + base + '" class="tb-home" aria-label="인벨 처음으로">' + svg +
-    '<span class="tb-name">인벨</span></a><nav class="tabs" aria-label="페이지">';
-  tabs.forEach(function (t) {
-    var on = cur !== null && (t[2] || t[0]) === cur;
-    var dl = t[0] === 'get';
-    var label = dl ? '<span class="dl-tx" data-t="' + t[1] + '">' + t[1] + '</span>' : t[1];  // 103-C-6 — 글자만(↓ 뺌)
-    var cls = (on ? 'cur' : '') + (dl ? (on ? ' ' : '') + 'dl-tab' : '');
-    h += '<a href="' + base + t[0] + '" data-r="' + t[0] + '"' + (cls ? ' class="' + cls + '"' : '') + (on ? ' aria-current="page"' : '') + '>' + label + '</a>';
+  // 세션 213 — 머리줄 = 홈페이지 · 학부모 페이지 첫 줄과 같은 부품(모양 = topbar.css 「ihd」) · 휴대폰 = 로고 · 가운데 펼침 · 테두리 다운로드 / PC = 로고 · 가운데 가로 메뉴 · 흰 다운로드
+  var svg = '<svg viewBox="0 80 1024 1024" aria-hidden="true"><defs><clipPath id="chtb"><path d="M352 330 C340 480 306 620 196 742 L828 742 C718 620 684 480 672 330 A172 172 0 0 0 352 330 Z"/><path d="M150 742 H874 a24 24 0 0 1 24 24 v42 a24 24 0 0 1 -24 24 H150 a24 24 0 0 1 -24 -24 v-42 a24 24 0 0 1 24 -24 Z"/><circle cx="512" cy="876" r="88"/></clipPath></defs><rect x="0" y="80" width="1024" height="1024" rx="230" fill="#1d1d76"/><g clip-path="url(#chtb)"><rect x="0" y="80" width="1024" height="1200" fill="#fff"/><polygon points="0,287 1024,1021 1024,1200 0,1200" fill="#d6d6e6"/></g></svg>';
+  var menu = [['', '소개', 'intro'], ['parent', '학부모님께', 'parent'], ['help.html', '기능 안내', 'help'], ['support.html', '고객센터', 'support']];  // 홈페이지 메뉴와 같은 순서 · 같은 주소
+  var cur = page === 'help' ? 'help' : page === 'contact' ? 'support' : 'intro';  // 기능 안내 페이지 = 「기능 안내」 · 문의 = 「고객센터」 · 약관 · 소식 · 그 밖 = 「소개」(홈페이지와 같게)
+  var curLabel = '소개';
+  var gm = '', pop = '';
+  menu.forEach(function (m) {
+    var on = m[2] === cur; if (on) curLabel = m[1];
+    gm += '<a href="' + base + m[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + m[1] + '</a>';
+    pop += '<a href="' + base + m[0] + '"' + (on ? ' class="on"' : '') + '>' + m[1] + '</a>';
   });
-  h += '</nav></div></div>';
+  var h = '<header class="ihd" id="tbar"><div class="ihd-r1"><a class="ihd-logo" href="' + base + '" aria-label="인벨 처음으로">' + svg + '인벨</a>' +
+    '<div class="ihd-drop"><button type="button" id="ihdBtn" aria-expanded="false" aria-controls="ihdPop">' + curLabel + '</button><nav class="ihd-pop" id="ihdPop" aria-label="사이트">' + pop + '</nav></div>' +
+    '<nav class="ihd-gm" aria-label="사이트">' + gm + '</nav>' +
+    '<div class="ihd-btns"><a href="' + base + 'download.html">다운로드</a></div></div></header>';
   s.insertAdjacentHTML('beforebegin', h);
   // 11-29 — 맨 아래 사이트맵(모든 페이지 같은 한 벌) · 11-30 4회차 = 네 묶음 · 가장 긴 묶음 3줄(지난 약관 · 계정 삭제는 약관 목록 · 개인정보처리방침에서)
   {
@@ -79,9 +81,11 @@
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', putFoot); else putFoot();
   }
-  if (page !== 'owner') {
-    var bar = document.getElementById('tbar');
-    var f = function () { bar.classList.toggle('lt', !document.body.classList.contains('dark')); };
-    new MutationObserver(f).observe(document.body, { attributes: true, attributeFilter: ['class'] }); f();
-  }
+  (function () {  // 가운데 펼침(홈페이지와 같음) · 밖 누름 · Esc 닫힘
+    var b = document.getElementById('ihdBtn'), p = document.getElementById('ihdPop'); if (!b || !p) return;
+    var close = function () { p.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); };
+    b.addEventListener('click', function (e) { e.stopPropagation(); b.setAttribute('aria-expanded', p.classList.toggle('open')); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.ihd-drop')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
 })();

@@ -5,46 +5,34 @@
 @media (min-width: 761px) { :root { --pad: 40px; } }
 @media (min-width: 1024px) { :root { --pad: 32px; } }
 
-/* 세션 103-C-1 — 상단 바 공용 부품(원장 · 학부모 · 다운로드 세 페이지가 이 한 벌을 씀 · 기준 = 원장 페이지 바 그대로)
- * 짝 = assets/topbar.js(바 글자 · 그림을 그 자리에 넣음). 밝은 장면 = .tbar.lt(흰 반투명 · 남색 글자) · 어두운 장면 = .lt 없음(투명 · 흰 글자 · 로고 그림자). */
-.tbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); pointer-events: none;
-  transition: background .3s, color .3s; background: transparent; box-shadow: none;
-  font-family: Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: normal; }
-.tbar a { pointer-events: auto; }
-.tb-in { max-width: calc(var(--col) + 2 * var(--pad)); margin: 0 auto; padding: 14px var(--pad); display: flex; align-items: center; gap: 10px; box-sizing: border-box; }
-.tb-home { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; }
-.tb-home svg { display: block; flex: none; width: 30px; height: 30px; }
-.tb-name { font-size: 18px; font-weight: 900; }
-.tabs { margin-left: auto; margin-right: -11px; display: flex; gap: 2px; }
-.tabs a { position: relative; color: #FFFFFF; opacity: .78; font-size: 14.5px; font-weight: 700; text-decoration: none; padding: 8px 11px; border-radius: 999px; white-space: nowrap; }
-.tabs a.cur { opacity: 1; }
-.tabs a.cur::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 2px; height: 2px; border-radius: 2px; background: currentColor; }
-.tbar:not(.lt) .tabs a:hover { background: rgba(255, 255, 255, .12); }
-.tbar:not(.lt) .tb-home svg { filter: drop-shadow(0 4px 10px rgba(5, 5, 40, .45)); }
-.tbar.lt { background: rgba(255, 255, 255, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 1px 0 #EEF0F5; }
-.tbar.lt .tb-home { color: #1D1D76; }
-.tbar.lt .tabs a { color: #3F4A5C; opacity: 1; }
-.tbar.lt .tabs a.cur { color: #1D1D76; }
-.tbar.lt .tabs a:hover { background: #F0F1F7; }
-.tbar.lt .tabs a.cur:hover { background: transparent; }
-@media (max-width: 420px) { .tb-name { font-size: 16px; } .tabs { margin-right: -7px; } .tabs a { font-size: 13px; padding: 8px 7px; } .tabs a.cur::after { left: 7px; right: 7px; } }
-
-/* 103-C-5 · 103-C-6 — 위 탭 「다운로드」: 다른 두 탭과 같은 글자 · 같은 밑줄(↓ 없음) · 빛 = 글자 위 45° 사선이 왼쪽→오른쪽 한 번(1.2초 · 폭 = 글자의 40%) */
-.tabs a.dl-tab .dl-tx{position:relative;display:inline-block}
-.tabs a.dl-tab .dl-tx::after{content:attr(data-t);position:absolute;left:0;top:0;right:0;bottom:0;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;background-size:250% 100%;background-position:150% 0;pointer-events:none;opacity:0}
-.tbar:not(.lt) .tabs a.dl-tab .dl-tx::after{background-image:linear-gradient(135deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 58%);filter:drop-shadow(0 0 4px rgba(255,255,255,.85)) drop-shadow(0 0 8px rgba(255,255,255,.5))}
-.tbar.lt .tabs a.dl-tab .dl-tx::after{background-image:linear-gradient(135deg,rgba(185,188,255,0) 42%,#B9BCFF 50%,rgba(185,188,255,0) 58%)}
-.tabs a.dl-tab.shine .dl-tx::after{animation:tabshine 1.2s ease-in-out 1}
-@keyframes tabshine{0%{background-position:150% 0;opacity:1}100%{background-position:-50% 0;opacity:1}}
-@media (prefers-reduced-motion:reduce){.tabs a.dl-tab .dl-tx::after{display:none}}
-
+/* 세션 213 — 머리줄 = 홈페이지(index.html) · 학부모 페이지(parent/) 첫 줄과 같은 값(짝 = assets/topbar.js) · 옛 .tbar(기능 안내 · 다운로드 두 탭) 대신 */
+.ihd { position: fixed; inset: 0 0 auto; z-index: 40; padding-top: env(safe-area-inset-top, 0px); background: #000; font-family: "Noto Sans KR", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: auto; text-align: left; }
+.ihd *, .ihd *::before, .ihd *::after { box-sizing: border-box; }
+.ihd-r1 { position: relative; z-index: 3; display: flex; align-items: center; height: 52px; padding: 0 max(3vw, 16px); background: #000; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.ihd-logo { display: flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; }
+.ihd-logo svg { display: block; flex: none; width: 28px; height: 28px; }
+.ihd-gm { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; gap: 32px; height: 100%; }
+.ihd-gm a { display: flex; align-items: center; height: 100%; border-bottom: 2px solid transparent; color: rgba(255, 255, 255, .72); text-decoration: none; font-size: 14px; font-weight: 400; white-space: nowrap; }
+.ihd-gm a:hover { color: #fff; }
+.ihd-gm a.on { color: #fff; border-color: #fff; }
+.ihd-btns { display: flex; gap: 8px; margin-left: auto; }
+.ihd-btns a { display: block; font-size: 13px; font-weight: 400; line-height: 1.6; color: #000; background: #fff; text-decoration: none; border: 1px solid #fff; padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
+.ihd-drop { display: none; position: relative; }
+.ihd-drop button { font: inherit; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, .88); background: none; border: 0; display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; padding: 0; }
+.ihd-drop button::after { content: ""; width: 6px; height: 6px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); }
+.ihd-pop { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); min-width: 200px; background: #10123a; border-radius: 10px; padding: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, .5); display: none; }
+.ihd-pop.open { display: block; }
+.ihd-pop a { display: block; padding: 12px 14px; color: rgba(255, 255, 255, .72); text-decoration: none; border-radius: 8px; font-size: 15px; }
+.ihd-pop a.on { color: #fff; background: rgba(255, 255, 255, .08); }
+@media (max-width: 900px) {
+  .ihd-gm { display: none; }
+  .ihd-r1 { border-bottom: 0; }
+  .ihd-btns a { padding: 6px 10px; background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
+  .ihd-drop { display: block; position: absolute; left: 50%; transform: translateX(-50%); }
+}
 
 /* 103-C-7 맨 아래 정보 줄 = 휴대폰 한 줄(「인벨」 뺌 · 12 · 사이 12) */
 @media (max-width:760px){.foot .foot-l{flex-wrap:nowrap!important;column-gap:12px!important;white-space:nowrap}.foot .foot-l a,.foot .foot-l{font-size:12px!important}}
-
-/* 167 — 메뉴 「기능 안내」(글자 늘어남) · 좁은 폰(380 이하)에서 「인벨」이 두 줄로 꺾이지 않게: 이름 한 줄 · 탭 안쪽 여백 · 글자 조금 줄임 */
-.tb-name { white-space: nowrap; }
-@media (max-width: 380px) { .tb-in { gap: 6px; } .tb-home { gap: 6px; } .tabs { margin-right: -5px; } .tabs a { font-size: 12.5px; padding: 8px 5px; } .tabs a.cur::after { left: 5px; right: 5px; } }
 
 /* 11-29 — 글 페이지 공용 틀(소식 · 약관 · 개인정보 · 계정 삭제 · 다운로드): 기둥 왼쪽 선에서 시작 · 글은 720까지 */
 main.sp-main { max-width: var(--col); margin: 0 auto; padding: calc(58px + 44px + env(safe-area-inset-top, 0px)) var(--pad) 80px; box-sizing: content-box; }
