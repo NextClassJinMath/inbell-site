@@ -1,4 +1,6 @@
-:root{--navy:#1D1D76;--ink:#1A1A2E;--sub:#3F4A5C;--mute:#64748B;--line:#E5E8EF;--soft:#F5F6FA;--red:#E53935;color-scheme:only light}
+@import url("/assets/tokens.css");
+/* 세션 221 — 색 값은 사이트 공용 assets/tokens.css 한 곳(design_tokens 16절 ④) · 여기는 이름만 · 괄호 안 둘째 값 = tokens.css 를 못 불러올 때 같은 색 */
+:root{--navy:var(--ib-brand,#1D1D76);--ink:var(--ib-text,#1A1A2E);--sub:var(--ib-text-sub,#3F4A5C);--mute:var(--ib-text-muted,#64748B);--line:var(--ib-border,#E5E8EF);--soft:var(--ib-bg-soft,#F5F6FA);--red:var(--ib-danger,#E53935);color-scheme:only light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#FFFFFF;color:var(--ink);font-family:'Noto Sans KR',Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}

@@ -1,0 +1,25 @@
+/* 인벨 사이트 공용 색 — 세션 221(2026-12-30 · design_tokens 16절 ④)
+ * 1층 = 원시 색(무슨 색인가 · --ib-…) · 2층 = 쓰임 이름(어디에 쓰나 · --ib-text 등).
+ * 새 페이지는 이 파일만 연결하고 색 숫자를 페이지 안에 다시 적지 않는다.
+ * 앱(lib/flutter_flow/inbell_tokens.dart)과 같은 원시 색 이름을 쓴다(사이트 회색 글자는 앱과 다른 값이라 이름을 따로 둠).
+ * 지난 약관 판(terms/v3~v7 · privacy-v5~v8)은 보관본이라 이 파일을 쓰지 않는다. */
+:root {
+  /* 1층 원시 색 */
+  --ib-navy: #1D1D76; --ib-navy-deep: #15155E; --ib-navy-bright: #3A3AA6; --ib-navy-tint2: #EEF0FB;
+  --ib-ink: #1A1A2E; --ib-graphite: #3F4A5C; --ib-slate500: #64748B;
+  --ib-line-site: #E6E8EF; --ib-line-soft: #E5E8EF;
+  --ib-white: #FFFFFF; --ib-soft2: #F5F6FA; --ib-red-site: #E53935;
+  /* 어두운 화면용 원시 색 */
+  --ib-night-ink: #ECEDF7; --ib-night-sub: #C3C7DA; --ib-night-mute: #9AA3B8; --ib-night-line: #2B2E4A;
+  --ib-night-bg: #10112A; --ib-night-bg2: #161838; --ib-night-card: #1C1E40; --ib-night-chip: #24275A; --ib-night-accent: #B9BCFF;
+
+  /* 2층 쓰임 이름 */
+  --ib-brand: var(--ib-navy);
+  --ib-text: var(--ib-ink);
+  --ib-text-sub: var(--ib-graphite);
+  --ib-text-muted: var(--ib-slate500);
+  --ib-border: var(--ib-line-soft);
+  --ib-bg: var(--ib-white);
+  --ib-bg-soft: var(--ib-soft2);
+  --ib-danger: var(--ib-red-site);
+}

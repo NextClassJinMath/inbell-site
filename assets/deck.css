@@ -1,9 +1,11 @@
+@import url("/assets/tokens.css");
+/* 세션 221 — 색 값은 assets/tokens.css 한 곳 · 여기는 이름만(괄호 안 둘째 값 = tokens.css 를 못 불러올 때 같은 색) */
 /* 인벨 사이트 v2 (세션 102-M) — 원장(/) · 학부모(/parent) 공통 모양. 틀 = 초안 17(상단 바 · 장 넘기기 · 막대 · 점).
  *  크기 규칙(대장님 10-23): 휴대폰 = 그림 높이 화면의 70% 안팎(틀 없이 모서리 둥글게 · 그림자) · 컴퓨터 = 글 왼쪽 · 그림 오른쪽(높이 560 안팎).
  */
 :root {
-  --navy: #1D1D76; --navy-d: #15155E; --accent: #1D1D76; --ink: #1A1A2E; --sub: #3F4A5C; --mute: #64748B; --line: #E6E8EF;
-  --bg: #FFFFFF; --bg2: #F5F6FA; --card: #FFFFFF; --chip: #EEF0FB; --shadow: 0 18px 44px rgba(21, 21, 94, .18), 0 2px 8px rgba(21, 21, 94, .08);
+  --navy: var(--ib-navy, #1D1D76); --navy-d: var(--ib-navy-deep, #15155E); --accent: var(--ib-brand, #1D1D76); --ink: var(--ib-text, #1A1A2E); --sub: var(--ib-text-sub, #3F4A5C); --mute: var(--ib-text-muted, #64748B); --line: var(--ib-line-site, #E6E8EF);
+  --bg: var(--ib-bg, #FFFFFF); --bg2: var(--ib-bg-soft, #F5F6FA); --card: var(--ib-white, #FFFFFF); --chip: var(--ib-navy-tint2, #EEF0FB); --shadow: 0 18px 44px rgba(21, 21, 94, .18), 0 2px 8px rgba(21, 21, 94, .08);
   --hero: linear-gradient(135deg, #15155E, #1D1D76 50%, #3A3AA6);
   --shot-h: min(600px, calc(100svh - 130px));
   --shot-shadow: 0 6px 18px rgba(21, 21, 94, .12), 0 0 0 1px rgba(21, 21, 94, .06);
@@ -11,12 +13,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink: #ECEDF7; --sub: #C3C7DA; --mute: #9AA3B8; --line: #2B2E4A; --bg: #10112A; --bg2: #161838; --card: #1C1E40; --chip: #24275A;
-    --shadow: 0 18px 44px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06); color-scheme: dark; --accent: #B9BCFF; --shot-shadow: 0 6px 18px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .1);
+    --ink: var(--ib-night-ink, #ECEDF7); --sub: var(--ib-night-sub, #C3C7DA); --mute: var(--ib-night-mute, #9AA3B8); --line: var(--ib-night-line, #2B2E4A); --bg: var(--ib-night-bg, #10112A); --bg2: var(--ib-night-bg2, #161838); --card: var(--ib-night-card, #1C1E40); --chip: var(--ib-night-chip, #24275A);
+    --shadow: 0 18px 44px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06); color-scheme: dark; --accent: var(--ib-night-accent, #B9BCFF); --shot-shadow: 0 6px 18px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .1);
   }
 }
 :root[data-theme="dark"] {
-  --accent: #B9BCFF; --shot-shadow: 0 6px 18px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .1); --ink: #ECEDF7; --sub: #C3C7DA; --mute: #9AA3B8; --line: #2B2E4A; --bg: #10112A; --bg2: #161838; --card: #1C1E40; --chip: #24275A;
+  --accent: var(--ib-night-accent, #B9BCFF); --shot-shadow: 0 6px 18px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .1); --ink: var(--ib-night-ink, #ECEDF7); --sub: var(--ib-night-sub, #C3C7DA); --mute: var(--ib-night-mute, #9AA3B8); --line: var(--ib-night-line, #2B2E4A); --bg: var(--ib-night-bg, #10112A); --bg2: var(--ib-night-bg2, #161838); --card: var(--ib-night-card, #1C1E40); --chip: var(--ib-night-chip, #24275A);
   --shadow: 0 18px 44px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06); color-scheme: dark;
 }
 * { box-sizing: border-box; }
